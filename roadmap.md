@@ -13,3 +13,10 @@
 - [x] Activate approved Gemini 3.8 Flash and run S1–S4 directly through the gateway without database or storage writes.
 - [x] Delete only the specified earlier QA request and its private photo.
 - [x] Apply two byte-identical owner thumbnails and supplied registry/hero/form files; verify 53 tests and all three pages at desktop/mobile sizes; commit without publishing.
+
+# Seller Lead Funnel — Draft Part 1
+- [x] Add private seller-lead storage, admin roles, and token-secured server functions.
+- [x] Add address autocomplete and preserve the /sell hero while navigating to the new funnel.
+- [x] Build the 12-step resumable funnel, consent capture, optional map, and thank-you screen.
+- [x] Add only missing SMS language to Privacy and Terms with legal-review notes.
+- [x] Run focused tests, typecheck/build, full Playwright submission, and anonymous-access checks; commit without publishing.

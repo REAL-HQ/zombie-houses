@@ -1,3 +1,4 @@
+// NOTE: Needs legal review by Dolmar/counsel before launch.
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { BUSINESS } from "@/lib/business";
@@ -92,6 +93,9 @@ function PrivacyPage() {
               <li>Carriers are not liable for delayed or undelivered messages.</li>
             </ul>
             <p className="mt-3 font-semibold text-foreground">
+              Mobile phone numbers and SMS opt-in consent data collected will not be shared with or sold to third parties or affiliates for marketing or promotional purposes.
+            </p>
+            <p className="mt-3 font-semibold text-foreground">
               No mobile information will be shared with third parties or affiliates for marketing or
               promotional purposes. Information sharing to subcontractors in support services, such
               as customer service or messaging platforms, is permitted. All other use case
@@ -121,6 +125,29 @@ function PrivacyPage() {
               We keep your information only as long as needed for the purposes described above or as
               required by law, and we use reasonable administrative and technical safeguards to
               protect it. No method of transmission or storage is completely secure.
+            </p>
+          </Section>
+
+          <Section title="Website Analytics & Hosting">
+            <p>
+              We record clicks and other actions for every visitor, unless your browser sends a
+              Global Privacy Control signal. We count basic visit statistics for every visitor:
+              pages visited, time on page, page speed and errors. This uses no cookies and doesn't
+              identify you.
+            </p>
+            <p className="mt-3">
+              Lovable's analytics records the pages visited, where visitors came from, their country,
+              browser, operating system and device type, how long they stay, how fast pages load,
+              errors, and clicks. It uses no cookies, stores nothing on the visitor's device, doesn't
+              keep IP addresses and doesn't identify visitors. Detailed data is kept for 90 days and
+              daily summaries for a year. Lovable collects this data for us.{" "}
+              <a href="https://lovable.dev/privacy" target="_blank" rel="noreferrer" className="text-red font-semibold underline">Lovable's privacy policy</a>{" "}
+              explains how it handles it.
+            </p>
+            <p className="mt-3">
+              Our hosting provider sets one strictly necessary cookie. It makes sure every page you
+              load comes from the same version of the site. It holds no information about you and
+              expires within 7 days.
             </p>
           </Section>
 

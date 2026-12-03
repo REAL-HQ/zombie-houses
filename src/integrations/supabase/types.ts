@@ -7,11 +7,6 @@ export type Json =
   | Json[]
 
 export type Database = {
-  // Allows to automatically instantiate createClient with right options
-  // instead of createClient<Database, { PostgrestVersion: 'XX' }>(URL, KEY)
-  __InternalSupabase: {
-    PostgrestVersion: "14.5"
-  }
   public: {
     Tables: {
       launch_notifications: {
@@ -239,6 +234,207 @@ export type Database = {
         }
         Relationships: []
       }
+      seller_leads: {
+        Row: {
+          address: string
+          address_confirmed: boolean | null
+          address_line1: string | null
+          address_place_id: string | null
+          address_provider: string | null
+          answers: Json
+          asking_price: number | null
+          assigned_to: string | null
+          bathrooms: number | null
+          bedrooms: number | null
+          best_cash_price: number | null
+          carport_spaces: number | null
+          city: string | null
+          completed_at: string | null
+          condition: string | null
+          consent_at: string | null
+          consent_ip: string | null
+          consent_page_url: string | null
+          consent_user_agent: string | null
+          consent_version: string | null
+          county: string | null
+          created_at: string
+          email: string
+          fbclid: string | null
+          first_name: string
+          garage_spaces: number | null
+          gclid: string | null
+          has_agent: boolean | null
+          id: string
+          is_owner: boolean | null
+          is_test: boolean
+          landing_page: string | null
+          last_name: string
+          last_step: number | null
+          lat: number | null
+          lead_token_hash: string
+          lng: number | null
+          occupancy: string | null
+          owner_notes: string | null
+          phone: string
+          pool: string | null
+          postcode: string | null
+          property_type: string | null
+          referrer: string | null
+          sell_reason: string | null
+          sell_reason_other: string | null
+          sms_consent_at: string | null
+          sms_consent_ip: string | null
+          sms_consent_page_url: string | null
+          sms_consent_text: string | null
+          sms_consent_user_agent: string | null
+          sms_opt_in: boolean
+          source: string | null
+          stage: string
+          state: string | null
+          status: string
+          submit_consent_text: string | null
+          timeline: string | null
+          updated_at: string
+          utm_campaign: string | null
+          utm_content: string | null
+          utm_medium: string | null
+          utm_source: string | null
+          utm_term: string | null
+        }
+        Insert: {
+          address: string
+          address_confirmed?: boolean | null
+          address_line1?: string | null
+          address_place_id?: string | null
+          address_provider?: string | null
+          answers?: Json
+          asking_price?: number | null
+          assigned_to?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          best_cash_price?: number | null
+          carport_spaces?: number | null
+          city?: string | null
+          completed_at?: string | null
+          condition?: string | null
+          consent_at?: string | null
+          consent_ip?: string | null
+          consent_page_url?: string | null
+          consent_user_agent?: string | null
+          consent_version?: string | null
+          county?: string | null
+          created_at?: string
+          email: string
+          fbclid?: string | null
+          first_name: string
+          garage_spaces?: number | null
+          gclid?: string | null
+          has_agent?: boolean | null
+          id?: string
+          is_owner?: boolean | null
+          is_test?: boolean
+          landing_page?: string | null
+          last_name: string
+          last_step?: number | null
+          lat?: number | null
+          lead_token_hash: string
+          lng?: number | null
+          occupancy?: string | null
+          owner_notes?: string | null
+          phone: string
+          pool?: string | null
+          postcode?: string | null
+          property_type?: string | null
+          referrer?: string | null
+          sell_reason?: string | null
+          sell_reason_other?: string | null
+          sms_consent_at?: string | null
+          sms_consent_ip?: string | null
+          sms_consent_page_url?: string | null
+          sms_consent_text?: string | null
+          sms_consent_user_agent?: string | null
+          sms_opt_in?: boolean
+          source?: string | null
+          stage?: string
+          state?: string | null
+          status?: string
+          submit_consent_text?: string | null
+          timeline?: string | null
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Update: {
+          address?: string
+          address_confirmed?: boolean | null
+          address_line1?: string | null
+          address_place_id?: string | null
+          address_provider?: string | null
+          answers?: Json
+          asking_price?: number | null
+          assigned_to?: string | null
+          bathrooms?: number | null
+          bedrooms?: number | null
+          best_cash_price?: number | null
+          carport_spaces?: number | null
+          city?: string | null
+          completed_at?: string | null
+          condition?: string | null
+          consent_at?: string | null
+          consent_ip?: string | null
+          consent_page_url?: string | null
+          consent_user_agent?: string | null
+          consent_version?: string | null
+          county?: string | null
+          created_at?: string
+          email?: string
+          fbclid?: string | null
+          first_name?: string
+          garage_spaces?: number | null
+          gclid?: string | null
+          has_agent?: boolean | null
+          id?: string
+          is_owner?: boolean | null
+          is_test?: boolean
+          landing_page?: string | null
+          last_name?: string
+          last_step?: number | null
+          lat?: number | null
+          lead_token_hash?: string
+          lng?: number | null
+          occupancy?: string | null
+          owner_notes?: string | null
+          phone?: string
+          pool?: string | null
+          postcode?: string | null
+          property_type?: string | null
+          referrer?: string | null
+          sell_reason?: string | null
+          sell_reason_other?: string | null
+          sms_consent_at?: string | null
+          sms_consent_ip?: string | null
+          sms_consent_page_url?: string | null
+          sms_consent_text?: string | null
+          sms_consent_user_agent?: string | null
+          sms_opt_in?: boolean
+          source?: string | null
+          stage?: string
+          state?: string | null
+          status?: string
+          submit_consent_text?: string | null
+          timeline?: string | null
+          updated_at?: string
+          utm_campaign?: string | null
+          utm_content?: string | null
+          utm_medium?: string | null
+          utm_source?: string | null
+          utm_term?: string | null
+        }
+        Relationships: []
+      }
       service_leads: {
         Row: {
           created_at: string | null
@@ -317,15 +513,39 @@ export type Database = {
         }
         Relationships: []
       }
+      user_roles: {
+        Row: {
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Insert: {
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "admin" | "moderator" | "user"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -452,6 +672,9 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["admin", "moderator", "user"],
+    },
   },
 } as const
+

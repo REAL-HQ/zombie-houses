@@ -27,6 +27,7 @@ import { Route as ApplyRouteImport } from './routes/apply'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RescueIndexRouteImport } from './routes/rescue/index'
+import { Route as SellDetailsRouteImport } from './routes/sell_.details'
 import { Route as RescueSlugRouteImport } from './routes/rescue/$slug'
 import { Route as AdminLeadsRouteImport } from './routes/admin/leads'
 import { Route as ApiPublicRefreshInstagramTokenRouteImport } from './routes/api/public/refresh-instagram-token'
@@ -121,6 +122,11 @@ const RescueIndexRoute = RescueIndexRouteImport.update({
   path: '/rescue/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SellDetailsRoute = SellDetailsRouteImport.update({
+  id: '/sell_/details',
+  path: '/sell/details',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const RescueSlugRoute = RescueSlugRouteImport.update({
   id: '/rescue/$slug',
   path: '/rescue/$slug',
@@ -158,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/watch': typeof WatchRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/rescue/$slug': typeof RescueSlugRoute
+  '/sell/details': typeof SellDetailsRoute
   '/rescue/': typeof RescueIndexRoute
   '/api/public/refresh-instagram-token': typeof ApiPublicRefreshInstagramTokenRoute
 }
@@ -181,6 +188,7 @@ export interface FileRoutesByTo {
   '/watch': typeof WatchRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/rescue/$slug': typeof RescueSlugRoute
+  '/sell/details': typeof SellDetailsRoute
   '/rescue': typeof RescueIndexRoute
   '/api/public/refresh-instagram-token': typeof ApiPublicRefreshInstagramTokenRoute
 }
@@ -205,6 +213,7 @@ export interface FileRoutesById {
   '/watch': typeof WatchRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/rescue/$slug': typeof RescueSlugRoute
+  '/sell_/details': typeof SellDetailsRoute
   '/rescue/': typeof RescueIndexRoute
   '/api/public/refresh-instagram-token': typeof ApiPublicRefreshInstagramTokenRoute
 }
@@ -230,6 +239,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/leads'
     | '/rescue/$slug'
+    | '/sell/details'
     | '/rescue/'
     | '/api/public/refresh-instagram-token'
   fileRoutesByTo: FileRoutesByTo
@@ -253,6 +263,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/leads'
     | '/rescue/$slug'
+    | '/sell/details'
     | '/rescue'
     | '/api/public/refresh-instagram-token'
   id:
@@ -276,6 +287,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/leads'
     | '/rescue/$slug'
+    | '/sell_/details'
     | '/rescue/'
     | '/api/public/refresh-instagram-token'
   fileRoutesById: FileRoutesById
@@ -300,6 +312,7 @@ export interface RootRouteChildren {
   WatchRoute: typeof WatchRoute
   AdminLeadsRoute: typeof AdminLeadsRoute
   RescueSlugRoute: typeof RescueSlugRoute
+  SellDetailsRoute: typeof SellDetailsRoute
   RescueIndexRoute: typeof RescueIndexRoute
   ApiPublicRefreshInstagramTokenRoute: typeof ApiPublicRefreshInstagramTokenRoute
 }
@@ -432,6 +445,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RescueIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/sell_/details': {
+      id: '/sell_/details'
+      path: '/sell/details'
+      fullPath: '/sell/details'
+      preLoaderRoute: typeof SellDetailsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/rescue/$slug': {
       id: '/rescue/$slug'
       path: '/rescue/$slug'
@@ -476,6 +496,7 @@ const rootRouteChildren: RootRouteChildren = {
   WatchRoute: WatchRoute,
   AdminLeadsRoute: AdminLeadsRoute,
   RescueSlugRoute: RescueSlugRoute,
+  SellDetailsRoute: SellDetailsRoute,
   RescueIndexRoute: RescueIndexRoute,
   ApiPublicRefreshInstagramTokenRoute: ApiPublicRefreshInstagramTokenRoute,
 }

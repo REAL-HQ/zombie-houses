@@ -1,3 +1,4 @@
+// NOTE: Needs legal review by Dolmar/counsel before launch.
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
 import { BUSINESS } from "@/lib/business";
@@ -87,6 +88,16 @@ function TermsPage() {
                 Privacy Policy
               </Link>
               .
+            </p>
+          </Section>
+
+          <Section title="SMS / Text Messaging">
+            <p>
+              The ZOMBIE HOUSES text messaging program sends messages about your property, cash
+              offer, appointments, and closing updates when you check the optional SMS consent box.
+              Message frequency varies, and message and data rates may apply. Reply STOP to opt out
+              or HELP for help. Consent is not a condition of selling your home. Carriers are not
+              liable for delayed or undelivered messages.
             </p>
           </Section>
 

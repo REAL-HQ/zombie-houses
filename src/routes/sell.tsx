@@ -1,26 +1,10 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { SiteLayout } from "@/components/SiteLayout";
-import { BUSINESS } from "@/lib/business";
-import { isValidPhone, nextPhoneValue, phoneDigits } from "@/lib/phone";
-import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Textarea } from "@/components/ui/textarea";
+import { AddressAutocomplete } from "@/components/sell/AddressAutocomplete";
+import { captureSellerAttribution, type AddressComponents } from "@/lib/seller-funnel";
+import { useEffect, useState } from "react";
 import { Card } from "@/components/ui/card";
-import {
-  MapPin,
-  CheckCircle2,
-  Hourglass,
-  MessageSquare,
-  User,
-  Mail,
-  Phone,
-  DollarSign,
-  Frown,
-  Star,
-  ArrowRight,
-} from "lucide-react";
+import { Star } from "lucide-react";
 import logoAE from "@/assets/logo-ae.png";
 import logoDIY from "@/assets/logo-diy.png";
 import logoFYI from "@/assets/logo-fyi.png";
@@ -51,85 +35,55 @@ export const Route = createFileRoute("/sell")({
       },
       { property: "og:title", content: "Sell Your Home Fast | Zombie Houses" },
       { property: "og:description", content: "Cash offer in 24 hours. Any condition." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: SellPage,
 });
 
-type Step = "address" | "qualify" | "factors" | "contact" | "thanks" | "sorry";
-
-const TrustRow = () => (
-  <div className="mt-10 flex flex-col items-center gap-2 text-sm text-muted-foreground">
-    <div className="flex items-center gap-1 text-red">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star key={i} className="w-5 h-5 fill-current" />
-      ))}
-    </div>
-    <p className="font-semibold text-foreground">4.9 from 212 reviews</p>
-    <p className="text-center max-w-md">
-      At <span className="font-bold text-foreground">Zombie Houses</span>, we believe selling
-      a distressed property should be <span className="font-bold">faster, easier, and dead simple.</span>
-    </p>
-  </div>
-);
-
-const FormRow = ({ icon, children }: { icon: React.ReactNode; children: React.ReactNode }) => (
-  <div className="flex items-center gap-2 px-4 bg-card border-2 rounded-lg shadow-sm focus-within:border-red transition-colors">
-    <span className="text-muted-foreground">{icon}</span>
-    {children}
-  </div>
-);
-
 function SellPage() {
-  const [step, setStep] = useState<Step>("address");
+  const navigate = useNavigate();
   const [address, setAddress] = useState("");
-  const [factors, setFactors] = useState("");
-  const [contact, setContact] = useState({ first: "", last: "", email: "", phone: "" });
-  const [smsConsent, setSmsConsent] = useState(false);
+  const [addressComponents, setAddressComponents] = useState<AddressComponents | null>(null);
 
-  const [submitting, setSubmitting] = useState(false);
+  useEffect(() => {
+    captureSellerAttribution(window.location.search, window.location.href, document.referrer, window.sessionStorage);
+  }, []);
 
-  const handleSubmit = async () => {
-    if (!contact.first || !contact.email || !isValidPhone(contact.phone)) return;
-    setSubmitting(true);
-    try {
-      const { error } = await supabase.from("sell_leads").insert({
+  const startFunnel = () => {
+    const current = new URLSearchParams(window.location.search);
+    void navigate({
+      to: "/sell/details",
+      search: {
         address,
-        first_name: contact.first,
-        last_name: contact.last,
-        email: contact.email,
-        phone: phoneDigits(contact.phone),
-        factors,
-        sms_consent: smsConsent,
-        sms_consent_at: smsConsent ? new Date().toISOString() : null,
-        status: "new",
-      });
-      if (error) throw error;
-    } catch (err) {
-      console.error("Lead submission error:", err);
-    }
-    setSubmitting(false);
-    setStep("thanks");
+        address_line1: addressComponents?.line1,
+        city: addressComponents?.city,
+        state: addressComponents?.state,
+        postcode: addressComponents?.postcode,
+        county: addressComponents?.county,
+        lat: addressComponents?.lat.toString(),
+        lng: addressComponents?.lng.toString(),
+        address_provider: addressComponents?.provider,
+        address_place_id: addressComponents?.osm_id,
+        step: "1",
+        utm_source: current.get("utm_source") ?? undefined,
+        utm_medium: current.get("utm_medium") ?? undefined,
+        utm_campaign: current.get("utm_campaign") ?? undefined,
+        utm_term: current.get("utm_term") ?? undefined,
+        utm_content: current.get("utm_content") ?? undefined,
+        gclid: current.get("gclid") ?? undefined,
+        fbclid: current.get("fbclid") ?? undefined,
+        ref: current.get("ref") ?? undefined,
+      },
+    });
   };
 
   return (
     <SiteLayout>
-      <div
-        className={
-          step === "address"
-            ? "flex flex-col bg-[#e9f5f6] md:h-[calc(100svh-5rem)] md:min-h-[560px]"
-            : "contents"
-        }
-      >
-      <main
-        className={`flex items-start justify-center px-4 ${
-          step === "address"
-            ? "relative z-10 shrink-0 pt-10 pb-2 md:pt-[clamp(8px,2.4vh,28px)] md:pb-0"
-            : "flex-1 pt-10 pb-10 md:pt-16 md:pb-16 bg-background"
-        }`}
-      >
-        <div className={`w-full ${step === "address" ? "max-w-6xl" : "max-w-2xl"}`}>
-          {step === "address" && (
+      <div className="flex flex-col bg-[#e9f5f6] md:h-[calc(100svh-5rem)] md:min-h-[560px]">
+      <main className="relative z-10 flex shrink-0 items-start justify-center px-4 pt-10 pb-2 md:pt-[clamp(8px,2.4vh,28px)] md:pb-0">
+        <div className="w-full max-w-6xl">
             <section className="text-center animate-in fade-in duration-500 mx-auto">
               <h1 className="text-3xl md:text-[clamp(30px,5.4vh,60px)] font-extrabold leading-tight text-red whitespace-nowrap text-center font-display">
                 Cash In 3 Days For Your House.
@@ -143,19 +97,17 @@ function SellPage() {
               </p>
 
               <div className="max-w-2xl mx-auto">
-                <div className="mt-8 md:mt-[clamp(8px,1.8vh,24px)] relative">
-                  <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-red z-10" />
-                  <Input
-                    value={address}
-                    onChange={(e) => setAddress(e.target.value)}
-                    placeholder="Enter Your Property Address..."
-                    className="pl-12 h-14 md:h-[clamp(40px,5.4vh,56px)] text-base shadow-sm border-2 bg-white"
-                  />
-                </div>
+                <AddressAutocomplete
+                  value={address}
+                  onChange={setAddress}
+                  onSelect={setAddressComponents}
+                  showIcon
+                  inputClassName="h-14 md:h-[clamp(40px,5.4vh,56px)] border-2 bg-white pl-12 text-base shadow-sm"
+                />
 
                 <button
                   disabled={address.trim().length < 4}
-                  onClick={() => setStep("qualify")}
+                  onClick={startFunnel}
                   className="mt-4 md:mt-[clamp(8px,1.6vh,16px)] w-full rounded-lg bg-red text-white py-4 md:py-[clamp(6px,1.5vh,16px)] px-6 shadow-[0_6px_0_0_color-mix(in_oklab,var(--red)_60%,transparent)] hover:brightness-110 active:translate-y-[2px] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <div className="text-2xl md:text-[clamp(18px,2.9vh,24px)] font-bold leading-tight">
@@ -165,8 +117,6 @@ function SellPage() {
                     Our Service Is 100% FREE! No Strings Attached.
                   </div>
                 </button>
-
-
               </div>
 
               <p className="mt-8 md:mt-[clamp(10px,2.4vh,28px)] text-base md:text-[clamp(14px,2.6vh,24px)] font-extrabold italic leading-snug whitespace-nowrap text-center">
@@ -174,206 +124,9 @@ function SellPage() {
                 <span className="text-foreground not-italic">As-Is With Our Team Since 2005</span>
               </p>
             </section>
-          )}
-
-          {step === "qualify" && (
-            <section className="animate-in fade-in duration-500">
-              <h2 className="text-2xl md:text-4xl font-extrabold text-center text-foreground leading-tight font-display">
-                Would You Consider Selling This Property For{" "}
-                <span className="text-red underline decoration-red/40 underline-offset-4">
-                  Below Market Value
-                </span>{" "}
-                For A{" "}
-                <span className="text-red underline decoration-red/40 underline-offset-4">
-                  Quick Cash Deal
-                </span>
-                ?
-              </h2>
-
-              <div className="mt-10 grid md:grid-cols-2 gap-4">
-                <Card
-                  onClick={() => setStep("factors")}
-                  className="p-6 cursor-pointer border-2 hover:border-red hover:shadow-lg transition-all bg-card"
-                >
-                  <div className="flex gap-4 items-start">
-                    <CheckCircle2 className="w-8 h-8 text-red shrink-0 mt-1" />
-                    <p className="text-sm md:text-base text-foreground">
-                      <span className="font-bold">YES</span>, I Would Sell This Property For{" "}
-                      <span className="italic font-bold underline">Below Market Value</span> In
-                      Exchange For A <span className="font-bold">Simple, Easy, Fast, Cash Transaction!</span>
-                    </p>
-                  </div>
-                </Card>
-                <Card
-                  onClick={() => setStep("sorry")}
-                  className="p-6 cursor-pointer border-2 hover:border-muted-foreground hover:shadow-lg transition-all bg-muted"
-                >
-                  <div className="flex gap-4 items-start">
-                    <Hourglass className="w-8 h-8 text-muted-foreground shrink-0 mt-1" />
-                    <p className="text-sm md:text-base text-muted-foreground">
-                      <span className="font-bold">NO</span>, I Am <span className="font-bold">ONLY</span> Looking For{" "}
-                      <span className="font-bold underline">Full Market Value</span> And Willing To{" "}
-                      <span className="font-bold">Wait 6-12 Months</span> To Sell This Property.
-                    </p>
-                  </div>
-                </Card>
-              </div>
-            </section>
-          )}
-
-          {step === "factors" && (
-            <section className="animate-in fade-in duration-500">
-              <h2 className="text-xl md:text-3xl font-extrabold text-center text-foreground whitespace-nowrap font-display">
-                What <span className="text-red">Factors</span> Have Led You To Sell This Property?
-              </h2>
-              <p className="text-center text-sm text-muted-foreground mt-2">(Please Explain)</p>
-
-              <div className="mt-8 relative">
-                <MessageSquare className="absolute left-4 top-4 w-5 h-5 text-muted-foreground" />
-                <Textarea
-                  value={factors}
-                  onChange={(e) => setFactors(e.target.value)}
-                  placeholder="Financial Issues, Divorce, Inheritance, Vacant Property, Foreclosure, Medical Emergency, Etc..."
-                  className="pl-12 min-h-[180px] text-base border-2"
-                />
-              </div>
-
-              <div className="flex justify-center mt-6">
-                <Button
-                  size="lg"
-                  disabled={factors.trim().length < 3}
-                  onClick={() => setStep("contact")}
-                  className="px-12 h-14 text-lg font-bold uppercase bg-red hover:bg-red/90"
-                >
-                  Next <ArrowRight className="ml-2" />
-                </Button>
-              </div>
-            </section>
-          )}
-
-          {step === "contact" && (
-            <section className="animate-in fade-in duration-500">
-              <p className="text-center font-bold tracking-wide text-red flex items-center justify-center gap-2">
-                <DollarSign className="w-5 h-5" /> YOUR OFFER IS READY!{" "}
-                <DollarSign className="w-5 h-5" />
-              </p>
-              <h2 className="mt-2 text-3xl md:text-4xl font-extrabold text-center text-foreground font-display">
-                Where Can We Send Your{" "}
-                <span className="block text-red italic">Fast, Cash, Offer?</span>
-              </h2>
-
-              <div className="mt-8 space-y-3">
-                <FormRow icon={<User className="w-5 h-5" />}>
-                  <Input
-                    placeholder="First Name"
-                    value={contact.first}
-                    onChange={(e) => setContact({ ...contact, first: e.target.value })}
-                    className="border-0 h-12 focus-visible:ring-0 shadow-none"
-                  />
-                </FormRow>
-                <FormRow icon={<User className="w-5 h-5" />}>
-                  <Input
-                    placeholder="Last Name"
-                    value={contact.last}
-                    onChange={(e) => setContact({ ...contact, last: e.target.value })}
-                    className="border-0 h-12 focus-visible:ring-0 shadow-none"
-                  />
-                </FormRow>
-                <FormRow icon={<Mail className="w-5 h-5" />}>
-                  <Input
-                    type="email"
-                    placeholder="Email Address"
-                    value={contact.email}
-                    onChange={(e) => setContact({ ...contact, email: e.target.value })}
-                    className="border-0 h-12 focus-visible:ring-0 shadow-none"
-                  />
-                </FormRow>
-                <FormRow icon={<Phone className="w-5 h-5" />}>
-                  <Input
-                    type="tel"
-                    inputMode="tel"
-                    autoComplete="tel"
-                    placeholder="Phone Number"
-                    value={contact.phone}
-                    onChange={(e) => setContact({ ...contact, phone: nextPhoneValue(contact.phone, e.target.value, e.target.selectionStart) })}
-                    className="border-0 h-12 focus-visible:ring-0 shadow-none"
-                  />
-                </FormRow>
-              </div>
-
-              <label className="mt-5 flex items-start gap-3 text-[0.78rem] leading-relaxed text-muted-foreground text-left">
-                <input
-                  type="checkbox"
-                  checked={smsConsent}
-                  onChange={(e) => setSmsConsent(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 shrink-0 accent-[var(--red)]"
-                />
-                <span>
-                  By checking this box, I agree to receive text messages from {BUSINESS.legalName}{" "}
-                  about my cash offer at the number provided. Message and data rates may apply.
-                  Message frequency varies. Reply STOP to opt out, HELP for help. Consent is not a
-                  condition of any purchase or service. See our{" "}
-                  <Link to="/privacy" className="text-red font-semibold">
-                    Privacy Policy
-                  </Link>{" "}
-                  and{" "}
-                  <Link to="/sms-terms" className="text-red font-semibold">
-                    SMS Terms
-                  </Link>
-                  .
-                </span>
-              </label>
-
-              <Button
-                size="lg"
-                onClick={handleSubmit}
-                disabled={
-                  submitting || !contact.first || !contact.email || !isValidPhone(contact.phone) || !smsConsent
-                }
-                className="mt-6 w-full h-14 text-lg font-extrabold uppercase tracking-wide bg-red hover:bg-red/90"
-              >
-                {submitting ? "Sending..." : "See Your Offer"} <DollarSign className="ml-2" />
-              </Button>
-
-              <TrustRow />
-            </section>
-          )}
-
-          {step === "thanks" && (
-            <section className="text-center animate-in fade-in duration-500">
-              <CheckCircle2 className="w-20 h-20 text-red mx-auto" />
-              <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-foreground font-display">
-                You're All Set, {contact.first}!
-              </h2>
-              <p className="mt-4 text-lg text-muted-foreground max-w-md mx-auto">
-                One Of Our Cash-Buying Specialists Will Reach Out Within{" "}
-                <span className="font-bold text-foreground">24 Hours</span> With Your No-Obligation
-                Offer On <span className="font-bold text-foreground">{address}</span>.
-              </p>
-            </section>
-          )}
-
-          {step === "sorry" && (
-            <section className="text-center animate-in fade-in duration-500">
-              <Frown className="w-20 h-20 text-muted-foreground mx-auto" />
-              <h2 className="mt-4 text-3xl md:text-4xl font-extrabold text-foreground font-display">
-                We're Sorry...
-              </h2>
-              <p className="mt-4 text-xl md:text-2xl font-bold text-foreground whitespace-nowrap">
-                We Are Unable To Make An Offer On Your Home At This Time.
-              </p>
-              <p className="mt-4 text-muted-foreground">
-                Zombie Houses Specializes In Fast Cash Purchases Below Market Value.
-                <br />
-                For Full Retail Price, We Recommend Listing With A Local Agent.
-              </p>
-            </section>
-          )}
         </div>
       </main>
 
-      {step === "address" && (
-        <>
           <section
             aria-hidden="true"
             className="relative z-0 w-full overflow-hidden bg-cover bg-bottom bg-no-repeat md:min-h-0 md:flex-1 md:[container-type:size] md:-mt-[var(--sky-lift)] md:[--sky-lift:clamp(40px,12vh,110px)]"
@@ -382,21 +135,17 @@ function SellPage() {
             <div
               className="flex w-full flex-col items-stretch px-[10px] pt-3 md:absolute md:inset-x-0 md:bottom-0 md:flex-row md:items-end md:pt-0 md:[--u:min(1.2px,calc(100cqw/1440),calc((100cqh-var(--sky-lift))/380))]"
             >
-              {/* col 1: grey house (hidden on mobile) */}
               <div className="hidden md:flex md:w-[21.2%] flex-col items-center justify-end px-[5px] md:pb-[calc(var(--u)*10)]">
                 <img src={greyHouse} alt="" className="block md:w-[calc(var(--u)*281)] max-w-full" />
               </div>
-              {/* col 2: 'Sold In 3 Days' bubble overlapping the teal house */}
               <div className="flex w-full md:w-[28.7%] flex-col items-center justify-end px-[5px]">
                 <img src={bubbleSold} alt="" className="block max-w-[calc(100%-40px)] md:max-w-none md:w-[calc(var(--u)*357)] md:mb-[calc(var(--u)*-30)]" />
                 <img src={tealHouse} alt="" className="relative block w-[calc(100%+50px)] -ml-[50px] max-w-none md:w-[calc(var(--u)*447)] md:ml-[calc(var(--u)*-50)]" />
               </div>
-              {/* col 3: 'For Sale By Owner' bubble overlapping the white house */}
               <div className="flex w-full md:w-[29.2%] flex-col items-center justify-end px-[5px]">
                 <img src={bubbleFsbo} alt="" className="block max-w-[calc(100%-40px)] md:max-w-none md:w-[calc(var(--u)*364)] md:mb-[calc(var(--u)*-20)]" />
                 <img src={whiteHouse} alt="" className="relative block w-full md:w-[calc(var(--u)*404)]" />
               </div>
-              {/* col 4: grey house again (hidden on mobile) */}
               <div className="hidden md:flex md:w-[21%] flex-col items-center justify-end px-[5px] md:pb-[calc(var(--u)*10)]">
                 <img src={greyHouse} alt="" className="block md:w-[calc(var(--u)*288)] max-w-full" />
               </div>
@@ -431,12 +180,7 @@ function SellPage() {
               </div>
             </div>
           </section>
-        </>
-      )}
       </div>
-
-      {step === "address" && (
-        <>
 
           <section className="w-full bg-background py-16 md:py-24">
             <div className="max-w-6xl mx-auto px-4 md:px-8 text-center">
@@ -482,8 +226,6 @@ function SellPage() {
               </div>
             </div>
           </section>
-
-
 
           <section className="w-full bg-muted py-12 md:py-16">
             <div className="max-w-6xl mx-auto px-4 md:px-8">
@@ -559,8 +301,6 @@ function SellPage() {
               </div>
             </div>
           </section>
-        </>
-      )}
     </SiteLayout>
   );
 }
