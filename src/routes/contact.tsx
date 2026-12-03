@@ -109,7 +109,7 @@ function ContactPage() {
             {sent ? (
               <div role="status" className="flex min-h-[420px] flex-col items-center justify-center py-10 text-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red/10 text-red"><CheckCircle2 className="h-7 w-7" /></span>
-                <h2 className="mt-5 font-display text-3xl font-bold">Thanks, we'll be in touch soon</h2>
+                <h2 className="mt-5 font-display text-3xl font-bold">Thanks, We'll Be In Touch Soon</h2>
                 <p className="mt-3 max-w-sm text-sm leading-6 text-muted-foreground">Your message has been received. Our team will respond using the contact details you provided.</p>
               </div>
             ) : (
