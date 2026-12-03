@@ -13,5 +13,5 @@
 
 - Nav uses a funnel variant while sharing the header and logo markup, so funnel-only phone navigation cannot restyle the default site header.
 - Seller timeline normalization and display helpers live in seller-funnel.ts, so legacy inputs persist as canonical values and CRM/email labels agree.
-- Seller question headings share QuestionTitle, while progress sits outside the centered question content, so all steps retain consistent desktop typography and progress position.
+- Seller question headings share QuestionTitle in a top-aligned centered column; a measured spacer aligns the reserved Back row with the first illustration card, so Back and progress stay fixed across steps.
 - Public contact messages use server-only admin inserts and admin-only browser reads; their alerts reuse the seller-alert delivery configuration without sharing public write access.

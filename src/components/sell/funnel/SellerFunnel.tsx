@@ -1,6 +1,6 @@
 import { ClientOnly, Link, useNavigate } from "@tanstack/react-router";
 import { Check, ChevronLeft, Loader2 } from "lucide-react";
-import { Suspense, lazy, useEffect, useState } from "react";
+import { Suspense, lazy, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Nav } from "@/components/Nav";
 import { AddressAutocomplete } from "@/components/sell/AddressAutocomplete";
 import { SellerFunnelIllustration } from "@/components/sell/funnel/SellerFunnelIllustration";
@@ -159,6 +159,36 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   const [formError, setFormError] = useState("");
   const [resuming, setResuming] = useState(Boolean(search.lead));
   const step = credentials ? requestedStep : "1";
+  const backSpacerRef = useRef<HTMLDivElement>(null);
+  const backRowRef = useRef<HTMLDivElement>(null);
+
+  useLayoutEffect(() => {
+    const align = () => {
+      const spacer = backSpacerRef.current;
+      const back = backRowRef.current;
+      const card = document.querySelector("[data-seller-first-card]");
+      if (!spacer || !back) return;
+      if (window.innerWidth < 1024 || !card) {
+        spacer.style.height = "0px";
+        return;
+      }
+      const current = spacer.getBoundingClientRect().height;
+      const next = Math.max(0, current + (card.getBoundingClientRect().top - back.getBoundingClientRect().top));
+      if (Math.abs(next - current) > 0.5) spacer.style.height = `${next}px`;
+    };
+    align();
+    const frame = window.requestAnimationFrame(align);
+    const observer = new ResizeObserver(align);
+    observer.observe(document.documentElement);
+    const card = document.querySelector("[data-seller-first-card]");
+    if (card) observer.observe(card);
+    window.addEventListener("resize", align);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("resize", align);
+    };
+  }, [step, credentials, resuming]);
   const [numeric, setNumeric] = useState({ bedrooms: "", bathrooms: "", garage_spaces: "0", carport_spaces: "0", asking_price: "", best_cash_price: "" });
 
   useEffect(() => {
@@ -317,8 +347,8 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
     content = (
       <section className="flex min-h-0 flex-1 flex-col lg:min-h-fit">
         <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(24px,1.9vw,30px)] [@media(min-width:1024px)_and_(max-height:760px)]:mt-2">Get Your FREE Cash Offer In 7 Minutes</h1>
-        <p className="mt-2 text-sm text-muted-foreground md:text-base lg:mt-1 lg:text-sm">A few quick questions about your property, then you're done.</p>
-        <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 flex flex-col rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6 lg:mt-3 lg:min-h-fit lg:flex-1 lg:px-5 lg:py-4 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1">
+        <p className="mt-2 text-sm text-muted-foreground md:text-base lg:mt-0.5 lg:text-sm">A few quick questions about your property, then you're done.</p>
+        <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 flex flex-col rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6 lg:mt-0 lg:min-h-fit lg:flex-1 lg:px-5 lg:py-0.5">
           <div>
             <label htmlFor="seller-address" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold text-foreground">Property Address</label>
             <AddressAutocomplete
@@ -329,60 +359,60 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
               onBlur={() => validateContactField("address")}
               aria-invalid={Boolean(errors.address)}
               aria-describedby={errors.address ? "seller-address-error" : undefined}
-              inputClassName="h-12 lg:h-10 border-black/10"
+              inputClassName="h-12 lg:h-9 border-black/10"
             />
             <FieldError id="seller-address-error" message={errors.address} />
           </div>
-          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1.5">
             <div>
               <label htmlFor="first-name" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">First Name</label>
-              <input id="first-name" autoComplete="given-name" value={contact.first_name} onChange={(event) => setContact({ ...contact, first_name: event.target.value })} onBlur={() => validateContactField("first_name")} aria-invalid={Boolean(errors.first_name)} className={fieldClass} />
+              <input id="first-name" autoComplete="given-name" value={contact.first_name} onChange={(event) => setContact({ ...contact, first_name: event.target.value })} onBlur={() => validateContactField("first_name")} aria-invalid={Boolean(errors.first_name)} className={cn(fieldClass, "lg:h-9")} />
               <FieldError id="first-name-error" message={errors.first_name} />
             </div>
             <div>
               <label htmlFor="last-name" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Last Name</label>
-              <input id="last-name" autoComplete="family-name" value={contact.last_name} onChange={(event) => setContact({ ...contact, last_name: event.target.value })} onBlur={() => validateContactField("last_name")} aria-invalid={Boolean(errors.last_name)} className={fieldClass} />
+              <input id="last-name" autoComplete="family-name" value={contact.last_name} onChange={(event) => setContact({ ...contact, last_name: event.target.value })} onBlur={() => validateContactField("last_name")} aria-invalid={Boolean(errors.last_name)} className={cn(fieldClass, "lg:h-9")} />
               <FieldError id="last-name-error" message={errors.last_name} />
             </div>
           </div>
-          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
           <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1.5">
             <div>
               <label htmlFor="seller-email" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Email</label>
-              <input id="seller-email" type="email" autoComplete="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} onBlur={() => validateContactField("email")} aria-invalid={Boolean(errors.email)} className={fieldClass} />
+              <input id="seller-email" type="email" autoComplete="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} onBlur={() => validateContactField("email")} aria-invalid={Boolean(errors.email)} className={cn(fieldClass, "lg:h-9")} />
               <FieldError id="seller-email-error" message={errors.email} />
             </div>
             <div>
               <label htmlFor="seller-phone" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Mobile Phone</label>
-              <input id="seller-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(813) 555-0123" value={contact.phone} onChange={(event) => setContact({ ...contact, phone: nextPhoneValue(contact.phone, event.target.value, event.target.selectionStart) })} onBlur={() => validateContactField("phone")} aria-invalid={Boolean(errors.phone)} className={fieldClass} />
+              <input id="seller-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(813) 555-0123" value={contact.phone} onChange={(event) => setContact({ ...contact, phone: nextPhoneValue(contact.phone, event.target.value, event.target.selectionStart) })} onBlur={() => validateContactField("phone")} aria-invalid={Boolean(errors.phone)} className={cn(fieldClass, "lg:h-9")} />
               <FieldError id="seller-phone-error" message={errors.phone} />
             </div>
           </div>
-          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
           <fieldset className="mt-5 lg:mt-3">
-            <legend className="mb-2 text-xs font-semibold">How soon are you looking to sell?</legend>
+            <legend className="mb-2 lg:mb-1 text-xs font-semibold">How soon are you looking to sell?</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {SELLER_TIMELINE_OPTIONS.map((option) => (
-                <button key={option.value} type="button" aria-pressed={contact.timeline === option.value} onClick={() => { setContact({ ...contact, timeline: option.value }); setErrors((current) => ({ ...current, timeline: undefined })); }} className={cn("h-10 lg:h-9 rounded-full border px-2 text-sm font-semibold transition-colors", contact.timeline === option.value ? "border-red bg-red text-primary-foreground" : "border-black/15 bg-white text-foreground hover:border-red")}>{option.label}</button>
+                <button key={option.value} type="button" aria-pressed={contact.timeline === option.value} onClick={() => { setContact({ ...contact, timeline: option.value }); setErrors((current) => ({ ...current, timeline: undefined })); }} className={cn("h-10 lg:h-8 rounded-full border px-2 text-sm font-semibold transition-colors", contact.timeline === option.value ? "border-red bg-red text-primary-foreground" : "border-black/15 bg-white text-foreground hover:border-red")}>{option.label}</button>
               ))}
             </div>
             <FieldError id="timeline-error" message={errors.timeline} />
           </fieldset>
-          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
           <div className="mt-5 flex items-start gap-3 lg:mt-3 lg:gap-2">
             <Checkbox id="seller-sms-consent" checked={smsOptIn} onCheckedChange={(checked) => setSmsOptIn(checked === true)} className="mt-0.5 h-5 w-5 border-black/25 data-[state=checked]:border-red data-[state=checked]:bg-red" />
             <div>
               <label htmlFor="seller-sms-consent" className="cursor-pointer text-xs font-medium leading-relaxed text-foreground lg:text-[13px] lg:leading-snug">{SMS_CONSENT_LABEL} <span className="font-normal text-muted-foreground">(Optional)</span></label>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground lg:mt-1 lg:text-[11px] lg:leading-snug">{SMS_CONSENT_DISCLOSURE.split("View our Terms and Privacy Policy.")[0]}View our <Link to="/terms" target="_blank" rel="noreferrer" className="underline">Terms</Link> and <Link to="/privacy" target="_blank" rel="noreferrer" className="underline">Privacy Policy</Link>.</p>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground lg:mt-0.5 lg:text-[11px] lg:leading-snug">{SMS_CONSENT_DISCLOSURE.split("View our Terms and Privacy Policy.")[0]}View our <Link to="/terms" target="_blank" rel="noreferrer" className="underline">Terms</Link> and <Link to="/privacy" target="_blank" rel="noreferrer" className="underline">Privacy Policy</Link>.</p>
             </div>
           </div>
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="seller-company">Company</label><input id="seller-company" tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} /></div>
-          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
-          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-3 lg:h-12 lg:shrink-0")}>
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
+          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-3 lg:h-10 lg:shrink-0")}>
             {busy && <Loader2 className="h-5 w-5 animate-spin" />}{busy ? "Saving..." : "Continue"}
           </button>
-          <p className="mt-4 lg:mt-2 text-center text-[11px] leading-relaxed text-muted-foreground"><LegalLinks text={SUBMIT_CONSENT_LINE} /></p>
+          <p className="mt-4 lg:mt-0.5 text-center text-[11px] leading-relaxed text-muted-foreground"><LegalLinks text={SUBMIT_CONSENT_LINE} /></p>
         </form>
         <p className="mt-5 text-center text-sm text-muted-foreground lg:hidden">Questions? Call <a href={`tel:${BUSINESS.phoneHref}`} className="font-semibold text-foreground">{BUSINESS.phone}</a></p>
       </section>
@@ -486,19 +516,16 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
           <main className="flex min-h-0 flex-col bg-background lg:h-full lg:items-center lg:overflow-y-auto">
             <div className="mx-auto flex min-h-full w-full min-w-0 max-w-[640px] flex-1 flex-col justify-start self-center px-5 py-7 lg:h-full lg:min-h-0 lg:px-8 lg:py-3">
               <SellerFunnelProgress step={step} compact className="w-full shrink-0" />
-              {(step === "1" || !credentials) ? (
-                <>
-                  <div className="hidden lg:block flex-grow-[1.4] basis-0 min-h-0 max-h-8" aria-hidden="true" />
-                  {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
-                  {formError && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
-                </>
-              ) : (
-                <div className="flex min-h-0 flex-1 flex-col justify-center">
-                  {step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
-                  {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
-                  {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
+              <div ref={backSpacerRef} data-seller-back-spacer className="hidden lg:block shrink-0" aria-hidden="true" />
+              {step !== "done" && credentials && step !== "1" ? (
+                <div ref={backRowRef} data-seller-back className="mb-5 flex shrink-0">
+                  <button type="button" onClick={goBack} className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>
                 </div>
+              ) : (
+                <div ref={backRowRef} data-seller-back className="mb-5 hidden h-[20px] shrink-0 lg:block" aria-hidden="true" />
               )}
+              {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
+              {formError && !["5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
             </div>
           </main>
         </div>

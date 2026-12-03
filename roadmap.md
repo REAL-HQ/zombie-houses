@@ -74,3 +74,8 @@
 - [x] Build the /contact form with optional phone/SMS consent and accessible validation/success states.
 - [x] Add the admin Messages inbox, detail view, navigation, and contact alert email without changing seller-funnel behavior.
 - [x] Add and run contact/seller regression tests; verify public submission and draft-only TEST storage, then commit without accepting, deploying, or merging.
+
+# DEV-2 Funnel Back Alignment
+- [x] Top-align illustration cards and align the reserved Back row with the first card; tighten only step-1 form internals.
+- [x] Verify exact Back alignment on every step at four desktop sizes, mobile spacer behavior, pinned progress, one-line headings, bubble clearance, full navigation, and 127 regression tests; commit in this draft only.
+- [ ] Resolve step-1 short-desktop fold: exact requested classes leave legal bottom 751.28px at 1366x700 and 743.95px at 1280x720; blocked on approval to depart from the supplied spacing values.

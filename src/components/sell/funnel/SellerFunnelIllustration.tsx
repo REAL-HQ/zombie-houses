@@ -6,12 +6,13 @@ import { bulletsForStep, type PanelBullet } from "./funnel-panel-copy";
 
 function BulletCards({ bullets }: { bullets: PanelBullet[] }) {
   return (
-    <ul className="flex min-h-0 flex-1 flex-col justify-center gap-2 overflow-visible pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:gap-1.5 [@media(min-width:1024px)_and_(max-height:760px)]:pb-6">
-      {bullets.map((bullet) => {
+    <ul className="flex min-h-0 flex-1 flex-col justify-start gap-2 overflow-visible pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:gap-1.5 [@media(min-width:1024px)_and_(max-height:760px)]:pb-6">
+      {bullets.map((bullet, index) => {
         const Icon = bullet.icon;
         return (
           <li
             key={bullet.title}
+            data-seller-first-card={index === 0 ? "" : undefined}
             className="flex items-start gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-[0_6px_18px_rgba(15,23,42,0.08)] ring-1 ring-black/5 [@media(min-width:1024px)_and_(max-height:760px)]:py-2"
           >
             <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red text-white">
