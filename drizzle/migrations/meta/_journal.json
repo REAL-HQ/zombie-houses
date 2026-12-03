@@ -36,6 +36,13 @@
       "when": 1796274331516,
       "tag": "0004_add_seller_lead_stage_tracking",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796275192026,
+      "tag": "0005_add_lead_alert_recipients_and_tracking",
+      "breakpoints": true
     }
   ]
 }

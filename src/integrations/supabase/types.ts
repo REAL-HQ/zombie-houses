@@ -75,6 +75,33 @@ export type Database = {
         }
         Relationships: []
       }
+      notification_recipients: {
+        Row: {
+          active: boolean
+          created_at: string
+          created_by: string | null
+          email: string
+          id: string
+          label: string | null
+        }
+        Insert: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          email: string
+          id?: string
+          label?: string | null
+        }
+        Update: {
+          active?: boolean
+          created_at?: string
+          created_by?: string | null
+          email?: string
+          id?: string
+          label?: string | null
+        }
+        Relationships: []
+      }
       quote_requests: {
         Row: {
           admin_notes: string | null
@@ -241,6 +268,9 @@ export type Database = {
           address_line1: string | null
           address_place_id: string | null
           address_provider: string | null
+          alert_complete_sent_at: string | null
+          alert_last_error: string | null
+          alert_new_sent_at: string | null
           answers: Json
           asking_price: number | null
           assigned_to: string | null
@@ -308,6 +338,9 @@ export type Database = {
           address_line1?: string | null
           address_place_id?: string | null
           address_provider?: string | null
+          alert_complete_sent_at?: string | null
+          alert_last_error?: string | null
+          alert_new_sent_at?: string | null
           answers?: Json
           asking_price?: number | null
           assigned_to?: string | null
@@ -375,6 +408,9 @@ export type Database = {
           address_line1?: string | null
           address_place_id?: string | null
           address_provider?: string | null
+          alert_complete_sent_at?: string | null
+          alert_last_error?: string | null
+          alert_new_sent_at?: string | null
           answers?: Json
           asking_price?: number | null
           assigned_to?: string | null

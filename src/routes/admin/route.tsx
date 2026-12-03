@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createFileRoute, Outlet, redirect, useLocation, useNavigate } from "@tanstack/react-router";
-import { Kanban, LogOut, Menu, Users, Wrench } from "lucide-react";
+import { Kanban, LogOut, Menu, Settings, Users, Wrench } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,7 @@ const NAV_ITEMS = [
   { to: "/admin/leads", label: "Leads", icon: Users },
   { to: "/admin/pipeline", label: "Pipeline", icon: Kanban },
   { to: "/admin/service-leads", label: "Service Leads", icon: Wrench },
+  { to: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 
 function AdminRoute() {

@@ -172,6 +172,8 @@ export const createSellerLead = createServerFn({ method: "POST" })
       console.error("Seller lead creation failed", error.message);
       throw new Error("We couldn't save your information. Please try again.");
     }
+    const { deliverLeadAlertAfterWrite } = await import("./lead-alerts.server");
+    void deliverLeadAlertAfterWrite(lead.id, "new");
     return { leadId: lead.id, token };
   });
 
@@ -206,6 +208,8 @@ export const completeSellerLead = createServerFn({ method: "POST" })
       last_step: 12,
     }).eq("id", lead.id);
     if (error) throw new Error("We couldn't submit your answers. Please try again.");
+    const { deliverLeadAlertAfterWrite } = await import("./lead-alerts.server");
+    void deliverLeadAlertAfterWrite(lead.id, "complete");
     return { ok: true };
   });
 

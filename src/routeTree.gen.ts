@@ -30,6 +30,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as RescueIndexRouteImport } from './routes/rescue/index'
 import { Route as SellDetailsRouteImport } from './routes/sell_.details'
 import { Route as RescueSlugRouteImport } from './routes/rescue/$slug'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminServiceLeadsRouteImport } from './routes/admin/service-leads'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin/reset-password'
 import { Route as AdminPipelineRouteImport } from './routes/admin/pipeline'
@@ -142,6 +143,11 @@ const RescueSlugRoute = RescueSlugRouteImport.update({
   path: '/rescue/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminServiceLeadsRoute = AdminServiceLeadsRouteImport.update({
   id: '/service-leads',
   path: '/service-leads',
@@ -198,6 +204,7 @@ export interface FileRoutesByFullPath {
   '/admin/pipeline': typeof AdminPipelineRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell/details': typeof SellDetailsRoute
   '/rescue/': typeof RescueIndexRoute
@@ -227,6 +234,7 @@ export interface FileRoutesByTo {
   '/admin/pipeline': typeof AdminPipelineRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell/details': typeof SellDetailsRoute
   '/rescue': typeof RescueIndexRoute
@@ -257,6 +265,7 @@ export interface FileRoutesById {
   '/admin/pipeline': typeof AdminPipelineRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
+  '/admin/settings': typeof AdminSettingsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell_/details': typeof SellDetailsRoute
   '/rescue/': typeof RescueIndexRoute
@@ -288,6 +297,7 @@ export interface FileRouteTypes {
     | '/admin/pipeline'
     | '/admin/reset-password'
     | '/admin/service-leads'
+    | '/admin/settings'
     | '/rescue/$slug'
     | '/sell/details'
     | '/rescue/'
@@ -317,6 +327,7 @@ export interface FileRouteTypes {
     | '/admin/pipeline'
     | '/admin/reset-password'
     | '/admin/service-leads'
+    | '/admin/settings'
     | '/rescue/$slug'
     | '/sell/details'
     | '/rescue'
@@ -346,6 +357,7 @@ export interface FileRouteTypes {
     | '/admin/pipeline'
     | '/admin/reset-password'
     | '/admin/service-leads'
+    | '/admin/settings'
     | '/rescue/$slug'
     | '/sell_/details'
     | '/rescue/'
@@ -526,6 +538,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RescueSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/service-leads': {
       id: '/admin/service-leads'
       path: '/service-leads'
@@ -577,6 +596,7 @@ interface AdminRouteRouteChildren {
   AdminPipelineRoute: typeof AdminPipelineRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   AdminServiceLeadsRoute: typeof AdminServiceLeadsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
@@ -585,6 +605,7 @@ const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminPipelineRoute: AdminPipelineRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   AdminServiceLeadsRoute: AdminServiceLeadsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(

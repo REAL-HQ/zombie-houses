@@ -40,7 +40,7 @@ describe('service destination rules', () => {
     ['Junk Removal', '/junk'], ['Hoarder & Estate Cleanouts', '/cleanouts'],
     ['Property Cleanouts', '/property-cleanouts'], ['Remodeling', '/remodel'],
     ['Sell Your House', '/sell'], ['Design & Shop the Look', '/design'], ['Rescue & Community', '/rescue'],
-  ]) test(`${title} opens ${path}`, () => { expect(serviceDestination(title ?? '')).toBe(path); });
+  ]) test(`${title} opens ${path}`, () => { expect(serviceDestination(title ?? '')?.to).toBe(path); });
   test('unknown services cannot navigate', () => { expect(serviceDestination('unknown')).toBeUndefined(); });
   test('ZIP prefill preserves five digits and leading zero', () => {
     expect(zipFromSearch('?zip=33602')).toBe('33602');

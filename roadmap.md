@@ -29,3 +29,13 @@
 - [x] Build pipeline configuration, KPIs, Kanban/List views, drag-and-drop, and optimistic stage updates.
 - [x] Verify typecheck/build, mocked admin flows and drag PATCH, signed-out redirects, and anonymous/non-admin RLS.
 - [x] Commit the draft changes without publishing or creating auth users.
+
+# Lead Alerts + Settings — Draft Part 3
+- [x] Add admin-only notification recipients and seller-lead alert delivery tracking.
+- [x] Build responsive new/completed alert HTML and text templates with focused tests.
+- [x] Add Settings recipient management, delivery status, test alert, and HTML preview.
+- [x] Wire non-blocking, idempotent new/completed alerts after lead writes.
+- [x] Open lead detail from CRM links and show alert delivery status in lead details.
+- [x] Verify rendering, provider configuration, permissions, and cleanup QA rows.
+- [ ] Run final desktop/mobile QA and commit without publishing.
+- [ ] Complete sender-domain setup and one real test send (blocked: no email domain configured).

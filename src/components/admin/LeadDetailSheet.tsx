@@ -125,6 +125,12 @@ export function LeadDetailSheet({ lead, open, onOpenChange, onStageChange, onNot
               <DetailRow label="Best cash price" value={formatMoney(lead.best_cash_price)} />
             </DetailSection>
 
+            <DetailSection title="Notifications">
+              <DetailRow label="New-lead alert" value={lead.alert_new_sent_at ? `Sent ${formatEt(lead.alert_new_sent_at)}` : "Not sent"} />
+              <DetailRow label="Completed-lead alert" value={lead.alert_complete_sent_at ? `Sent ${formatEt(lead.alert_complete_sent_at)}` : "Not sent"} />
+              <DetailRow label="Latest delivery error" value={lead.alert_last_error || "None"} />
+            </DetailSection>
+
             <DetailSection title="Attribution">
               <DetailRow label="Source" value={lead.source} />
               <DetailRow label="Landing page" value={lead.landing_page} />

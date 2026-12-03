@@ -15,7 +15,8 @@ export const SELLER_LEAD_COLUMNS = `
   submit_consent_text, consent_version, consent_ip, consent_user_agent,
   consent_page_url, consent_at, source, landing_page, referrer,
   utm_source, utm_medium, utm_campaign, utm_term, utm_content, gclid,
-  fbclid, owner_notes, assigned_to, is_test
+  fbclid, owner_notes, assigned_to, is_test,
+  alert_new_sent_at, alert_complete_sent_at, alert_last_error
 `;
 
 export type LeadFilters = {

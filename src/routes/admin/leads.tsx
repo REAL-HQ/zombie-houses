@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { z } from "zod";
 import { fallback, zodValidator } from "@tanstack/zod-adapter";
@@ -19,6 +19,7 @@ const searchSchema = z.object({
   sms: fallback(z.string(), "all").default("all"),
   date: fallback(z.string(), "all").default("all"),
   test: fallback(z.boolean(), false).default(false),
+  lead: z.string().uuid().optional().catch(undefined),
 });
 
 export const Route = createFileRoute("/admin/leads")({
@@ -56,8 +57,17 @@ function SellerLeadsPage() {
   const kpiLeads = useMemo(() => leads.filter((lead) => search.test || !lead.is_test), [leads, search.test]);
   const selected = selectedId ? leads.find((lead) => lead.id === selectedId) ?? null : null;
 
+  useEffect(() => {
+    if (search.lead) setSelectedId(search.lead);
+  }, [search.lead]);
+
+  function closeDetail() {
+    setSelectedId(null);
+    if (search.lead) void navigate({ search: (current) => ({ ...current, lead: undefined }), replace: true });
+  }
+
   function updateFilters(next: LeadFilters) {
-    void navigate({ search: { q: next.search, status: next.status, stage: next.stage, timeline: next.timeline, sms: next.sms, date: next.date, test: next.showTest }, replace: true });
+    void navigate({ search: { q: next.search, status: next.status, stage: next.stage, timeline: next.timeline, sms: next.sms, date: next.date, test: next.showTest, lead: search.lead }, replace: true });
   }
 
   return (
@@ -71,7 +81,7 @@ function SellerLeadsPage() {
       </div>
       <LeadFiltersBar filters={filters} onChange={updateFilters} />
       {loading ? <div className="rounded-2xl border-black/5 bg-card py-20 text-center text-sm text-muted-foreground shadow-sm">Loading seller leads…</div> : error ? <div role="alert" className="rounded-2xl border border-red/20 bg-red/5 p-6 text-sm text-red">{error}</div> : <SellerLeadsTable leads={filtered} onSelect={(lead: SellerLead) => setSelectedId(lead.id)} />}
-      <LeadDetailSheet lead={selected} open={selected !== null} onOpenChange={(open) => { if (!open) setSelectedId(null); }} onStageChange={updateStage} onNotesSave={updateNotes} onDelete={deleteLead} />
+      <LeadDetailSheet lead={selected} open={selected !== null} onOpenChange={(open) => { if (!open) closeDetail(); }} onStageChange={updateStage} onNotesSave={updateNotes} onDelete={deleteLead} />
     </div>
   );
 }
