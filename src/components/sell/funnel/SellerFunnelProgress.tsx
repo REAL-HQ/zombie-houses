@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-const labels = ["Your Info", "Property", "Details", "Done"] as const;
+const labels = ["Your Info", "Property", "Details", "Offer"] as const;
 
 export function SellerFunnelProgress({
   step,
