@@ -18,3 +18,4 @@ export function SellerFunnelProgress({ step, compact = false }: { step: string; 
     </div>
   );
 }
+

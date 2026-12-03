@@ -464,19 +464,23 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
 
   return (
     <div className="min-h-screen bg-background">
-      <header className="flex h-16 items-center justify-between border-b border-black/5 bg-background px-5 md:px-8">
+      <header className="flex h-16 items-center justify-between border-b border-black/5 bg-background px-5 md:px-8 lg:hidden">
         <Link to="/sell" aria-label="Back to Sell Your House"><img src={logo} alt="Zombie Houses" className="h-10 w-auto" /></Link>
         <a href={`tel:${BUSINESS.phoneHref}`} className="text-xs font-medium text-muted-foreground sm:text-sm">Questions? <span className="font-bold text-foreground">{BUSINESS.phone}</span></a>
       </header>
-      <div className="lg:grid lg:h-[calc(100svh-4rem)] lg:grid-cols-2">
-        <SellerFunnelIllustration />
-        <main className="bg-background lg:min-h-0 lg:overflow-y-auto">
+      <div className="lg:grid lg:h-svh lg:grid-cols-2">
+        <SellerFunnelIllustration step={step} />
+        <main className="bg-background lg:flex lg:min-h-0 lg:flex-col">
+          <div className="hidden h-12 shrink-0 items-center justify-end border-b border-black/5 px-8 lg:flex">
+            <a href={`tel:${BUSINESS.phoneHref}`} className="text-sm font-medium text-muted-foreground">Questions? <span className="font-bold text-foreground">{BUSINESS.phone}</span></a>
+          </div>
+          <div className="lg:min-h-0 lg:flex-1 lg:overflow-y-auto">
           <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-col px-5 py-7 lg:px-0 ${step === "1" || !credentials ? "justify-start lg:py-3" : "justify-center lg:py-6"}`}>
             <SellerFunnelProgress step={step} compact={step === "1" || !credentials} />
             {step !== "1" && step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
-            {step !== "done" && step !== "map" && <p className="mb-2 lg:mb-1.5 text-xs font-bold uppercase tracking-[0.16em] text-red">Step {step} of 12</p>}
             {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
             {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
+          </div>
           </div>
         </main>
       </div>

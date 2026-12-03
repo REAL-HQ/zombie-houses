@@ -8,3 +8,5 @@
 - Photo Quote AI runs through TanStack server functions with server-only streaming gateway helpers; never add new Edge Functions or silently replace a retired user-selected model.
 - Keep US phone formatting, normalization, and telephone links in the browser-safe phone helper module so forms and lead displays agree.
 - Seller-funnel public writes use token-secured TanStack server functions and the service-role client; anonymous database access stays revoked, resume tokens are hashed, and legal consent strings come from the shared consent module.
+
+- Seller funnel illustration receives the active step and sources supporting bullets from its dedicated browser-safe copy module, so the panel follows question navigation consistently.

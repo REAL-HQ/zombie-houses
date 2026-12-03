@@ -43,3 +43,7 @@
 # Funnel Visual Follow-up
 - [x] Apply exact desktop spacing, original illustration scaling, and lead sender default.
 - [x] Verify all four desktop measurements, step/question screenshots, 110 passing tests, and clean automatic build; remove both temporary QA leads and commit without publishing or accepting.
+
+# Superseding Light Funnel Panel
+- [x] Install supplied panel/copy/progress files and full-height shell; remove all step-number labels.
+- [x] Verify fold/legal line at all four sizes, cards/house separation, owner/agent fades, mobile, unchanged sender default, 110 passing tests and automatic build; commit without accepting or deploying.
