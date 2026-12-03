@@ -93,17 +93,19 @@ function ContactPage() {
   return (
     <SiteLayout>
       <section className="mx-auto max-w-6xl px-5 py-14 md:px-8 md:py-20">
-        <p className="text-sm font-bold uppercase tracking-wider text-red">Contact</p>
-        <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">Get In Touch</h1>
-        <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
-          <div className="space-y-5 text-base text-foreground lg:pt-3">
-            <p className="max-w-md leading-7 text-muted-foreground">Have a question about your property or our services? Send us a message or reach out directly.</p>
-            <p><strong>Phone:</strong> <a href={`tel:${BUSINESS.phoneHref}`} className="text-red underline">{BUSINESS.phone}</a></p>
-            <p><strong>Email:</strong> <a href={`mailto:${BUSINESS.email}`} className="break-all text-red underline">{BUSINESS.email}</a></p>
-            <p><strong>Address:</strong> {BUSINESS.address}</p>
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
+          <div>
+            <p data-contact-eyebrow className="text-sm font-bold uppercase tracking-wider text-red">Contact</p>
+            <h1 className="mt-2 font-display text-4xl font-extrabold tracking-tight text-foreground md:text-5xl">Get In Touch</h1>
+            <div className="mt-10 space-y-5 text-base text-foreground">
+              <p className="max-w-md leading-7 text-muted-foreground">Have a question about your property or our services? Send us a message or reach out directly.</p>
+              <p><strong>Phone:</strong> <a href={`tel:${BUSINESS.phoneHref}`} className="text-red underline">{BUSINESS.phone}</a></p>
+              <p><strong>Email:</strong> <a href={`mailto:${BUSINESS.email}`} className="break-all text-red underline">{BUSINESS.email}</a></p>
+              <p><strong>Address:</strong> {BUSINESS.address}</p>
+            </div>
           </div>
 
-          <div className="rounded-2xl border border-black/10 bg-card p-5 shadow-[0_14px_40px_rgba(15,23,42,0.07)] sm:p-7">
+          <div data-contact-card className="rounded-2xl border border-black/10 bg-card p-5 shadow-[0_14px_40px_rgba(15,23,42,0.07)] sm:p-7">
             {sent ? (
               <div role="status" className="flex min-h-[420px] flex-col items-center justify-center py-10 text-center">
                 <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red/10 text-red"><CheckCircle2 className="h-7 w-7" /></span>
