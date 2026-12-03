@@ -108,7 +108,9 @@ function SellPage() {
 
   return (
     <SiteLayout>
-      <main className="flex-1 flex items-start justify-center px-4 py-10 md:py-16 bg-background">
+      <main
+        className={`flex-1 flex items-start justify-center px-4 py-10 md:py-16 ${step === "address" ? "bg-[#e9f5f6]" : "bg-background"}`}
+      >
         <div className={`w-full ${step === "address" ? "max-w-6xl" : "max-w-2xl"}`}>
           {step === "address" && (
             <section className="text-center animate-in fade-in duration-500 mx-auto">
@@ -130,7 +132,7 @@ function SellPage() {
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="Enter Your Property Address..."
-                    className="pl-12 h-14 text-base shadow-sm border-2"
+                    className="pl-12 h-14 text-base shadow-sm border-2 bg-white"
                   />
                 </div>
 
