@@ -24,5 +24,5 @@ export function AddressConfirmationMap({ lat, lng }: { lat: number; lng: number 
     };
   }, [lat, lng]);
 
-  return <div ref={elementRef} className="h-64 w-full overflow-hidden rounded-xl border border-black/10" aria-label="Map showing the selected property location" />;
+  return <div ref={elementRef} className="h-64 w-full overflow-hidden rounded-xl border border-black/10 lg:h-[min(16rem,28svh)]" aria-label="Map showing the selected property location" />;
 }

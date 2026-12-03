@@ -61,4 +61,10 @@
 - [x] Apply supplied Nav/progress/shell and canonical timeline migration/labels.
 - [x] Verify 116 rule tests, all eleven question steps at four desktop sizes, full-height Continue/legal lines, mobile, and clean automatic build; remove temporary QA leads.
 - [x] Commit this draft without accepting, deploying, or merging.
-- [ ] Confirm hosted preview serves this request’s new commit (sync occurs after the turn).
+- [x] Confirm hosted preview serves phone-header commit 7926e46.
+
+# Funnel Pinned Progress and Unclipped Art
+- [x] Apply supplied shell, shared question title, unclipped bubble, and shorter desktop map.
+- [x] Verify every step at four desktop sizes and mobile: progress top 92px with zero spread, no scrolling, one-line question titles, and unclipped bubble with positive clearance; 116 tests pass and automatic build is clean.
+- [x] Remove all six temporary TEST leads; commit draft only without accepting, deploying, or merging.
+- [ ] Confirm hosted preview serves the new commit (requires platform commit sync).

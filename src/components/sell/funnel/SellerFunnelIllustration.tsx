@@ -6,13 +6,13 @@ import { bulletsForStep, type PanelBullet } from "./funnel-panel-copy";
 
 function BulletCards({ bullets }: { bullets: PanelBullet[] }) {
   return (
-    <ul className="flex min-h-0 flex-1 flex-col justify-center gap-2 overflow-hidden pb-1">
+    <ul className="flex min-h-0 flex-1 flex-col justify-center gap-2 overflow-visible pb-8 [@media(min-width:1024px)_and_(max-height:760px)]:gap-1.5 [@media(min-width:1024px)_and_(max-height:760px)]:pb-6">
       {bullets.map((bullet) => {
         const Icon = bullet.icon;
         return (
           <li
             key={bullet.title}
-            className="flex items-start gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-[0_6px_18px_rgba(15,23,42,0.08)] ring-1 ring-black/5"
+            className="flex items-start gap-3 rounded-2xl bg-white px-3 py-2.5 shadow-[0_6px_18px_rgba(15,23,42,0.08)] ring-1 ring-black/5 [@media(min-width:1024px)_and_(max-height:760px)]:py-2"
           >
             <span className="mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-red text-white">
               <Icon className="h-4 w-4" strokeWidth={2.25} />
@@ -66,18 +66,19 @@ export function SellerFunnelIllustration({ step }: { step: string }) {
           Sold As-Is.
         </h2>
         <div
-          className={`mt-4 flex min-h-0 flex-1 flex-col overflow-hidden transition-opacity duration-200 ease-out ${visible ? "opacity-100" : "opacity-0"}`}
+          className={`mt-4 flex min-h-0 flex-1 flex-col overflow-visible transition-opacity duration-200 ease-out ${visible ? "opacity-100" : "opacity-0"}`}
         >
           <BulletCards bullets={bullets} />
         </div>
       </div>
 
-      <div className="relative z-10 h-[28%] min-h-[150px] max-h-[240px] shrink-0 overflow-hidden">
+      <div className="relative z-10 h-[28%] min-h-[150px] max-h-[240px] shrink-0 overflow-visible">
         <div className="absolute inset-x-0 bottom-0 flex h-full items-end justify-center">
           <div className="relative flex h-full w-auto flex-col items-center justify-end">
             <img
               src={bubbleSold}
               alt="Zombie House Buyers, Sold In 3 Days"
+              data-seller-bubble
               className="relative z-10 mb-[-11%] w-[70%] max-w-[300px]"
             />
             <img src={tealHouse} alt="" className="relative h-[78%] w-auto max-w-[520px]" />

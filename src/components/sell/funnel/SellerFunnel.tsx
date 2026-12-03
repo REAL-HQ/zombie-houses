@@ -84,6 +84,22 @@ function OptionButtons({ options, value, onSelect, disabled }: { options: readon
   );
 }
 
+function QuestionTitle({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <h1
+      data-seller-question
+      className={cn(
+        "font-display text-2xl font-bold leading-tight lg:whitespace-nowrap lg:text-[clamp(18px,1.6vw,28px)]",
+        className,
+      )}
+    >
+      {children}
+    </h1>
+  );
+}
+
+
+
 function CurrencyField({ id, value, onChange, error }: { id: string; value: string; onChange: (value: string) => void; error?: string }) {
   return (
     <>
@@ -291,7 +307,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
 
   const renderQuestion = (title: string, options: readonly { value: string; label: string }[], key: SellerAnswerKey, currentStep: number) => (
     <section>
-      <h1 className="font-display text-2xl font-bold leading-tight lg:text-3xl">{title}</h1>
+      <QuestionTitle>{title}</QuestionTitle>
       <OptionButtons options={options} value={answers[key]} disabled={busy} onSelect={(value) => void chooseAnswer(key, value, currentStep, String(currentStep + 1))} />
     </section>
   );
@@ -384,9 +400,9 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   } else if (step === "map" && addressComponents) {
     content = (
       <section>
-        <h1 className="font-display text-2xl font-bold lg:text-3xl">Did we find your home?</h1>
+        <QuestionTitle>Did we find your home?</QuestionTitle>
         <p className="mb-5 mt-2 text-sm text-muted-foreground">{address}</p>
-        <ClientOnly fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}><Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-muted" />}><AddressMap lat={addressComponents.lat} lng={addressComponents.lng} /></Suspense></ClientOnly>
+        <ClientOnly fallback={<div className="h-64 lg:h-[min(16rem,28svh)] animate-pulse rounded-xl bg-muted" />}><Suspense fallback={<div className="h-64 lg:h-[min(16rem,28svh)] animate-pulse rounded-xl bg-muted" />}><AddressMap lat={addressComponents.lat} lng={addressComponents.lng} /></Suspense></ClientOnly>
         <OptionButtons options={[{ value: "Yes", label: "Yes, that's it" }, { value: "No", label: "No, it's not" }]} value={answers.address_confirmed} disabled={busy} onSelect={(value) => void chooseAnswer("address_confirmed", value, 2, "3")} />
       </section>
     );
@@ -399,7 +415,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   } else if (step === "5") {
     content = (
       <section>
-        <h1 className="font-display text-2xl font-bold lg:text-3xl">Please Confirm Your Home Details</h1>
+        <QuestionTitle>Please Confirm Your Home Details</QuestionTitle>
         <div className="mt-8 grid grid-cols-2 gap-4">
           <div><label htmlFor="bedrooms" className="mb-2 block text-sm font-semibold">Bedrooms</label><input id="bedrooms" type="number" min="0" max="30" step="1" inputMode="numeric" value={numeric.bedrooms} onChange={(event) => setNumeric({ ...numeric, bedrooms: event.target.value })} className={cn(fieldClass, "h-14")} /></div>
           <div><label htmlFor="bathrooms" className="mb-2 block text-sm font-semibold">Bathrooms</label><input id="bathrooms" type="number" min="0" max="30" step="0.5" inputMode="decimal" value={numeric.bathrooms} onChange={(event) => setNumeric({ ...numeric, bathrooms: event.target.value })} className={cn(fieldClass, "h-14")} /></div>
@@ -413,7 +429,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   } else if (step === "7") {
     content = (
       <section>
-        <h1 className="font-display text-2xl font-bold lg:text-3xl">How Many Covered Parking Spaces Do You Have?</h1>
+        <QuestionTitle>How Many Covered Parking Spaces Do You Have?</QuestionTitle>
         <div className="mt-8 grid grid-cols-2 gap-4">
           <div><label htmlFor="garage" className="mb-2 block text-sm font-semibold">Garage</label><input id="garage" type="number" min="0" max="30" step="1" inputMode="numeric" value={numeric.garage_spaces} onChange={(event) => setNumeric({ ...numeric, garage_spaces: event.target.value })} className={cn(fieldClass, "h-14")} /></div>
           <div><label htmlFor="carport" className="mb-2 block text-sm font-semibold">Carport</label><input id="carport" type="number" min="0" max="30" step="1" inputMode="numeric" value={numeric.carport_spaces} onChange={(event) => setNumeric({ ...numeric, carport_spaces: event.target.value })} className={cn(fieldClass, "h-14")} /></div>
@@ -432,7 +448,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
     const value = numeric[field];
     content = (
       <section>
-        <h1 className="font-display text-2xl font-bold leading-tight lg:text-3xl">{isAsking ? "Asking Price" : "Your Best Price If We Pay Cash & Closing Quickly"}</h1>
+        <QuestionTitle>{isAsking ? "Asking Price" : "Your Best Price If We Pay Cash & Closing Quickly"}</QuestionTitle>
         <CurrencyField id={field} value={value} error={formError && value === "" ? formError : undefined} onChange={(next) => { setNumeric({ ...numeric, [field]: next }); setFormError(""); }} />
         <button type="button" disabled={busy} onClick={() => {
           if (!value) { setFormError("Enter a price or choose Not sure."); return; }
@@ -444,7 +460,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   } else {
     content = (
       <section>
-        <h1 className="font-display text-2xl font-bold lg:text-3xl">What's Your Reason For Selling?</h1>
+        <QuestionTitle>What's Your Reason For Selling?</QuestionTitle>
         <OptionButtons options={reasonOptions.map((value) => ({ value, label: value }))} value={answers.sell_reason} disabled={busy} onSelect={(value) => { setAnswers({ ...answers, sell_reason: value }); setFormError(""); }} />
         {answers.sell_reason === "Other" && <div className="mt-4"><label htmlFor="reason-other" className="mb-2 block text-sm font-semibold">Tell Us More (Optional)</label><input id="reason-other" maxLength={300} value={typeof answers.sell_reason_other === "string" ? answers.sell_reason_other : ""} onChange={(event) => setAnswers({ ...answers, sell_reason_other: event.target.value })} className={fieldClass} /></div>}
         {formError && <p role="alert" className="mt-3 text-sm text-red">{formError}</p>}
@@ -468,12 +484,21 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
         <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2">
           <SellerFunnelIllustration step={step} />
           <main className="flex min-h-0 flex-col bg-background lg:h-full lg:overflow-y-auto">
-            <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-1 flex-col px-5 py-7 lg:h-full lg:min-h-0 lg:px-8 ${step === "1" || !credentials ? "justify-start lg:py-3" : "justify-center lg:py-6"}`}>
-              <SellerFunnelProgress step={step} compact={step === "1" || !credentials} className="w-full shrink-0" />
-              {(step === "1" || !credentials) && <div className="hidden lg:block flex-grow-[1.4] basis-0 min-h-0 max-h-8" aria-hidden="true" />}
-              {step !== "1" && step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
-              {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
-              {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
+            <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-1 flex-col justify-start px-5 py-7 lg:h-full lg:min-h-0 lg:px-8 lg:py-3">
+              <SellerFunnelProgress step={step} compact className="w-full shrink-0" />
+              {(step === "1" || !credentials) ? (
+                <>
+                  <div className="hidden lg:block flex-grow-[1.4] basis-0 min-h-0 max-h-8" aria-hidden="true" />
+                  {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
+                  {formError && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
+                </>
+              ) : (
+                <div className="flex min-h-0 flex-1 flex-col justify-center">
+                  {step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
+                  {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
+                  {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
+                </div>
+              )}
             </div>
           </main>
         </div>
