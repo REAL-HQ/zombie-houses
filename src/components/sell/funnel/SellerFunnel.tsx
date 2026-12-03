@@ -89,7 +89,7 @@ function QuestionTitle({ children, className }: { children: React.ReactNode; cla
     <h1
       data-seller-question
       className={cn(
-        "font-display text-2xl font-bold leading-tight lg:whitespace-nowrap lg:text-[clamp(18px,1.6vw,28px)]",
+        "font-display w-full min-w-0 text-2xl font-bold leading-tight lg:whitespace-nowrap lg:text-[clamp(17px,1.45vw,22px)]",
         className,
       )}
     >
@@ -483,8 +483,8 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
       <div className="flex min-h-0 flex-1 flex-col pt-16 md:pt-20">
         <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2">
           <SellerFunnelIllustration step={step} />
-          <main className="flex min-h-0 flex-col bg-background lg:h-full lg:overflow-y-auto">
-            <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-1 flex-col justify-start px-5 py-7 lg:h-full lg:min-h-0 lg:px-8 lg:py-3">
+          <main className="flex min-h-0 flex-col bg-background lg:h-full lg:items-center lg:overflow-y-auto">
+            <div className="mx-auto flex min-h-full w-full min-w-0 max-w-[640px] flex-1 flex-col justify-start self-center px-5 py-7 lg:h-full lg:min-h-0 lg:px-8 lg:py-3">
               <SellerFunnelProgress step={step} compact className="w-full shrink-0" />
               {(step === "1" || !credentials) ? (
                 <>
