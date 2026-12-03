@@ -14,7 +14,7 @@ export function SellerFunnelProgress({
   const numericStep = Number(step);
   const active = step === "done" ? 3 : numericStep === 1 ? 0 : numericStep >= 2 && numericStep <= 7 ? 1 : numericStep >= 8 && numericStep <= 12 ? 2 : 1;
   return (
-    <div className={cn(compact ? "mb-0" : "mb-7", className)} aria-label={`Progress: ${labels[active]}`} data-seller-progress>
+    <div className={cn(compact ? "mb-3 lg:mb-2" : "mb-7", className)} aria-label={`Progress: ${labels[active]}`} data-seller-progress>
       <div className="grid grid-cols-4 gap-2">
         {labels.map((label, index) => (
           <div key={label}>

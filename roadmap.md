@@ -51,3 +51,8 @@
 # Funnel Header Progress
 - [x] Apply exact attached header shell, progress, and logo-free illustration.
 - [x] Verify four desktop sizes, question step, mobile, 110 passing tests and clean automatic build; remove temporary QA lead and commit without accepting or deploying. Check hosted preview freshness after commit.
+
+# Shared Site Nav on Funnel
+- [x] Apply exact supplied shell/progress with unchanged Nav and no footer.
+- [x] Verify all four desktop fold/legal measurements, question step, mobile, identical /sell header geometry, 110 passing tests and clean automatic build; commit without accepting or deploying.
+- [ ] Confirm hosted preview SHA after commit (platform sync starts after this turn ends).

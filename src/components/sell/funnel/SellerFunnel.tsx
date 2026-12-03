@@ -1,7 +1,7 @@
 import { ClientOnly, Link, useNavigate } from "@tanstack/react-router";
 import { Check, ChevronLeft, Loader2 } from "lucide-react";
 import { Suspense, lazy, useEffect, useState } from "react";
-import logo from "@/assets/zombie-houses-logo.png";
+import { Nav } from "@/components/Nav";
 import { AddressAutocomplete } from "@/components/sell/AddressAutocomplete";
 import { SellerFunnelIllustration } from "@/components/sell/funnel/SellerFunnelIllustration";
 import { SellerFunnelProgress } from "@/components/sell/funnel/SellerFunnelProgress";
@@ -464,33 +464,19 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background lg:h-svh">
-      <header className="relative z-20 shrink-0 border-b border-black/5 bg-white">
-        <div className="flex h-16 items-center justify-between gap-4 px-5 lg:hidden">
-          <Link to="/sell" aria-label="Back to Sell Your House" className="shrink-0">
-            <img src={logo} alt="Zombie Houses" className="h-9 w-auto" />
-          </Link>
-          <a href={`tel:${BUSINESS.phoneHref}`} className="shrink-0 text-xs font-medium text-muted-foreground sm:text-sm">Questions? <span className="font-bold text-foreground">{BUSINESS.phone}</span></a>
+      <Nav />
+      <div className="flex min-h-0 flex-1 flex-col pt-16 md:pt-20">
+        <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2">
+          <SellerFunnelIllustration step={step} />
+          <main className="bg-background lg:min-h-0 lg:overflow-y-auto">
+            <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-col px-5 py-7 lg:px-8 ${step === "1" || !credentials ? "justify-start lg:py-3" : "justify-center lg:py-6"}`}>
+              <SellerFunnelProgress step={step} compact={step === "1" || !credentials} className="w-full" />
+              {step !== "1" && step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
+              {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
+              {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
+            </div>
+          </main>
         </div>
-        <div className="px-5 pb-3 lg:hidden">
-          <SellerFunnelProgress step={step} compact className="w-full" />
-        </div>
-        <div className="hidden h-16 items-center gap-6 px-6 lg:grid lg:grid-cols-[1fr_minmax(280px,560px)_1fr] xl:px-8">
-          <Link to="/sell" aria-label="Back to Sell Your House" className="justify-self-start">
-            <img src={logo} alt="Zombie Houses" className="h-10 w-auto" />
-          </Link>
-          <SellerFunnelProgress step={step} compact className="w-full max-w-[560px]" />
-          <a href={`tel:${BUSINESS.phoneHref}`} className="justify-self-end whitespace-nowrap text-sm font-medium text-muted-foreground">Questions? <span className="font-bold text-foreground">{BUSINESS.phone}</span></a>
-        </div>
-      </header>
-      <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2">
-        <SellerFunnelIllustration step={step} />
-        <main className="bg-background lg:min-h-0 lg:overflow-y-auto">
-          <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-col px-5 py-7 lg:px-8 ${step === "1" || !credentials ? "justify-start lg:py-5" : "justify-center lg:py-6"}`}>
-            {step !== "1" && step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
-            {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
-            {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
-          </div>
-        </main>
       </div>
     </div>
   );
