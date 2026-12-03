@@ -114,43 +114,54 @@ function SellPage() {
 
   return (
     <SiteLayout>
+      <div
+        className={
+          step === "address"
+            ? "flex flex-col bg-[#e9f5f6] md:h-[calc(100svh-5rem)] md:min-h-[560px]"
+            : "contents"
+        }
+      >
       <main
-        className={`flex-1 flex items-start justify-center px-4 pt-10 md:pt-16 ${step === "address" ? "pb-2 md:pb-2 bg-[#e9f5f6]" : "pb-10 md:pb-16 bg-background"}`}
+        className={`flex items-start justify-center px-4 ${
+          step === "address"
+            ? "relative z-10 shrink-0 pt-10 pb-2 md:pt-[clamp(8px,2.4vh,28px)] md:pb-0"
+            : "flex-1 pt-10 pb-10 md:pt-16 md:pb-16 bg-background"
+        }`}
       >
         <div className={`w-full ${step === "address" ? "max-w-6xl" : "max-w-2xl"}`}>
           {step === "address" && (
             <section className="text-center animate-in fade-in duration-500 mx-auto">
-              <h1 className="text-3xl md:text-6xl font-extrabold leading-tight text-red whitespace-nowrap text-center font-display">
+              <h1 className="text-3xl md:text-[clamp(30px,5.4vh,60px)] font-extrabold leading-tight text-red whitespace-nowrap text-center font-display">
                 Cash In 3 Days For Your House.
               </h1>
-              <p className="mt-4 text-muted-foreground text-lg md:text-xl whitespace-nowrap text-center">
+              <p className="mt-4 md:mt-[clamp(2px,0.9vh,16px)] text-muted-foreground text-lg md:text-[clamp(14px,2.1vh,20px)] whitespace-nowrap text-center">
                 Get A Free Cash Offer On Your House Regardless Of Location, Condition, Size, Price &amp; Equity
               </p>
-              <p className="mt-2 text-muted-foreground text-lg md:text-xl whitespace-nowrap text-center">
+              <p className="mt-2 md:mt-[clamp(1px,0.4vh,8px)] text-muted-foreground text-lg md:text-[clamp(14px,2.1vh,20px)] whitespace-nowrap text-center">
                 <span className="font-bold">NO Commissions! NO Repairs! NO Listing Fees! NO Hassles!</span>{" "}
                 Simply Our Cash For Your House In 3 Days
               </p>
 
               <div className="max-w-2xl mx-auto">
-                <div className="mt-8 relative">
+                <div className="mt-8 md:mt-[clamp(8px,1.8vh,24px)] relative">
                   <MapPin className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-red z-10" />
                   <Input
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                     placeholder="Enter Your Property Address..."
-                    className="pl-12 h-14 text-base shadow-sm border-2 bg-white"
+                    className="pl-12 h-14 md:h-[clamp(40px,5.4vh,56px)] text-base shadow-sm border-2 bg-white"
                   />
                 </div>
 
                 <button
                   disabled={address.trim().length < 4}
                   onClick={() => setStep("qualify")}
-                  className="mt-4 w-full rounded-lg bg-red text-white py-4 px-6 shadow-[0_6px_0_0_color-mix(in_oklab,var(--red)_60%,transparent)] hover:brightness-110 active:translate-y-[2px] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="mt-4 md:mt-[clamp(8px,1.6vh,16px)] w-full rounded-lg bg-red text-white py-4 md:py-[clamp(6px,1.5vh,16px)] px-6 shadow-[0_6px_0_0_color-mix(in_oklab,var(--red)_60%,transparent)] hover:brightness-110 active:translate-y-[2px] transition-all disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  <div className="text-2xl font-bold leading-tight">
+                  <div className="text-2xl md:text-[clamp(18px,2.9vh,24px)] font-bold leading-tight">
                     → Get A FREE Cash Offer ←
                   </div>
-                  <div className="text-sm font-normal opacity-90 mt-1">
+                  <div className="text-sm md:text-[clamp(11px,1.6vh,14px)] font-normal opacity-90 mt-1">
                     Our Service Is 100% FREE! No Strings Attached.
                   </div>
                 </button>
@@ -158,7 +169,7 @@ function SellPage() {
 
               </div>
 
-              <p className="mt-8 text-base md:text-2xl font-extrabold italic leading-snug whitespace-nowrap text-center">
+              <p className="mt-8 md:mt-[clamp(10px,2.4vh,28px)] text-base md:text-[clamp(14px,2.6vh,24px)] font-extrabold italic leading-snug whitespace-nowrap text-center">
                 <span className="text-red">Over 1,000 Homeowners Have Successfully Sold Their Homes</span>{" "}
                 <span className="text-foreground not-italic">As-Is With Our Team Since 2005</span>
               </p>
@@ -363,29 +374,35 @@ function SellPage() {
 
       {step === "address" && (
         <>
-          <section aria-hidden="true" className="w-full overflow-hidden bg-[#e9f5f6] bg-cover bg-center pt-3" style={{ backgroundImage: `url(${heroSkyline})` }}>
-            <div className="flex w-full flex-col md:flex-row items-stretch px-[10px]">
-              {/* col 1: grey house, hidden on mobile (<768px) */}
-              <div className="hidden md:flex md:w-[21.2%] flex-col justify-end px-[5px] pb-[10px]">
-                <div className="pt-[10px] pr-[10px]"><img src={greyHouse} alt="" className="block w-full" /></div>
+          <section
+            aria-hidden="true"
+            className="relative z-0 w-full overflow-hidden bg-cover bg-bottom bg-no-repeat md:min-h-0 md:flex-1 md:[container-type:size] md:-mt-[var(--sky-lift)] md:[--sky-lift:clamp(40px,12vh,110px)]"
+            style={{ backgroundImage: `url(${heroSkyline})` }}
+          >
+            <div
+              className="flex w-full flex-col items-stretch px-[10px] pt-3 md:absolute md:inset-x-0 md:bottom-0 md:flex-row md:items-end md:pt-0 md:[--u:min(1.2px,calc(100cqw/1440),calc((100cqh-var(--sky-lift))/380))]"
+            >
+              {/* col 1: grey house (hidden on mobile) */}
+              <div className="hidden md:flex md:w-[21.2%] flex-col items-center justify-end px-[5px] md:pb-[calc(var(--u)*10)]">
+                <img src={greyHouse} alt="" className="block md:w-[calc(var(--u)*281)] max-w-full" />
               </div>
               {/* col 2: 'Sold In 3 Days' bubble overlapping the teal house */}
-              <div className="flex w-full md:w-[28.7%] flex-col justify-end px-[5px]">
-                <div className="px-5 -mb-[30px] text-center"><img src={bubbleSold} alt="" className="mx-auto block max-w-full" /></div>
-                <div className="-ml-[50px]"><img src={tealHouse} alt="" className="block w-full" /></div>
+              <div className="flex w-full md:w-[28.7%] flex-col items-center justify-end px-[5px]">
+                <img src={bubbleSold} alt="" className="block max-w-[calc(100%-40px)] md:max-w-none md:w-[calc(var(--u)*357)] md:mb-[calc(var(--u)*-30)]" />
+                <img src={tealHouse} alt="" className="relative block w-[calc(100%+50px)] -ml-[50px] max-w-none md:w-[calc(var(--u)*447)] md:ml-[calc(var(--u)*-50)]" />
               </div>
               {/* col 3: 'For Sale By Owner' bubble overlapping the white house */}
-              <div className="flex w-full md:w-[29.2%] flex-col justify-end px-[5px]">
-                <div className="px-5 -mb-[20px] text-center"><img src={bubbleFsbo} alt="" className="mx-auto block max-w-full" /></div>
-                <div><img src={whiteHouse} alt="" className="block w-full" /></div>
+              <div className="flex w-full md:w-[29.2%] flex-col items-center justify-end px-[5px]">
+                <img src={bubbleFsbo} alt="" className="block max-w-[calc(100%-40px)] md:max-w-none md:w-[calc(var(--u)*364)] md:mb-[calc(var(--u)*-20)]" />
+                <img src={whiteHouse} alt="" className="relative block w-full md:w-[calc(var(--u)*404)]" />
               </div>
-              {/* col 4: grey house again, hidden on mobile */}
-              <div className="hidden md:flex md:w-[21%] flex-col justify-end px-[5px] pb-[10px]">
-                <div className="pt-[10px]"><img src={greyHouse} alt="" className="block w-full" /></div>
+              {/* col 4: grey house again (hidden on mobile) */}
+              <div className="hidden md:flex md:w-[21%] flex-col items-center justify-end px-[5px] md:pb-[calc(var(--u)*10)]">
+                <img src={greyHouse} alt="" className="block md:w-[calc(var(--u)*288)] max-w-full" />
               </div>
             </div>
           </section>
-          <section className="w-full bg-[hsl(0_0%_15%)] py-0">
+          <section className="w-full shrink-0 bg-[hsl(0_0%_15%)] py-0">
             <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-wrap items-center justify-between gap-6">
               <p className="text-white/90 font-bold tracking-widest text-sm md:text-base shrink-0">
                 FOUNDERS SEEN ON
@@ -401,7 +418,7 @@ function SellPage() {
                 ].map((logo) => (
                   <div
                     key={logo.alt}
-                    className="flex items-center justify-center h-16 md:h-24 w-[15%] min-w-[72px] max-w-[140px]"
+                    className="flex items-center justify-center h-16 md:h-[clamp(48px,8vh,96px)] w-[15%] min-w-[72px] max-w-[140px]"
                   >
                     <img
                       src={logo.src}
@@ -414,7 +431,12 @@ function SellPage() {
               </div>
             </div>
           </section>
+        </>
+      )}
+      </div>
 
+      {step === "address" && (
+        <>
 
           <section className="w-full bg-background py-16 md:py-24">
             <div className="max-w-6xl mx-auto px-4 md:px-8 text-center">
