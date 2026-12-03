@@ -21,7 +21,7 @@ export function leadAlertConfiguration() {
   return {
     provider,
     configured: resendConfigured,
-    from: process.env["LEAD_ALERT_FROM"] || "Zombie Houses <onboarding@resend.dev>",
+    from: process.env["LEAD_ALERT_FROM"] || "Zombie Houses Leads <leads@zombiehouses.com>",
   };
 }
 

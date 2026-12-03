@@ -39,3 +39,7 @@
 - [x] Verify rendering, provider configuration, permissions, and cleanup QA rows.
 - [x] Run final desktop/mobile QA and commit without publishing.
 - [ ] Complete sender setup and one real test send (blocked: no Lovable email domain or Resend credentials configured).
+
+# Funnel Visual Follow-up
+- [x] Apply exact desktop spacing, original illustration scaling, and lead sender default.
+- [x] Verify all four desktop measurements, step/question screenshots, 110 passing tests, and clean automatic build; remove both temporary QA leads and commit without publishing or accepting.

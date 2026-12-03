@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, test } from "bun:test";
-import { deliverLeadAlert } from "../src/lib/lead-alerts.server";
+import { deliverLeadAlert, leadAlertConfiguration } from "../src/lib/lead-alerts.server";
 
 const originalKey = process.env["RESEND_API_KEY"];
 const lead = {
@@ -37,6 +37,16 @@ beforeEach(() => {
 });
 
 describe("lead alert delivery safeguards", () => {
+  test("the default sender is the Zombie Houses lead inbox", () => {
+    const originalFrom = process.env["LEAD_ALERT_FROM"];
+    delete process.env["LEAD_ALERT_FROM"];
+    try {
+      expect(leadAlertConfiguration().from).toBe("Zombie Houses Leads <leads@zombiehouses.com>");
+    } finally {
+      if (originalFrom === undefined) delete process.env["LEAD_ALERT_FROM"];
+      else process.env["LEAD_ALERT_FROM"] = originalFrom;
+    }
+  });
   test("an already-sent completed alert is never sent twice", async () => {
     const { admin } = adminMock({ sentAt: "2026-12-03T05:02:00Z" });
     const result = await deliverLeadAlert(admin, lead.id, "complete");

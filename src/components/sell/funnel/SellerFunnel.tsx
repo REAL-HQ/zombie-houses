@@ -55,7 +55,7 @@ const timelineOptions = [
 const reasonOptions = ["Need Quick Sale", "Distressed Property", "Foreclosure", "Financial Difficulties", "Tired Landlord", "Tenant Issues", "Divorce", "Inheritance", "Job Relocation", "Emergency Reasons", "Other"] as const;
 
 const primaryButton = "h-14 w-full rounded-xl bg-red text-base font-bold text-primary-foreground shadow-[0_6px_0_0_color-mix(in_oklab,var(--red)_60%,transparent)] transition-all hover:brightness-110 active:translate-y-[2px] disabled:cursor-not-allowed disabled:opacity-50";
-const fieldClass = "h-12 w-full rounded-lg border border-black/10 bg-white px-3 text-base text-foreground outline-none transition focus:border-red focus:ring-1 focus:ring-red md:text-sm";
+const fieldClass = "h-12 lg:h-10 w-full rounded-lg border border-black/10 bg-white px-3 text-base text-foreground outline-none transition focus:border-red focus:ring-1 focus:ring-red md:text-sm";
 
 function LegalLinks({ text }: { text: string }) {
   const beforeTerms = text.split("Terms")[0];
@@ -306,11 +306,11 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   if (step === "1" || !credentials) {
     content = (
       <section>
-        <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(26px,2vw,30px)]">Get Your FREE Cash Offer In 7 Minutes</h1>
-        <p className="mt-2 text-sm text-muted-foreground md:text-base">A few quick questions about your property, then you're done.</p>
-        <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6">
+        <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(24px,1.9vw,30px)]">Get Your FREE Cash Offer In 7 Minutes</h1>
+        <p className="mt-2 text-sm text-muted-foreground md:text-base lg:mt-1 lg:text-sm">A few quick questions about your property, then you're done.</p>
+        <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6 lg:mt-3 lg:p-4">
           <div>
-            <label htmlFor="seller-address" className="mb-1.5 block text-xs font-semibold text-foreground">Property Address</label>
+            <label htmlFor="seller-address" className="mb-1.5 lg:mb-1 block text-xs font-semibold text-foreground">Property Address</label>
             <AddressAutocomplete
               id="seller-address"
               value={address}
@@ -319,57 +319,57 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
               onBlur={() => validateContactField("address")}
               aria-invalid={Boolean(errors.address)}
               aria-describedby={errors.address ? "seller-address-error" : undefined}
-              inputClassName="h-12 border-black/10"
+              inputClassName="h-12 lg:h-10 border-black/10"
             />
             <FieldError id="seller-address-error" message={errors.address} />
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5">
             <div>
-              <label htmlFor="first-name" className="mb-1.5 block text-xs font-semibold">First Name</label>
+              <label htmlFor="first-name" className="mb-1.5 lg:mb-1 block text-xs font-semibold">First Name</label>
               <input id="first-name" autoComplete="given-name" value={contact.first_name} onChange={(event) => setContact({ ...contact, first_name: event.target.value })} onBlur={() => validateContactField("first_name")} aria-invalid={Boolean(errors.first_name)} className={fieldClass} />
               <FieldError id="first-name-error" message={errors.first_name} />
             </div>
             <div>
-              <label htmlFor="last-name" className="mb-1.5 block text-xs font-semibold">Last Name</label>
+              <label htmlFor="last-name" className="mb-1.5 lg:mb-1 block text-xs font-semibold">Last Name</label>
               <input id="last-name" autoComplete="family-name" value={contact.last_name} onChange={(event) => setContact({ ...contact, last_name: event.target.value })} onBlur={() => validateContactField("last_name")} aria-invalid={Boolean(errors.last_name)} className={fieldClass} />
               <FieldError id="last-name-error" message={errors.last_name} />
             </div>
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5">
             <div>
-              <label htmlFor="seller-email" className="mb-1.5 block text-xs font-semibold">Email</label>
+              <label htmlFor="seller-email" className="mb-1.5 lg:mb-1 block text-xs font-semibold">Email</label>
               <input id="seller-email" type="email" autoComplete="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} onBlur={() => validateContactField("email")} aria-invalid={Boolean(errors.email)} className={fieldClass} />
               <FieldError id="seller-email-error" message={errors.email} />
             </div>
             <div>
-              <label htmlFor="seller-phone" className="mb-1.5 block text-xs font-semibold">Mobile Phone</label>
+              <label htmlFor="seller-phone" className="mb-1.5 lg:mb-1 block text-xs font-semibold">Mobile Phone</label>
               <input id="seller-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(813) 555-0123" value={contact.phone} onChange={(event) => setContact({ ...contact, phone: nextPhoneValue(contact.phone, event.target.value, event.target.selectionStart) })} onBlur={() => validateContactField("phone")} aria-invalid={Boolean(errors.phone)} className={fieldClass} />
               <FieldError id="seller-phone-error" message={errors.phone} />
             </div>
           </div>
-          <fieldset className="mt-5">
+          <fieldset className="mt-5 lg:mt-3">
             <legend className="mb-2 text-xs font-semibold">How soon are you looking to sell?</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {timelineOptions.map((option) => (
-                <button key={option.value} type="button" aria-pressed={contact.timeline === option.value} onClick={() => { setContact({ ...contact, timeline: option.value }); setErrors((current) => ({ ...current, timeline: undefined })); }} className={cn("h-10 rounded-full border px-2 text-sm font-semibold transition-colors", contact.timeline === option.value ? "border-red bg-red text-primary-foreground" : "border-black/15 bg-white text-foreground hover:border-red")}>{option.label}</button>
+                <button key={option.value} type="button" aria-pressed={contact.timeline === option.value} onClick={() => { setContact({ ...contact, timeline: option.value }); setErrors((current) => ({ ...current, timeline: undefined })); }} className={cn("h-10 lg:h-9 rounded-full border px-2 text-sm font-semibold transition-colors", contact.timeline === option.value ? "border-red bg-red text-primary-foreground" : "border-black/15 bg-white text-foreground hover:border-red")}>{option.label}</button>
               ))}
             </div>
             <FieldError id="timeline-error" message={errors.timeline} />
           </fieldset>
-          <div className="mt-5 flex items-start gap-3">
+          <div className="mt-5 flex items-start gap-3 lg:mt-3 lg:gap-2">
             <Checkbox id="seller-sms-consent" checked={smsOptIn} onCheckedChange={(checked) => setSmsOptIn(checked === true)} className="mt-0.5 h-5 w-5 border-black/25 data-[state=checked]:border-red data-[state=checked]:bg-red" />
             <div>
-              <label htmlFor="seller-sms-consent" className="cursor-pointer text-xs font-medium leading-relaxed text-foreground">{SMS_CONSENT_LABEL} <span className="font-normal text-muted-foreground">(Optional)</span></label>
-              <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{SMS_CONSENT_DISCLOSURE.split("View our Terms and Privacy Policy.")[0]}View our <Link to="/terms" target="_blank" rel="noreferrer" className="underline">Terms</Link> and <Link to="/privacy" target="_blank" rel="noreferrer" className="underline">Privacy Policy</Link>.</p>
+              <label htmlFor="seller-sms-consent" className="cursor-pointer text-xs font-medium leading-relaxed text-foreground lg:text-[13px] lg:leading-snug">{SMS_CONSENT_LABEL} <span className="font-normal text-muted-foreground">(Optional)</span></label>
+              <p className="mt-2 text-xs leading-relaxed text-muted-foreground lg:mt-1 lg:text-[11px] lg:leading-snug">{SMS_CONSENT_DISCLOSURE.split("View our Terms and Privacy Policy.")[0]}View our <Link to="/terms" target="_blank" rel="noreferrer" className="underline">Terms</Link> and <Link to="/privacy" target="_blank" rel="noreferrer" className="underline">Privacy Policy</Link>.</p>
             </div>
           </div>
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="seller-company">Company</label><input id="seller-company" tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} /></div>
-          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2")}>
+          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-3 lg:h-12")}>
             {busy && <Loader2 className="h-5 w-5 animate-spin" />}{busy ? "Saving..." : "Continue"}
           </button>
-          <p className="mt-4 text-center text-[11px] leading-relaxed text-muted-foreground"><LegalLinks text={SUBMIT_CONSENT_LINE} /></p>
+          <p className="mt-4 lg:mt-2 text-center text-[11px] leading-relaxed text-muted-foreground"><LegalLinks text={SUBMIT_CONSENT_LINE} /></p>
         </form>
-        <p className="mt-5 text-center text-sm text-muted-foreground">Questions? Call <a href={`tel:${BUSINESS.phoneHref}`} className="font-semibold text-foreground">{BUSINESS.phone}</a></p>
+        <p className="mt-5 text-center text-sm text-muted-foreground lg:hidden">Questions? Call <a href={`tel:${BUSINESS.phoneHref}`} className="font-semibold text-foreground">{BUSINESS.phone}</a></p>
       </section>
     );
   } else if (step === "done") {
@@ -471,10 +471,10 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
       <div className="lg:grid lg:h-[calc(100svh-4rem)] lg:grid-cols-2">
         <SellerFunnelIllustration />
         <main className="bg-background lg:min-h-0 lg:overflow-y-auto">
-          <div className="mx-auto flex min-h-full w-full max-w-[560px] flex-col justify-center px-5 py-7 lg:px-0 lg:py-6">
-            <SellerFunnelProgress step={step} />
+          <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-col px-5 py-7 lg:px-0 ${step === "1" || !credentials ? "justify-start lg:py-3" : "justify-center lg:py-6"}`}>
+            <SellerFunnelProgress step={step} compact={step === "1" || !credentials} />
             {step !== "1" && step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
-            {step !== "done" && step !== "map" && <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-red">Step {step} of 12</p>}
+            {step !== "done" && step !== "map" && <p className="mb-2 lg:mb-1.5 text-xs font-bold uppercase tracking-[0.16em] text-red">Step {step} of 12</p>}
             {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
             {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}
           </div>
