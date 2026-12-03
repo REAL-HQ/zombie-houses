@@ -1,7 +1,8 @@
 import { Link, useLocation } from "@tanstack/react-router";
-import { Menu, X } from "lucide-react";
+import { Menu, Phone, X } from "lucide-react";
 import { useState, useRef, useEffect } from "react";
 import logo from "@/assets/zombie-houses-logo.png";
+import { BUSINESS } from "@/lib/business";
 
 const links = [
   { to: "/watch", label: "Watch" },
@@ -10,11 +11,39 @@ const links = [
   { to: "/services", label: "Services" },
 ] as const;
 
-export const Nav = () => {
+function FunnelPhone() {
+  return (
+    <a
+      href={`tel:${BUSINESS.phoneHref}`}
+      data-funnel-phone
+      aria-label={`Call ${BUSINESS.phone}`}
+      className="relative z-40 ml-auto flex shrink-0 items-center text-white no-underline"
+    >
+      <span className="flex items-center gap-2 md:hidden">
+        <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-red">
+          <Phone className="h-4 w-4 text-white" strokeWidth={2.25} />
+        </span>
+        <span className="text-[15px] font-extrabold tracking-tight sm:text-base">{BUSINESS.phone}</span>
+      </span>
+      <span className="hidden flex-col items-end md:flex">
+        <span className="text-[13px] italic leading-tight text-white">Have Selling Questions?</span>
+        <span className="mt-0.5 flex items-center gap-2.5">
+          <span className="inline-flex h-9 w-9 items-center justify-center rounded-md bg-red md:h-10 md:w-10">
+            <Phone className="h-4 w-4 text-white md:h-[18px] md:w-[18px]" strokeWidth={2.25} />
+          </span>
+          <span className="text-[22px] font-extrabold leading-none tracking-tight md:text-[26px]">{BUSINESS.phone}</span>
+        </span>
+      </span>
+    </a>
+  );
+}
+
+export const Nav = ({ variant = "default" }: { variant?: "default" | "funnel" } = {}) => {
   const { pathname } = useLocation();
   const [open, setOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const moreRef = useRef<HTMLDivElement>(null);
+  const isFunnel = variant === "funnel";
 
   useEffect(() => {
     const handleClick = (e: MouseEvent) => {
@@ -27,7 +56,7 @@ export const Nav = () => {
   }, []);
 
   return (
-    <header className="fixed top-0 inset-x-0 z-[200] bg-[hsl(0_0%_15%)]">
+    <header className="fixed top-0 inset-x-0 z-[200] bg-[hsl(0_0%_15%)]" data-nav-variant={variant}>
       <div className="w-full px-4 md:px-8 h-16 md:h-20 flex items-center justify-between relative overflow-visible">
         <Link
           to="/"
@@ -40,6 +69,10 @@ export const Nav = () => {
           />
         </Link>
 
+        {isFunnel ? (
+          <FunnelPhone />
+        ) : (
+          <>
         <nav className="hidden md:flex items-center gap-10">
           {links.map((l) => {
             const active = pathname.startsWith(l.to);
@@ -112,10 +145,11 @@ export const Nav = () => {
             {open ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
         </div>
-
+          </>
+        )}
       </div>
 
-      {open && (
+      {!isFunnel && open && (
         <div className="md:hidden fixed inset-0 top-16 z-[190] bg-[hsl(0_0%_15%)] flex flex-col px-6 py-8 gap-6">
           {links.map((l) => (
             <Link

@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { CONSENT_VERSION, SMS_CONSENT_DISCLOSURE, SMS_CONSENT_LABEL, SUBMIT_CONSENT_LINE } from "../src/lib/sell-funnel-consent";
-import { captureSellerAttribution, isTestSeller, normalizeSellerPhone, sellerAnswerPatchSchema, sellerContactSchema } from "../src/lib/seller-funnel";
+import { captureSellerAttribution, normalizeSellerTimeline, SELLER_TIMELINES, isTestSeller, normalizeSellerPhone, sellerAnswerPatchSchema, sellerContactSchema } from "../src/lib/seller-funnel";
 import { equalSellerLeadHashes, generateSellerLeadToken, hashSellerLeadToken } from "../src/lib/seller-funnel-security.server";
 
 describe("seller phone validation", () => {
@@ -75,5 +75,19 @@ describe("first-touch attribution", () => {
     expect(first.utm_source).toBe("google");
     expect(first.gclid).toBe("click-1");
     expect(second).toEqual(first);
+  });
+});
+
+ describe("canonical seller timelines", () => {
+  const contact = { address: "1200 Bayshore Blvd", first_name: "TEST", last_name: "Timeline", email: "timeline@example.com", phone: "8135550142" };
+  test("only the four approved timelines are canonical", () => {
+    expect(SELLER_TIMELINES).toEqual(["asap", "1_month", "3_months", "6_months"]);
+    for (const timeline of SELLER_TIMELINES) expect(sellerContactSchema.parse({ ...contact, timeline }).timeline).toBe(timeline);
+    expect(sellerContactSchema.safeParse({ ...contact, timeline: "12_months" }).success).toBe(false);
+    expect(normalizeSellerTimeline("12_months")).toBeNull();
+  });
+  test.each([["1_3_months", "1_month"], ["3_6_months", "3_months"], ["6_12_months", "6_months"]])("normalizes legacy %s to %s before persistence", (legacy, canonical) => {
+    expect(normalizeSellerTimeline(legacy)).toBe(canonical);
+    expect(sellerContactSchema.parse({ ...contact, timeline: legacy }).timeline).toBe(canonical);
   });
 });

@@ -1,5 +1,6 @@
 import type { SellerLead } from "./seller-lead-admin";
 import { displayPhone, phoneDigits } from "./phone";
+import { sellerTimelineLabel } from "./seller-funnel";
 
 export type LeadAlertKind = "new" | "complete";
 export type LeadAlertLead = Pick<SellerLead,
@@ -22,13 +23,6 @@ const INK = "#262626";
 const MUTED = "#686868";
 const BORDER = "#e8e8e8";
 const SOFT = "#f7f7f7";
-const timelineLabels: Record<string, string> = {
-  asap: "ASAP",
-  "1_3_months": "1–3 months",
-  "3_6_months": "3–6 months",
-  "6_12_months": "6–12 months",
-};
-
 type Row = { label: string; value: string; href?: string };
 type Section = { title: string; rows: Row[] };
 
@@ -119,7 +113,7 @@ function alertSections(lead: LeadAlertLead, kind: LeadAlertKind, mapsUrl: string
     ] },
     { title: "Property & timing", rows: [
       { label: "Address", value: lead.address, href: mapsUrl },
-      { label: "Timeline", value: timelineLabels[lead.timeline ?? ""] ?? textValue(lead.timeline) },
+      { label: "Timeline", value: sellerTimelineLabel(lead.timeline) },
       { label: "SMS opt-in", value: lead.sms_opt_in ? `Yes — consented ${formatLeadAlertEt(lead.sms_consent_at)}` : "No — do not text" },
     ] },
     { title: kind === "new" ? "Answers so far" : "Funnel answers", rows: answers },

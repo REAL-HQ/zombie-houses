@@ -1,0 +1,3 @@
+ALTER TABLE public.seller_leads DROP CONSTRAINT IF EXISTS seller_leads_timeline_check;
+UPDATE public.seller_leads SET timeline = CASE timeline WHEN '1_3_months' THEN '1_month' WHEN '3_6_months' THEN '3_months' WHEN '6_12_months' THEN '6_months' ELSE timeline END WHERE timeline IN ('1_3_months', '3_6_months', '6_12_months');
+ALTER TABLE public.seller_leads ADD CONSTRAINT seller_leads_timeline_check CHECK (timeline IS NULL OR timeline IN ('asap', '1_month', '3_months', '6_months'));

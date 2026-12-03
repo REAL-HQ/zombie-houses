@@ -55,4 +55,10 @@
 # Shared Site Nav on Funnel
 - [x] Apply exact supplied shell/progress with unchanged Nav and no footer.
 - [x] Verify all four desktop fold/legal measurements, question step, mobile, identical /sell header geometry, 110 passing tests and clean automatic build; commit without accepting or deploying.
-- [ ] Confirm hosted preview SHA after commit (platform sync starts after this turn ends).
+- [x] Confirm preceding shared-Nav commit fba3cf1 is served by the hosted preview.
+
+# Funnel Phone Header, Spacing, and Timelines
+- [x] Apply supplied Nav/progress/shell and canonical timeline migration/labels.
+- [x] Verify 116 rule tests, all eleven question steps at four desktop sizes, full-height Continue/legal lines, mobile, and clean automatic build; remove temporary QA leads.
+- [x] Commit this draft without accepting, deploying, or merging.
+- [ ] Confirm hosted preview serves this request’s new commit (sync occurs after the turn).

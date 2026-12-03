@@ -14,6 +14,7 @@ import {
   readSellerAttribution,
   readSellerLeadSession,
   sellerContactSchema,
+  SELLER_TIMELINE_OPTIONS,
   SELLER_LEAD_SESSION_KEY,
   type AddressComponents,
   type SellerAnswerKey,
@@ -45,13 +46,6 @@ export type SellerFunnelSearch = {
 type ContactErrors = Partial<Record<keyof SellerContact, string>>;
 type Credentials = { leadId: string; token: string };
 
-const timelineOptions = [
-  { value: "asap", label: "ASAP" },
-  { value: "1_3_months", label: "1-3 mo." },
-  { value: "3_6_months", label: "3-6 mo." },
-  { value: "6_12_months", label: "6-12 mo." },
-] as const;
-
 const reasonOptions = ["Need Quick Sale", "Distressed Property", "Foreclosure", "Financial Difficulties", "Tired Landlord", "Tenant Issues", "Divorce", "Inheritance", "Job Relocation", "Emergency Reasons", "Other"] as const;
 
 const primaryButton = "h-14 w-full rounded-xl bg-red text-base font-bold text-primary-foreground shadow-[0_6px_0_0_color-mix(in_oklab,var(--red)_60%,transparent)] transition-all hover:brightness-110 active:translate-y-[2px] disabled:cursor-not-allowed disabled:opacity-50";
@@ -68,7 +62,7 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 
 function OptionButtons({ options, value, onSelect, disabled }: { options: readonly { value: string; label: string }[]; value: SellerAnswerValue | undefined; onSelect: (value: string) => void; disabled: boolean }) {
   return (
-    <div className="mt-8 space-y-3">
+    <div className={cn("mt-8 space-y-3", options.length > 8 ? "lg:grid lg:grid-cols-3 lg:gap-2 lg:space-y-0" : options.length > 4 ? "lg:grid lg:grid-cols-2 lg:gap-3 lg:space-y-0" : "")}>
       {options.map((option) => {
         const selected = value === option.value || ((value === true || value === false) && ((value && option.value === "Yes") || (!value && option.value === "No")));
         return (
@@ -305,12 +299,12 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   let content: React.ReactNode;
   if (step === "1" || !credentials) {
     content = (
-      <section>
-        <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(24px,1.9vw,30px)]">Get Your FREE Cash Offer In 7 Minutes</h1>
+      <section className="flex min-h-0 flex-1 flex-col lg:min-h-fit">
+        <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(24px,1.9vw,30px)] [@media(min-width:1024px)_and_(max-height:760px)]:mt-2">Get Your FREE Cash Offer In 7 Minutes</h1>
         <p className="mt-2 text-sm text-muted-foreground md:text-base lg:mt-1 lg:text-sm">A few quick questions about your property, then you're done.</p>
-        <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6 lg:mt-3 lg:p-4">
+        <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 flex flex-col rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6 lg:mt-3 lg:min-h-fit lg:flex-1 lg:px-5 lg:py-4 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1">
           <div>
-            <label htmlFor="seller-address" className="mb-1.5 lg:mb-1 block text-xs font-semibold text-foreground">Property Address</label>
+            <label htmlFor="seller-address" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold text-foreground">Property Address</label>
             <AddressAutocomplete
               id="seller-address"
               value={address}
@@ -323,39 +317,43 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
             />
             <FieldError id="seller-address-error" message={errors.address} />
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5">
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1.5">
             <div>
-              <label htmlFor="first-name" className="mb-1.5 lg:mb-1 block text-xs font-semibold">First Name</label>
+              <label htmlFor="first-name" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">First Name</label>
               <input id="first-name" autoComplete="given-name" value={contact.first_name} onChange={(event) => setContact({ ...contact, first_name: event.target.value })} onBlur={() => validateContactField("first_name")} aria-invalid={Boolean(errors.first_name)} className={fieldClass} />
               <FieldError id="first-name-error" message={errors.first_name} />
             </div>
             <div>
-              <label htmlFor="last-name" className="mb-1.5 lg:mb-1 block text-xs font-semibold">Last Name</label>
+              <label htmlFor="last-name" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Last Name</label>
               <input id="last-name" autoComplete="family-name" value={contact.last_name} onChange={(event) => setContact({ ...contact, last_name: event.target.value })} onBlur={() => validateContactField("last_name")} aria-invalid={Boolean(errors.last_name)} className={fieldClass} />
               <FieldError id="last-name-error" message={errors.last_name} />
             </div>
           </div>
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5">
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1.5">
             <div>
-              <label htmlFor="seller-email" className="mb-1.5 lg:mb-1 block text-xs font-semibold">Email</label>
+              <label htmlFor="seller-email" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Email</label>
               <input id="seller-email" type="email" autoComplete="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} onBlur={() => validateContactField("email")} aria-invalid={Boolean(errors.email)} className={fieldClass} />
               <FieldError id="seller-email-error" message={errors.email} />
             </div>
             <div>
-              <label htmlFor="seller-phone" className="mb-1.5 lg:mb-1 block text-xs font-semibold">Mobile Phone</label>
+              <label htmlFor="seller-phone" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Mobile Phone</label>
               <input id="seller-phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="(813) 555-0123" value={contact.phone} onChange={(event) => setContact({ ...contact, phone: nextPhoneValue(contact.phone, event.target.value, event.target.selectionStart) })} onBlur={() => validateContactField("phone")} aria-invalid={Boolean(errors.phone)} className={fieldClass} />
               <FieldError id="seller-phone-error" message={errors.phone} />
             </div>
           </div>
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
           <fieldset className="mt-5 lg:mt-3">
             <legend className="mb-2 text-xs font-semibold">How soon are you looking to sell?</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-              {timelineOptions.map((option) => (
+              {SELLER_TIMELINE_OPTIONS.map((option) => (
                 <button key={option.value} type="button" aria-pressed={contact.timeline === option.value} onClick={() => { setContact({ ...contact, timeline: option.value }); setErrors((current) => ({ ...current, timeline: undefined })); }} className={cn("h-10 lg:h-9 rounded-full border px-2 text-sm font-semibold transition-colors", contact.timeline === option.value ? "border-red bg-red text-primary-foreground" : "border-black/15 bg-white text-foreground hover:border-red")}>{option.label}</button>
               ))}
             </div>
             <FieldError id="timeline-error" message={errors.timeline} />
           </fieldset>
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
           <div className="mt-5 flex items-start gap-3 lg:mt-3 lg:gap-2">
             <Checkbox id="seller-sms-consent" checked={smsOptIn} onCheckedChange={(checked) => setSmsOptIn(checked === true)} className="mt-0.5 h-5 w-5 border-black/25 data-[state=checked]:border-red data-[state=checked]:bg-red" />
             <div>
@@ -364,7 +362,8 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
             </div>
           </div>
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="seller-company">Company</label><input id="seller-company" tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} /></div>
-          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-3 lg:h-12")}>
+          <div className="hidden lg:block grow basis-0 min-h-0 max-h-8" aria-hidden="true" />
+          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-3 lg:h-12 lg:shrink-0")}>
             {busy && <Loader2 className="h-5 w-5 animate-spin" />}{busy ? "Saving..." : "Continue"}
           </button>
           <p className="mt-4 lg:mt-2 text-center text-[11px] leading-relaxed text-muted-foreground"><LegalLinks text={SUBMIT_CONSENT_LINE} /></p>
@@ -464,13 +463,14 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
 
   return (
     <div className="flex min-h-screen flex-col bg-background lg:h-svh">
-      <Nav />
+      <Nav variant="funnel" />
       <div className="flex min-h-0 flex-1 flex-col pt-16 md:pt-20">
         <div className="lg:grid lg:min-h-0 lg:flex-1 lg:grid-cols-2">
           <SellerFunnelIllustration step={step} />
-          <main className="bg-background lg:min-h-0 lg:overflow-y-auto">
-            <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-col px-5 py-7 lg:px-8 ${step === "1" || !credentials ? "justify-start lg:py-3" : "justify-center lg:py-6"}`}>
-              <SellerFunnelProgress step={step} compact={step === "1" || !credentials} className="w-full" />
+          <main className="flex min-h-0 flex-col bg-background lg:h-full lg:overflow-y-auto">
+            <div className={`mx-auto flex min-h-full w-full max-w-[560px] flex-1 flex-col px-5 py-7 lg:h-full lg:min-h-0 lg:px-8 ${step === "1" || !credentials ? "justify-start lg:py-3" : "justify-center lg:py-6"}`}>
+              <SellerFunnelProgress step={step} compact={step === "1" || !credentials} className="w-full shrink-0" />
+              {(step === "1" || !credentials) && <div className="hidden lg:block flex-grow-[1.4] basis-0 min-h-0 max-h-8" aria-hidden="true" />}
               {step !== "1" && step !== "done" && credentials && <button type="button" onClick={goBack} className="mb-5 inline-flex w-fit items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-foreground"><ChevronLeft className="h-4 w-4" />Back</button>}
               {resuming ? <div className="flex items-center gap-2 text-sm text-muted-foreground"><Loader2 className="h-5 w-5 animate-spin" />Restoring your answers...</div> : content}
               {formError && !["1", "5", "10", "11", "12"].includes(step) && <p role="alert" className="mt-4 text-sm text-red">{formError}</p>}

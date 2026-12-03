@@ -14,6 +14,7 @@ const baseLead = {
   consent_at: new Date().toISOString(), source: "sell_funnel", landing_page: "https://example.com/sell", referrer: null,
   utm_source: "google", utm_medium: "cpc", utm_campaign: "seller", utm_term: null, utm_content: null, gclid: null, fbclid: null,
   owner_notes: null, assigned_to: null, is_test: true,
+  alert_new_sent_at: null, alert_complete_sent_at: null, alert_last_error: null,
 } satisfies SellerLead;
 
 describe("seller lead CRM filters", () => {
@@ -28,6 +29,16 @@ describe("seller lead CRM filters", () => {
   it("filters SMS non-consent separately from opted-in leads", () => {
     expect(filterSellerLeads([baseLead], { ...DEFAULT_LEAD_FILTERS, showTest: true, sms: "no" })).toHaveLength(0);
     expect(filterSellerLeads([{ ...baseLead, sms_opt_in: false }], { ...DEFAULT_LEAD_FILTERS, showTest: true, sms: "no" })).toHaveLength(1);
+  });
+
+  it("matches the new timeline values and rejects other timelines", () => {
+    const filters = { ...DEFAULT_LEAD_FILTERS, showTest: true, timeline: "1_month" as const };
+    expect(filterSellerLeads([{ ...baseLead, timeline: "1_month" }], filters)).toHaveLength(1);
+    expect(filterSellerLeads([{ ...baseLead, timeline: "3_months" }], filters)).toHaveLength(0);
+  });
+
+  it("matches legacy rows through the canonical timeline alias", () => {
+    expect(filterSellerLeads([{ ...baseLead, timeline: "3_6_months" }], { ...DEFAULT_LEAD_FILTERS, showTest: true, timeline: "3_months" })).toHaveLength(1);
   });
 });
 

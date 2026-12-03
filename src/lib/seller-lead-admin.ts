@@ -1,4 +1,5 @@
 import type { Database, Json } from "@/integrations/supabase/types";
+import { normalizeSellerTimeline, SELLER_TIMELINES } from "@/lib/seller-funnel";
 import type { PipelineStageId } from "@/lib/pipeline-config";
 
 export type SellerLead = Omit<Database["public"]["Tables"]["seller_leads"]["Row"], "lead_token_hash">;
@@ -23,7 +24,7 @@ export type LeadFilters = {
   search: string;
   status: "all" | "complete" | "partial";
   stage: "all" | PipelineStageId;
-  timeline: "all" | "asap" | "1_3_months" | "3_6_months" | "6_12_months";
+  timeline: "all" | (typeof SELLER_TIMELINES)[number];
   sms: "all" | "yes" | "no";
   date: "all" | "today" | "7d" | "30d";
   showTest: boolean;
@@ -51,7 +52,7 @@ export function filterSellerLeads(leads: SellerLead[], filters: LeadFilters): Se
     if (!filters.showTest && lead.is_test) return false;
     if (filters.status !== "all" && lead.status !== filters.status) return false;
     if (filters.stage !== "all" && lead.stage !== filters.stage) return false;
-    if (filters.timeline !== "all" && lead.timeline !== filters.timeline) return false;
+    if (filters.timeline !== "all" && normalizeSellerTimeline(lead.timeline) !== normalizeSellerTimeline(filters.timeline)) return false;
     if (filters.sms !== "all" && lead.sms_opt_in !== (filters.sms === "yes")) return false;
     const created = Date.parse(lead.created_at);
     if (filters.date === "today" && created < startOfToday) return false;

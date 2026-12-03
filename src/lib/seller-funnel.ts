@@ -3,7 +3,42 @@ import { z } from "zod";
 export const SELLER_LEAD_SESSION_KEY = "zh_seller_lead";
 export const SELLER_ATTRIBUTION_KEY = "zh_attribution";
 
-export const SELLER_TIMELINES = ["asap", "1_3_months", "3_6_months", "6_12_months"] as const;
+export const SELLER_TIMELINES = ["asap", "1_month", "3_months", "6_months"] as const;
+export const LEGACY_SELLER_TIMELINES = ["1_3_months", "3_6_months", "6_12_months"] as const;
+
+/** Map previously stored chip values onto the current set. */
+export const SELLER_TIMELINE_ALIASES: Record<string, (typeof SELLER_TIMELINES)[number]> = {
+  "1_3_months": "1_month",
+  "3_6_months": "3_months",
+  "6_12_months": "6_months",
+};
+
+export const SELLER_TIMELINE_LABELS: Record<string, string> = {
+  asap: "ASAP",
+  "1_month": "1 Month",
+  "3_months": "3 Months",
+  "6_months": "6 Months",
+  // Keep legacy keys readable in CRM/email until rows are remapped.
+  "1_3_months": "1 Month",
+  "3_6_months": "3 Months",
+  "6_12_months": "6 Months",
+};
+
+export const SELLER_TIMELINE_OPTIONS = SELLER_TIMELINES.map((value) => ({
+  value,
+  label: SELLER_TIMELINE_LABELS[value],
+}));
+
+export function normalizeSellerTimeline(value: string | null | undefined): (typeof SELLER_TIMELINES)[number] | null {
+  if (!value) return null;
+  if ((SELLER_TIMELINES as readonly string[]).includes(value)) return value as (typeof SELLER_TIMELINES)[number];
+  return SELLER_TIMELINE_ALIASES[value] ?? null;
+}
+
+export function sellerTimelineLabel(value: string | null | undefined): string {
+  if (!value) return "—";
+  return SELLER_TIMELINE_LABELS[value] ?? value;
+}
 
 export const addressComponentsSchema = z.object({
   line1: z.string().trim().max(200),
@@ -31,7 +66,7 @@ export const sellerContactSchema = z.object({
   last_name: z.string().trim().min(1, "Enter your last name.").max(80),
   email: z.string().trim().email("Enter a valid email address.").max(254),
   phone: z.string().trim().max(40).refine((value) => normalizeSellerPhone(value) !== null, "Enter a valid 10-digit US mobile number."),
-  timeline: z.enum(SELLER_TIMELINES, { errorMap: () => ({ message: "Choose how soon you want to sell." }) }),
+  timeline: z.preprocess((value) => typeof value === "string" ? normalizeSellerTimeline(value) : value, z.enum(SELLER_TIMELINES, { errorMap: () => ({ message: "Choose how soon you want to sell." }) })),
 });
 
 export type SellerContact = z.infer<typeof sellerContactSchema>;

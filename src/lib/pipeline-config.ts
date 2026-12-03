@@ -1,3 +1,4 @@
+import { SELLER_TIMELINE_LABELS } from "@/lib/seller-funnel";
 import {
   BadgeDollarSign,
   CalendarClock,
@@ -58,12 +59,7 @@ export function getPipelineStage(value: string): PipelineStage {
   return PIPELINE_STAGES.find((stage) => stage.id === value) ?? PIPELINE_STAGES[0]!;
 }
 
-export const TIMELINE_LABELS: Record<string, string> = {
-  asap: "ASAP",
-  "1_3_months": "1-3 mo",
-  "3_6_months": "3-6 mo",
-  "6_12_months": "6-12 mo",
-};
+export const TIMELINE_LABELS = SELLER_TIMELINE_LABELS;
 
 export function formatMoney(value: number | null | undefined): string {
   return value == null ? "—" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);

@@ -10,3 +10,6 @@
 - Seller-funnel public writes use token-secured TanStack server functions and the service-role client; anonymous database access stays revoked, resume tokens are hashed, and legal consent strings come from the shared consent module.
 
 - Seller funnel illustration receives the active step and sources supporting bullets from its dedicated browser-safe copy module, so the panel follows question navigation consistently.
+
+- Nav uses a funnel variant while sharing the header and logo markup, so funnel-only phone navigation cannot restyle the default site header.
+- Seller timeline normalization and display helpers live in seller-funnel.ts, so legacy inputs persist as canonical values and CRM/email labels agree.

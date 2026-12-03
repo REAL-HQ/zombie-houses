@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
+import { SELLER_TIMELINE_OPTIONS } from "@/lib/seller-funnel";
 import { PIPELINE_STAGES } from "@/lib/pipeline-config";
 import { DEFAULT_LEAD_FILTERS, type LeadFilters } from "@/lib/seller-lead-admin";
 
@@ -16,7 +17,7 @@ export function LeadFiltersBar({ filters, onChange }: { filters: LeadFilters; on
         <div className="relative"><Search className="absolute left-3 top-2.5 h-4 w-4 text-muted-foreground" /><Input className="pl-9" placeholder="Search by address, name, phone, or email..." value={filters.search} onChange={(event) => update("search", event.target.value)} /></div>
         <FilterSelect label="Status" value={filters.status} onChange={(value) => update("status", value as LeadFilters["status"])} options={[["all", "All Status"], ["complete", "Complete"], ["partial", "Partial"]]} />
         <FilterSelect label="Stage" value={filters.stage} onChange={(value) => update("stage", value as LeadFilters["stage"])} options={[["all", "All Stages"], ...PIPELINE_STAGES.map((stage) => [stage.id, stage.label] as [string, string])]} />
-        <FilterSelect label="Timeline" value={filters.timeline} onChange={(value) => update("timeline", value as LeadFilters["timeline"])} options={[["all", "All Timelines"], ["asap", "ASAP"], ["1_3_months", "1-3 mo"], ["3_6_months", "3-6 mo"], ["6_12_months", "6-12 mo"]]} />
+        <FilterSelect label="Timeline" value={filters.timeline} onChange={(value) => update("timeline", value as LeadFilters["timeline"])} options={[["all", "All Timelines"], ...SELLER_TIMELINE_OPTIONS.map((option) => [option.value, option.label ?? option.value] as [string, string])]} />
         <FilterSelect label="SMS" value={filters.sms} onChange={(value) => update("sms", value as LeadFilters["sms"])} options={[["all", "All SMS"], ["yes", "Opted in"], ["no", "Not opted in"]]} />
         <FilterSelect label="Date" value={filters.date} onChange={(value) => update("date", value as LeadFilters["date"])} options={[["all", "All time"], ["today", "Today"], ["7d", "7 days"], ["30d", "30 days"]]} />
       </div>
