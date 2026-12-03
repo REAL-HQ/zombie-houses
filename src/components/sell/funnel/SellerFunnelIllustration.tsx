@@ -2,8 +2,6 @@ import { useEffect, useState } from "react";
 import heroSkyline from "@/assets/hero-skyline.svg";
 import tealHouse from "@/assets/hero-teal-house.svg";
 import bubbleSold from "@/assets/hero-bubble-sold.png";
-import logo from "@/assets/zombie-houses-logo.png";
-import { Link } from "@tanstack/react-router";
 import { bulletsForStep, type PanelBullet } from "./funnel-panel-copy";
 
 function BulletCards({ bullets }: { bullets: PanelBullet[] }) {
@@ -61,11 +59,8 @@ export function SellerFunnelIllustration({ step }: { step: string }) {
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-[38%] top-0 bg-gradient-to-b from-[#e9f5f6] via-[#e9f5f6]/90 to-transparent" />
 
-      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-7 pt-7 xl:px-9">
-        <Link to="/sell" aria-label="Back to Sell Your House">
-          <img src={logo} alt="Zombie Houses" className="h-10 w-auto xl:h-11" />
-        </Link>
-        <h2 className="mt-5 font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-tight text-foreground">
+      <div className="relative z-10 flex min-h-0 flex-1 flex-col px-7 pt-6 xl:px-9 xl:pt-7">
+        <h2 className="font-display text-[clamp(28px,3vw,42px)] font-extrabold leading-[1.05] tracking-tight text-foreground">
           Cash In <span className="text-red">3 Days.</span>
           <br />
           Sold As-Is.

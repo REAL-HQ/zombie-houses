@@ -47,3 +47,7 @@
 # Superseding Light Funnel Panel
 - [x] Install supplied panel/copy/progress files and full-height shell; remove all step-number labels.
 - [x] Verify fold/legal line at all four sizes, cards/house separation, owner/agent fades, mobile, unchanged sender default, 110 passing tests and automatic build; commit without accepting or deploying.
+
+# Funnel Header Progress
+- [x] Apply exact attached header shell, progress, and logo-free illustration.
+- [x] Verify four desktop sizes, question step, mobile, 110 passing tests and clean automatic build; remove temporary QA lead and commit without accepting or deploying. Check hosted preview freshness after commit.
