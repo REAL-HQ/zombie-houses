@@ -346,7 +346,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   if (step === "1" || !credentials) {
     content = (
       <section className="flex min-h-0 flex-1 flex-col lg:min-h-fit">
-        <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(24px,1.9vw,30px)] [@media(min-width:1024px)_and_(max-height:760px)]:mt-2">Get Your FREE Cash Offer In 7 Minutes</h1>
+        <h1 data-seller-title className="font-display text-3xl font-extrabold leading-[1.15] tracking-[-0.03em] lg:whitespace-nowrap lg:text-[clamp(24px,1.9vw,30px)]">Get Your FREE Cash Offer In 7 Minutes</h1>
         <p className="mt-2 text-sm text-muted-foreground md:text-base lg:mt-0.5 lg:text-sm">A few quick questions about your property, then you're done.</p>
         <form noValidate onSubmit={(event) => void submitContact(event)} className="mt-5 flex flex-col rounded-2xl border border-black/5 bg-[#f5f6f7] p-5 md:p-6 lg:mt-0 lg:min-h-fit lg:flex-1 lg:px-5 lg:py-0.5">
           <div>
@@ -364,7 +364,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
             <FieldError id="seller-address-error" message={errors.address} />
           </div>
           <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1.5">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-0 lg:gap-2.5">
             <div>
               <label htmlFor="first-name" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">First Name</label>
               <input id="first-name" autoComplete="given-name" value={contact.first_name} onChange={(event) => setContact({ ...contact, first_name: event.target.value })} onBlur={() => validateContactField("first_name")} aria-invalid={Boolean(errors.first_name)} className={cn(fieldClass, "lg:h-9")} />
@@ -377,7 +377,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
             </div>
           </div>
           <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
-          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-2.5 lg:gap-2.5 [@media(min-width:1024px)_and_(max-height:760px)]:mt-1.5">
+          <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-0 lg:gap-2.5">
             <div>
               <label htmlFor="seller-email" className="mb-1.5 lg:mb-1 lg:leading-4 block text-xs font-semibold">Email</label>
               <input id="seller-email" type="email" autoComplete="email" value={contact.email} onChange={(event) => setContact({ ...contact, email: event.target.value })} onBlur={() => validateContactField("email")} aria-invalid={Boolean(errors.email)} className={cn(fieldClass, "lg:h-9")} />
@@ -390,7 +390,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
             </div>
           </div>
           <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
-          <fieldset className="mt-5 lg:mt-3">
+          <fieldset className="mt-5 lg:mt-0">
             <legend className="mb-2 lg:mb-1 text-xs font-semibold">How soon are you looking to sell?</legend>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
               {SELLER_TIMELINE_OPTIONS.map((option) => (
@@ -400,7 +400,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
             <FieldError id="timeline-error" message={errors.timeline} />
           </fieldset>
           <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
-          <div className="mt-5 flex items-start gap-3 lg:mt-3 lg:gap-2">
+          <div className="mt-5 flex items-start gap-3 lg:mt-0 lg:gap-2">
             <Checkbox id="seller-sms-consent" checked={smsOptIn} onCheckedChange={(checked) => setSmsOptIn(checked === true)} className="mt-0.5 h-5 w-5 border-black/25 data-[state=checked]:border-red data-[state=checked]:bg-red" />
             <div>
               <label htmlFor="seller-sms-consent" className="cursor-pointer text-xs font-medium leading-relaxed text-foreground lg:text-[13px] lg:leading-snug">{SMS_CONSENT_LABEL} <span className="font-normal text-muted-foreground">(Optional)</span></label>
@@ -409,7 +409,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
           </div>
           <div className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="seller-company">Company</label><input id="seller-company" tabIndex={-1} autoComplete="off" value={company} onChange={(event) => setCompany(event.target.value)} /></div>
           <div className="hidden lg:block grow basis-0 min-h-0 max-h-10" aria-hidden="true" />
-          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-3 lg:h-10 lg:shrink-0")}>
+          <button type="submit" disabled={busy} className={cn(primaryButton, "mt-5 flex items-center justify-center gap-2 lg:mt-0 lg:h-10 lg:shrink-0")}>
             {busy && <Loader2 className="h-5 w-5 animate-spin" />}{busy ? "Saving..." : "Continue"}
           </button>
           <p className="mt-4 lg:mt-0.5 text-center text-[11px] leading-relaxed text-muted-foreground"><LegalLinks text={SUBMIT_CONSENT_LINE} /></p>

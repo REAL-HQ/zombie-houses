@@ -78,4 +78,4 @@
 # DEV-2 Funnel Back Alignment
 - [x] Top-align illustration cards and align the reserved Back row with the first card; tighten only step-1 form internals.
 - [x] Verify exact Back alignment on every step at four desktop sizes, mobile spacer behavior, pinned progress, one-line headings, bubble clearance, full navigation, and 127 regression tests; commit in this draft only.
-- [ ] Resolve step-1 short-desktop fold: exact requested classes leave legal bottom 751.28px at 1366x700 and 743.95px at 1280x720; blocked on approval to depart from the supplied spacing values.
+- [x] Resolve step-1 short-desktop fold with the five supplied margin changes: legal gaps 15px / 15px / 4.72px / 15px at 1512x800 / 1440x800 / 1366x700 / 1280x720; zero page/main scrolling, unchanged 0px Back/card delta, and 127 passing tests.
