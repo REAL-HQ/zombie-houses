@@ -28,4 +28,4 @@
 - [x] Build seller-lead KPIs, URL filters, sortable table, detail sheet, consent evidence, and deletion.
 - [x] Build pipeline configuration, KPIs, Kanban/List views, drag-and-drop, and optimistic stage updates.
 - [x] Verify typecheck/build, mocked admin flows and drag PATCH, signed-out redirects, and anonymous/non-admin RLS.
-- [ ] Commit the draft changes without publishing or creating auth users.
+- [x] Commit the draft changes without publishing or creating auth users.
