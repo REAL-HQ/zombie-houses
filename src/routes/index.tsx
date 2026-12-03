@@ -46,6 +46,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "We renovate neglected houses, rescue families in need, and restore hope to the communities they call home — one zombie house at a time.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: Home,
@@ -484,12 +486,12 @@ function MissionStories() {
         <div className="mt-10 grid md:grid-cols-3 gap-6">
           {cards.map((c) => (
             <Link key={c.title} to={c.to} className="group rounded-[18px] bg-off border border-mid overflow-hidden hover:-translate-y-1 hover:shadow-xl transition-all duration-300">
-              <div className="aspect-[4/3] overflow-hidden">
+              <div className="aspect-[3/2] overflow-hidden">
                 <img
                   src={c.image}
                   alt={c.alt}
                   loading="lazy"
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-full object-cover object-left object-top origin-top-left group-hover:scale-105 transition-transform duration-500"
                 />
               </div>
               <div className="p-5">
