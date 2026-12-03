@@ -9,6 +9,78 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      contact_messages: {
+        Row: {
+          alert_last_error: string | null
+          alert_sent_at: string | null
+          consent_at: string | null
+          consent_ip: string | null
+          consent_page_url: string | null
+          consent_user_agent: string | null
+          consent_version: string | null
+          created_at: string
+          email: string
+          id: string
+          is_test: boolean
+          message: string
+          name: string
+          phone: string | null
+          sms_consent_at: string | null
+          sms_consent_ip: string | null
+          sms_consent_page_url: string | null
+          sms_consent_text: string | null
+          sms_consent_user_agent: string | null
+          sms_opt_in: boolean
+          source: string
+        }
+        Insert: {
+          alert_last_error?: string | null
+          alert_sent_at?: string | null
+          consent_at?: string | null
+          consent_ip?: string | null
+          consent_page_url?: string | null
+          consent_user_agent?: string | null
+          consent_version?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          is_test?: boolean
+          message: string
+          name: string
+          phone?: string | null
+          sms_consent_at?: string | null
+          sms_consent_ip?: string | null
+          sms_consent_page_url?: string | null
+          sms_consent_text?: string | null
+          sms_consent_user_agent?: string | null
+          sms_opt_in?: boolean
+          source?: string
+        }
+        Update: {
+          alert_last_error?: string | null
+          alert_sent_at?: string | null
+          consent_at?: string | null
+          consent_ip?: string | null
+          consent_page_url?: string | null
+          consent_user_agent?: string | null
+          consent_version?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          is_test?: boolean
+          message?: string
+          name?: string
+          phone?: string | null
+          sms_consent_at?: string | null
+          sms_consent_ip?: string | null
+          sms_consent_page_url?: string | null
+          sms_consent_text?: string | null
+          sms_consent_user_agent?: string | null
+          sms_opt_in?: boolean
+          source?: string
+        }
+        Relationships: []
+      }
       launch_notifications: {
         Row: {
           created_at: string

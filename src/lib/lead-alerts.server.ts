@@ -1,6 +1,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
 import { FALLBACK_ALERT_EMAIL, renderLeadAlert, type LeadAlertKind, type LeadAlertLead } from "./lead-alert-email";
+import { renderContactMessageAlert, type ContactAlertMessage } from "./contact-alert-email";
 
 const ALERT_COLUMNS = `
   id, created_at, completed_at, status, last_step, address, city, state, postcode, lat, lng,
@@ -129,5 +130,88 @@ export async function deliverLeadAlertAfterWrite(leadId: string, kind: LeadAlert
     await deliverLeadAlert(supabaseAdmin, leadId, kind);
   } catch (error) {
     console.error("Lead alert hook failed", error instanceof Error ? error.message : "Unknown error");
+  }
+}
+
+type ContactAlertRecord = ContactAlertMessage & { alert_sent_at: string | null; alert_last_error: string | null };
+const CONTACT_ALERT_COLUMNS = "id, created_at, name, email, phone, message, sms_opt_in, is_test, alert_sent_at, alert_last_error";
+
+async function getAlertContactMessage(admin: Admin, messageId: string): Promise<ContactAlertRecord> {
+  const { data, error } = await admin.from("contact_messages").select(CONTACT_ALERT_COLUMNS).eq("id", messageId).single();
+  if (error || !data) throw new Error(`Unable to load contact message for alert: ${error?.message ?? "Not found"}`);
+  return data as unknown as ContactAlertRecord;
+}
+
+async function recordContactAlertError(admin: Admin, messageId: string, message: string): Promise<void> {
+  const { error } = await admin.from("contact_messages").update({ alert_last_error: message.slice(0, 1000) }).eq("id", messageId);
+  if (error) console.error("Unable to record contact alert error", error.message);
+}
+
+export async function deliverContactMessageAlert(admin: Admin, messageId: string): Promise<AlertDeliveryResult> {
+  try {
+    const message = await getAlertContactMessage(admin, messageId);
+    if (message.alert_sent_at) return { attempted: false, sent: true, configured: getLeadAlertStatus().configured, message: "This alert was already sent." };
+
+    if (!process.env["RESEND_API_KEY"]) {
+      const result = { attempted: false, sent: false, configured: false, message: "Email sending is not configured; alert skipped." };
+      await recordContactAlertError(admin, messageId, result.message);
+      return result;
+    }
+
+    const claimedAt = new Date().toISOString();
+    const { data: claimed, error: claimError } = await admin.from("contact_messages")
+      .update({ alert_sent_at: claimedAt, alert_last_error: null })
+      .eq("id", messageId).is("alert_sent_at", null).select("id").maybeSingle();
+    if (claimError) throw new Error(`Unable to claim contact alert delivery: ${claimError.message}`);
+    if (!claimed) return { attempted: false, sent: true, configured: true, message: "This alert was already sent." };
+
+    const recipients = await activeRecipients(admin);
+    const configuration = leadAlertConfiguration();
+    const rendered = renderContactMessageAlert(message, { publicSiteUrl: process.env["PUBLIC_SITE_URL"] });
+    const response = await fetchWithTimeout("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env["RESEND_API_KEY"]}` },
+      body: JSON.stringify({
+        from: configuration.from,
+        to: recipients,
+        reply_to: message.email,
+        subject: rendered.subject,
+        html: rendered.html,
+        text: rendered.text,
+        headers: { "X-Entity-Ref-ID": `${message.id}-contact` },
+      }),
+    });
+    const responseText = await response.text();
+    if (!response.ok) throw new Error(`Email provider rejected the alert [${response.status}]: ${responseText.slice(0, 600)}`);
+    let providerMessageId: string | undefined;
+    try {
+      const parsed: unknown = JSON.parse(responseText);
+      if (parsed && typeof parsed === "object" && typeof Reflect.get(parsed, "id") === "string") providerMessageId = Reflect.get(parsed, "id") as string;
+    } catch {
+      // A successful provider response without a JSON id is still accepted.
+    }
+    return {
+      attempted: true,
+      sent: true,
+      configured: true,
+      message: `Alert sent to ${recipients.length} recipient${recipients.length === 1 ? "" : "s"}.`,
+      ...(providerMessageId ? { providerMessageId } : {}),
+    };
+  } catch (error) {
+    const message = error instanceof Error && error.name === "AbortError"
+      ? "Email provider timed out after 8 seconds."
+      : error instanceof Error ? error.message : "Unknown email delivery error.";
+    console.error("Contact alert delivery failed", message);
+    await recordContactAlertError(admin, messageId, message);
+    return { attempted: true, sent: false, configured: getLeadAlertStatus().configured, message };
+  }
+}
+
+export async function deliverContactMessageAlertAfterWrite(messageId: string): Promise<void> {
+  try {
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    await deliverContactMessageAlert(supabaseAdmin, messageId);
+  } catch (error) {
+    console.error("Contact alert hook failed", error instanceof Error ? error.message : "Unknown error");
   }
 }

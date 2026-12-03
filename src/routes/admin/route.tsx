@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { createFileRoute, Outlet, redirect, useLocation, useNavigate } from "@tanstack/react-router";
-import { Kanban, LogOut, Menu, Settings, Users, Wrench } from "lucide-react";
+import { Kanban, LogOut, Menu, MessageSquare, Settings, Users, Wrench } from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -40,6 +40,7 @@ const NAV_ITEMS = [
   { to: "/admin/leads", label: "Leads", icon: Users },
   { to: "/admin/pipeline", label: "Pipeline", icon: Kanban },
   { to: "/admin/service-leads", label: "Service Leads", icon: Wrench },
+  { to: "/admin/messages", label: "Messages", icon: MessageSquare },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -131,7 +132,7 @@ function AdminNavigation({ email, onSignOut, onNavigate }: { email: string; onSi
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
           <button
             key={to}
-            onClick={() => { onNavigate?.(); void navigate({ to: to as "/admin/leads" }); }}
+            onClick={() => { onNavigate?.(); void navigate({ to }); }}
             className={cn(
               "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors",
               pathname === to ? "bg-red/10 text-red" : "text-muted-foreground hover:bg-muted hover:text-foreground",

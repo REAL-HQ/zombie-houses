@@ -34,6 +34,7 @@ import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminServiceLeadsRouteImport } from './routes/admin/service-leads'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin/reset-password'
 import { Route as AdminPipelineRouteImport } from './routes/admin/pipeline'
+import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminLeadsRouteImport } from './routes/admin/leads'
 import { Route as ApiPublicRefreshInstagramTokenRouteImport } from './routes/api/public/refresh-instagram-token'
@@ -163,6 +164,11 @@ const AdminPipelineRoute = AdminPipelineRouteImport.update({
   path: '/pipeline',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminMessagesRoute = AdminMessagesRouteImport.update({
+  id: '/messages',
+  path: '/messages',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const AdminLoginRoute = AdminLoginRouteImport.update({
   id: '/login',
   path: '/login',
@@ -201,6 +207,7 @@ export interface FileRoutesByFullPath {
   '/watch': typeof WatchRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/pipeline': typeof AdminPipelineRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
@@ -231,6 +238,7 @@ export interface FileRoutesByTo {
   '/watch': typeof WatchRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/pipeline': typeof AdminPipelineRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
@@ -262,6 +270,7 @@ export interface FileRoutesById {
   '/watch': typeof WatchRoute
   '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
+  '/admin/messages': typeof AdminMessagesRoute
   '/admin/pipeline': typeof AdminPipelineRoute
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
@@ -294,6 +303,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/leads'
     | '/admin/login'
+    | '/admin/messages'
     | '/admin/pipeline'
     | '/admin/reset-password'
     | '/admin/service-leads'
@@ -324,6 +334,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/leads'
     | '/admin/login'
+    | '/admin/messages'
     | '/admin/pipeline'
     | '/admin/reset-password'
     | '/admin/service-leads'
@@ -354,6 +365,7 @@ export interface FileRouteTypes {
     | '/watch'
     | '/admin/leads'
     | '/admin/login'
+    | '/admin/messages'
     | '/admin/pipeline'
     | '/admin/reset-password'
     | '/admin/service-leads'
@@ -566,6 +578,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminPipelineRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/messages': {
+      id: '/admin/messages'
+      path: '/messages'
+      fullPath: '/admin/messages'
+      preLoaderRoute: typeof AdminMessagesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/admin/login': {
       id: '/admin/login'
       path: '/login'
@@ -593,6 +612,7 @@ declare module '@tanstack/react-router' {
 interface AdminRouteRouteChildren {
   AdminLeadsRoute: typeof AdminLeadsRoute
   AdminLoginRoute: typeof AdminLoginRoute
+  AdminMessagesRoute: typeof AdminMessagesRoute
   AdminPipelineRoute: typeof AdminPipelineRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   AdminServiceLeadsRoute: typeof AdminServiceLeadsRoute
@@ -602,6 +622,7 @@ interface AdminRouteRouteChildren {
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
   AdminLeadsRoute: AdminLeadsRoute,
   AdminLoginRoute: AdminLoginRoute,
+  AdminMessagesRoute: AdminMessagesRoute,
   AdminPipelineRoute: AdminPipelineRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   AdminServiceLeadsRoute: AdminServiceLeadsRoute,

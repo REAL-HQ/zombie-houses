@@ -68,3 +68,9 @@
 - [x] Verify every step at four desktop sizes and mobile: progress top 92px with zero spread, no scrolling, one-line question titles, and unclipped bubble with positive clearance; 116 tests pass and automatic build is clean.
 - [x] Remove all six temporary TEST leads; commit draft only without accepting, deploying, or merging.
 - [ ] Confirm hosted preview serves the new commit (requires platform commit sync).
+
+# Public Contact Form + Messages Inbox
+- [x] Add private contact-message storage and a validated, spam-guarded public submission server function.
+- [x] Build the /contact form with optional phone/SMS consent and accessible validation/success states.
+- [x] Add the admin Messages inbox, detail view, navigation, and contact alert email without changing seller-funnel behavior.
+- [x] Add and run contact/seller regression tests; verify public submission and draft-only TEST storage, then commit without accepting, deploying, or merging.
