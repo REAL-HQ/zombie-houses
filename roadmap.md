@@ -20,3 +20,12 @@
 - [x] Build the 12-step resumable funnel, consent capture, optional map, and thank-you screen.
 - [x] Add only missing SMS language to Privacy and Terms with legal-review notes.
 - [x] Run focused tests, typecheck/build, full Playwright submission, and anonymous-access checks; commit without publishing.
+
+# Lead CRM Back Office — Draft Part 2
+- [x] Add stage-change timestamps and realtime support without changing existing lead data.
+- [x] Add admin sign-in, password reset, role guard, responsive shell, and noindex metadata.
+- [x] Move the existing PIN-based service lead page to /admin/service-leads unchanged.
+- [x] Build seller-lead KPIs, URL filters, sortable table, detail sheet, consent evidence, and deletion.
+- [x] Build pipeline configuration, KPIs, Kanban/List views, drag-and-drop, and optimistic stage updates.
+- [x] Verify typecheck/build, mocked admin flows and drag PATCH, signed-out redirects, and anonymous/non-admin RLS.
+- [ ] Commit the draft changes without publishing or creating auth users.

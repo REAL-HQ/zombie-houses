@@ -29,6 +29,13 @@
       "when": 1796273641525,
       "tag": "0003_create_private_seller_funnel_leads",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796274331516,
+      "tag": "0004_add_seller_lead_stage_tracking",
+      "breakpoints": true
     }
   ]
 }

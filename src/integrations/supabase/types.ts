@@ -290,6 +290,7 @@ export type Database = {
           sms_opt_in: boolean
           source: string | null
           stage: string
+          stage_changed_at: string
           state: string | null
           status: string
           submit_consent_text: string | null
@@ -356,6 +357,7 @@ export type Database = {
           sms_opt_in?: boolean
           source?: string | null
           stage?: string
+          stage_changed_at?: string
           state?: string | null
           status?: string
           submit_consent_text?: string | null
@@ -422,6 +424,7 @@ export type Database = {
           sms_opt_in?: boolean
           source?: string | null
           stage?: string
+          stage_changed_at?: string
           state?: string | null
           status?: string
           submit_consent_text?: string | null
