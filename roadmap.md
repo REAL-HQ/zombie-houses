@@ -79,3 +79,7 @@
 - [x] Top-align illustration cards and align the reserved Back row with the first card; tighten only step-1 form internals.
 - [x] Verify exact Back alignment on every step at four desktop sizes, mobile spacer behavior, pinned progress, one-line headings, bubble clearance, full navigation, and 127 regression tests; commit in this draft only.
 - [x] Resolve step-1 short-desktop fold with the five supplied margin changes: legal gaps 15px / 15px / 4.72px / 15px at 1512x800 / 1440x800 / 1366x700 / 1280x720; zero page/main scrolling, unchanged 0px Back/card delta, and 127 passing tests.
+
+# Step-1 v6 Restoration + Panel Spacing
+- [x] Restore only step 1 to the dcfc3cf form and spacer layout, without its reserved Back row.
+- [x] Lower the left-panel headline/cards and verify Back alignment, fold fit, bubble clearance, and regression tests; commit this draft only.
