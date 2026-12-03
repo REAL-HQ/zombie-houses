@@ -37,5 +37,5 @@
 - [x] Wire non-blocking, idempotent new/completed alerts after lead writes.
 - [x] Open lead detail from CRM links and show alert delivery status in lead details.
 - [x] Verify rendering, provider configuration, permissions, and cleanup QA rows.
-- [ ] Run final desktop/mobile QA and commit without publishing.
-- [ ] Complete sender-domain setup and one real test send (blocked: no email domain configured).
+- [x] Run final desktop/mobile QA and commit without publishing.
+- [ ] Complete sender setup and one real test send (blocked: no Lovable email domain or Resend credentials configured).
