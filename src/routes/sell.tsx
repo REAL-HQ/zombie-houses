@@ -33,6 +33,12 @@ import recent3 from "@/assets/recent-3.jpg";
 import recent4 from "@/assets/recent-4.jpg";
 import recent5 from "@/assets/recent-5.jpg";
 import recent6 from "@/assets/recent-6.jpg";
+import heroSkyline from "@/assets/hero-skyline.svg";
+import greyHouse from "@/assets/hero-grey-house.svg";
+import tealHouse from "@/assets/hero-teal-house.svg";
+import whiteHouse from "@/assets/hero-white-house.svg";
+import bubbleSold from "@/assets/hero-bubble-sold.png";
+import bubbleFsbo from "@/assets/hero-bubble-fsbo.png";
 
 export const Route = createFileRoute("/sell")({
   head: () => ({
@@ -109,7 +115,7 @@ function SellPage() {
   return (
     <SiteLayout>
       <main
-        className={`flex-1 flex items-start justify-center px-4 py-10 md:py-16 ${step === "address" ? "bg-[#e9f5f6]" : "bg-background"}`}
+        className={`flex-1 flex items-start justify-center px-4 pt-10 md:pt-16 ${step === "address" ? "pb-2 md:pb-2 bg-[#e9f5f6]" : "pb-10 md:pb-16 bg-background"}`}
       >
         <div className={`w-full ${step === "address" ? "max-w-6xl" : "max-w-2xl"}`}>
           {step === "address" && (
@@ -357,6 +363,28 @@ function SellPage() {
 
       {step === "address" && (
         <>
+          <section aria-hidden="true" className="w-full overflow-hidden bg-[#e9f5f6] bg-cover bg-center pt-3" style={{ backgroundImage: `url(${heroSkyline})` }}>
+            <div className="flex w-full flex-col md:flex-row items-stretch px-[10px]">
+              {/* col 1: grey house, hidden on mobile (<768px) */}
+              <div className="hidden md:flex md:w-[21.2%] flex-col justify-end px-[5px] pb-[10px]">
+                <div className="pt-[10px] pr-[10px]"><img src={greyHouse} alt="" className="block w-full" /></div>
+              </div>
+              {/* col 2: 'Sold In 3 Days' bubble overlapping the teal house */}
+              <div className="flex w-full md:w-[28.7%] flex-col justify-end px-[5px]">
+                <div className="px-5 -mb-[30px] text-center"><img src={bubbleSold} alt="" className="mx-auto block max-w-full" /></div>
+                <div className="-ml-[50px]"><img src={tealHouse} alt="" className="block w-full" /></div>
+              </div>
+              {/* col 3: 'For Sale By Owner' bubble overlapping the white house */}
+              <div className="flex w-full md:w-[29.2%] flex-col justify-end px-[5px]">
+                <div className="px-5 -mb-[20px] text-center"><img src={bubbleFsbo} alt="" className="mx-auto block max-w-full" /></div>
+                <div><img src={whiteHouse} alt="" className="block w-full" /></div>
+              </div>
+              {/* col 4: grey house again, hidden on mobile */}
+              <div className="hidden md:flex md:w-[21%] flex-col justify-end px-[5px] pb-[10px]">
+                <div className="pt-[10px]"><img src={greyHouse} alt="" className="block w-full" /></div>
+              </div>
+            </div>
+          </section>
           <section className="w-full bg-[hsl(0_0%_15%)] py-0">
             <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-wrap items-center justify-between gap-6">
               <p className="text-white/90 font-bold tracking-widest text-sm md:text-base shrink-0">
