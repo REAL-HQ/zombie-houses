@@ -18,3 +18,6 @@
 - Admin CRM reads use a shared authenticated provider and explicit safe lead columns; manual inserts verify the admin role before loading the privileged client, so public funnel writes and tokens remain isolated.
 - Lead scoring, focus filters, and financial aggregates are pure browser-safe helpers; database triggers own stage and task history, so every editing path records consistent activity.
 - CRM QA examples stay TEST-only in db/seed.sql; screenshots are raw base64 files outside the app graph, so ordinary views never depend on demonstration data.
+
+- /offers must mirror /sell except its phone-only header; reuse SellLandingPage, SellerFunnel, and the shared search/flow contract so future sell edits cannot drift.
+- Paid offers attribution uses a separate first-touch storage key and a server-validated base path, so prior sell visits cannot mislabel offers leads.

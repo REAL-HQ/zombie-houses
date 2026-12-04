@@ -24,6 +24,7 @@ import {
   type SellerContact,
 } from "@/lib/seller-funnel";
 import { completeSellerLead, createSellerLead, getSellerLeadProgress, updateSellerLead } from "@/lib/seller-funnel.functions";
+import { sellerFlow, type SellerBasePath } from "@/lib/seller-flow";
 import { cn } from "@/lib/utils";
 
 const AddressMap = lazy(() => import("@/components/sell/funnel/AddressConfirmationMap").then((module) => ({ default: module.AddressConfirmationMap })));
@@ -125,7 +126,8 @@ function CurrencyField({ id, value, onChange, error }: { id: string; value: stri
   );
 }
 
-export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
+export function SellerFunnel({ search, basePath = "/sell" }: { search: SellerFunnelSearch; basePath?: SellerBasePath }) {
+  const flow = sellerFlow(basePath);
   const navigate = useNavigate();
   const createLead = useServerFnCompat(createSellerLead);
   const updateLead = useServerFnCompat(updateSellerLead);
@@ -192,7 +194,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
   const [numeric, setNumeric] = useState({ bedrooms: "", bathrooms: "", garage_spaces: "0", carport_spaces: "0", asking_price: "", best_cash_price: "" });
 
   useEffect(() => {
-    captureSellerAttribution(window.location.search, window.location.href, document.referrer, window.sessionStorage);
+    captureSellerAttribution(window.location.search, window.location.href, document.referrer, window.sessionStorage, flow.attributionKey);
     const stored = readSellerLeadSession(window.sessionStorage);
     if (!search.lead || !stored || stored.leadId !== search.lead) {
       setResuming(false);
@@ -233,16 +235,16 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
     }).catch(() => {
       window.sessionStorage.removeItem(SELLER_LEAD_SESSION_KEY);
       setCredentials(null);
-      void navigate({ to: "/sell/details", search: { step: "1" }, replace: true });
+      void navigate({ to: flow.detailsPath, search: { step: "1" }, replace: true });
     }).finally(() => setResuming(false));
   }, []);
 
   const goTo = (nextStep: string, replace = false) => {
     if (!credentials) {
-      void navigate({ to: "/sell/details", search: { ...search, step: nextStep }, replace });
+      void navigate({ to: flow.detailsPath, search: { ...search, step: nextStep }, replace });
       return;
     }
-    void navigate({ to: "/sell/details", search: { lead: credentials.leadId, step: nextStep }, replace });
+    void navigate({ to: flow.detailsPath, search: { lead: credentials.leadId, step: nextStep }, replace });
   };
 
   const savePatch = async (patch: SellerAnswerPatch, lastStep: number) => {
@@ -311,14 +313,15 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
         address_components: addressComponents,
         sms_opt_in: smsOptIn,
         page_url: window.location.href,
-        attribution: readSellerAttribution(window.sessionStorage),
+        attribution: readSellerAttribution(window.sessionStorage, flow.attributionKey),
+        base_path: basePath,
         company,
       } });
       const nextCredentials = { leadId: result.leadId, token: result.token };
       window.sessionStorage.setItem(SELLER_LEAD_SESSION_KEY, JSON.stringify(nextCredentials));
       setCredentials(nextCredentials);
       setFirstName(parsed.data.first_name);
-      void navigate({ to: "/sell/details", search: { lead: result.leadId, step: "2" } });
+      void navigate({ to: flow.detailsPath, search: { lead: result.leadId, step: "2" } });
     } catch (error) {
       setFormError(error instanceof Error ? error.message : "We couldn't save your information. Please try again.");
     } finally {
@@ -424,7 +427,7 @@ export function SellerFunnel({ search }: { search: SellerFunnelSearch }) {
         <h1 className="mt-6 font-display text-3xl font-extrabold leading-tight">Thank You, {firstName}! Your Cash Offer Is On The Way.</h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">A member of our team will review your property at <span className="font-semibold text-foreground">{address}</span> and reach out shortly. Most homeowners receive their offer within 24 hours.</p>
         <p className="mt-6 text-sm text-muted-foreground">Questions? Call <a href={`tel:${BUSINESS.phoneHref}`} className="font-semibold text-foreground">{BUSINESS.phone}</a></p>
-        <Link to="/sell" className="mt-7 inline-flex h-12 items-center justify-center rounded-xl bg-red px-6 font-bold text-primary-foreground">Back To Sell Your House</Link>
+        <Link to={flow.basePath} className="mt-7 inline-flex h-12 items-center justify-center rounded-xl bg-red px-6 font-bold text-primary-foreground">Back To Sell Your House</Link>
       </section>
     );
   } else if (step === "map" && addressComponents) {

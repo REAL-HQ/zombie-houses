@@ -18,6 +18,7 @@ import { Route as SellRouteImport } from './routes/sell'
 import { Route as RemodelRouteImport } from './routes/remodel'
 import { Route as PropertyCleanoutsRouteImport } from './routes/property-cleanouts'
 import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as OffersRouteImport } from './routes/offers'
 import { Route as JunkRouteImport } from './routes/junk'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -31,6 +32,7 @@ import { Route as RescueIndexRouteImport } from './routes/rescue/index'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as SellDetailsRouteImport } from './routes/sell_.details'
 import { Route as RescueSlugRouteImport } from './routes/rescue/$slug'
+import { Route as OffersDetailsRouteImport } from './routes/offers_.details'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
 import { Route as AdminServiceLeadsRouteImport } from './routes/admin/service-leads'
 import { Route as AdminResetPasswordRouteImport } from './routes/admin/reset-password'
@@ -85,6 +87,11 @@ const PropertyCleanoutsRoute = PropertyCleanoutsRouteImport.update({
 const PrivacyRoute = PrivacyRouteImport.update({
   id: '/privacy',
   path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OffersRoute = OffersRouteImport.update({
+  id: '/offers',
+  path: '/offers',
   getParentRoute: () => rootRouteImport,
 } as any)
 const JunkRoute = JunkRouteImport.update({
@@ -152,6 +159,11 @@ const RescueSlugRoute = RescueSlugRouteImport.update({
   path: '/rescue/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const OffersDetailsRoute = OffersDetailsRouteImport.update({
+  id: '/offers_/details',
+  path: '/offers/details',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminSettingsRoute = AdminSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
@@ -214,6 +226,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/design': typeof DesignRoute
   '/junk': typeof JunkRoute
+  '/offers': typeof OffersRoute
   '/privacy': typeof PrivacyRoute
   '/property-cleanouts': typeof PropertyCleanoutsRoute
   '/remodel': typeof RemodelRoute
@@ -230,6 +243,7 @@ export interface FileRoutesByFullPath {
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/offers/details': typeof OffersDetailsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell/details': typeof SellDetailsRoute
   '/admin/': typeof AdminIndexRoute
@@ -247,6 +261,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/design': typeof DesignRoute
   '/junk': typeof JunkRoute
+  '/offers': typeof OffersRoute
   '/privacy': typeof PrivacyRoute
   '/property-cleanouts': typeof PropertyCleanoutsRoute
   '/remodel': typeof RemodelRoute
@@ -262,6 +277,7 @@ export interface FileRoutesByTo {
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/offers/details': typeof OffersDetailsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell/details': typeof SellDetailsRoute
   '/admin': typeof AdminIndexRoute
@@ -281,6 +297,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/design': typeof DesignRoute
   '/junk': typeof JunkRoute
+  '/offers': typeof OffersRoute
   '/privacy': typeof PrivacyRoute
   '/property-cleanouts': typeof PropertyCleanoutsRoute
   '/remodel': typeof RemodelRoute
@@ -297,6 +314,7 @@ export interface FileRoutesById {
   '/admin/reset-password': typeof AdminResetPasswordRoute
   '/admin/service-leads': typeof AdminServiceLeadsRoute
   '/admin/settings': typeof AdminSettingsRoute
+  '/offers_/details': typeof OffersDetailsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell_/details': typeof SellDetailsRoute
   '/admin/': typeof AdminIndexRoute
@@ -317,6 +335,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design'
     | '/junk'
+    | '/offers'
     | '/privacy'
     | '/property-cleanouts'
     | '/remodel'
@@ -333,6 +352,7 @@ export interface FileRouteTypes {
     | '/admin/reset-password'
     | '/admin/service-leads'
     | '/admin/settings'
+    | '/offers/details'
     | '/rescue/$slug'
     | '/sell/details'
     | '/admin/'
@@ -350,6 +370,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design'
     | '/junk'
+    | '/offers'
     | '/privacy'
     | '/property-cleanouts'
     | '/remodel'
@@ -365,6 +386,7 @@ export interface FileRouteTypes {
     | '/admin/reset-password'
     | '/admin/service-leads'
     | '/admin/settings'
+    | '/offers/details'
     | '/rescue/$slug'
     | '/sell/details'
     | '/admin'
@@ -383,6 +405,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/design'
     | '/junk'
+    | '/offers'
     | '/privacy'
     | '/property-cleanouts'
     | '/remodel'
@@ -399,6 +422,7 @@ export interface FileRouteTypes {
     | '/admin/reset-password'
     | '/admin/service-leads'
     | '/admin/settings'
+    | '/offers_/details'
     | '/rescue/$slug'
     | '/sell_/details'
     | '/admin/'
@@ -418,6 +442,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   DesignRoute: typeof DesignRoute
   JunkRoute: typeof JunkRoute
+  OffersRoute: typeof OffersRoute
   PrivacyRoute: typeof PrivacyRoute
   PropertyCleanoutsRoute: typeof PropertyCleanoutsRoute
   RemodelRoute: typeof RemodelRoute
@@ -427,6 +452,7 @@ export interface RootRouteChildren {
   SponsorsRoute: typeof SponsorsRoute
   TermsRoute: typeof TermsRoute
   WatchRoute: typeof WatchRoute
+  OffersDetailsRoute: typeof OffersDetailsRoute
   RescueSlugRoute: typeof RescueSlugRoute
   SellDetailsRoute: typeof SellDetailsRoute
   RescueIndexRoute: typeof RescueIndexRoute
@@ -496,6 +522,13 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers': {
+      id: '/offers'
+      path: '/offers'
+      fullPath: '/offers'
+      preLoaderRoute: typeof OffersRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/junk': {
@@ -587,6 +620,13 @@ declare module '@tanstack/react-router' {
       path: '/rescue/$slug'
       fullPath: '/rescue/$slug'
       preLoaderRoute: typeof RescueSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/offers_/details': {
+      id: '/offers_/details'
+      path: '/offers/details'
+      fullPath: '/offers/details'
+      preLoaderRoute: typeof OffersDetailsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/settings': {
@@ -712,6 +752,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   DesignRoute: DesignRoute,
   JunkRoute: JunkRoute,
+  OffersRoute: OffersRoute,
   PrivacyRoute: PrivacyRoute,
   PropertyCleanoutsRoute: PropertyCleanoutsRoute,
   RemodelRoute: RemodelRoute,
@@ -721,6 +762,7 @@ const rootRouteChildren: RootRouteChildren = {
   SponsorsRoute: SponsorsRoute,
   TermsRoute: TermsRoute,
   WatchRoute: WatchRoute,
+  OffersDetailsRoute: OffersDetailsRoute,
   RescueSlugRoute: RescueSlugRoute,
   SellDetailsRoute: SellDetailsRoute,
   RescueIndexRoute: RescueIndexRoute,

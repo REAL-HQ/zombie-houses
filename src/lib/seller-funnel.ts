@@ -155,9 +155,9 @@ export function readSellerLeadSession(storage?: Pick<Storage, "getItem">): Selle
   }
 }
 
-export function captureSellerAttribution(search: string, landingPage: string, referrer: string, storage?: Pick<Storage, "getItem" | "setItem">): SellerAttribution {
+export function captureSellerAttribution(search: string, landingPage: string, referrer: string, storage?: Pick<Storage, "getItem" | "setItem">, attributionKey = SELLER_ATTRIBUTION_KEY): SellerAttribution {
   try {
-    const existing = storage?.getItem(SELLER_ATTRIBUTION_KEY);
+    const existing = storage?.getItem(attributionKey);
     if (existing) return sellerAttributionSchema.parse(JSON.parse(existing));
   } catch {
     // Replace malformed or unavailable storage with fresh first-touch attribution.
@@ -175,16 +175,16 @@ export function captureSellerAttribution(search: string, landingPage: string, re
     fbclid: params.get("fbclid"),
   };
   try {
-    storage?.setItem(SELLER_ATTRIBUTION_KEY, JSON.stringify(attribution));
+    storage?.setItem(attributionKey, JSON.stringify(attribution));
   } catch {
     // Submission still works when session storage is unavailable.
   }
   return attribution;
 }
 
-export function readSellerAttribution(storage?: Pick<Storage, "getItem">): SellerAttribution {
+export function readSellerAttribution(storage?: Pick<Storage, "getItem">, attributionKey = SELLER_ATTRIBUTION_KEY): SellerAttribution {
   try {
-    return sellerAttributionSchema.parse(JSON.parse(storage?.getItem(SELLER_ATTRIBUTION_KEY) ?? "null"));
+    return sellerAttributionSchema.parse(JSON.parse(storage?.getItem(attributionKey) ?? "null"));
   } catch {
     return {};
   }

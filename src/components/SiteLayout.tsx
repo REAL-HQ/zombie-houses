@@ -8,15 +8,17 @@ export const SiteLayout = ({
   transparentNavOffset = false,
   footer,
   className,
+  navVariant = "default",
 }: {
   children: ReactNode;
   /** If true, no top padding (page renders behind transparent nav). Otherwise add nav-height pad. */
   transparentNavOffset?: boolean;
   footer?: ReactNode;
   className?: string;
+  navVariant?: "default" | "funnel";
 }) => (
   <div className={cn("min-h-screen flex flex-col bg-background", className)}>
-    <Nav />
+    <Nav variant={navVariant} />
     <main className={`flex-1 ${transparentNavOffset ? "" : "pt-16 md:pt-20"}`}>
       {children}
     </main>

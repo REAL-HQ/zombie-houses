@@ -22,12 +22,15 @@ import {
 } from "./seller-funnel";
 import { equalSellerLeadHashes, generateSellerLeadToken, hashSellerLeadToken } from "./seller-funnel-security.server";
 
+import { sellerLeadAttribution } from "./seller-flow";
+
 const tokenSchema = z.string().regex(/^[0-9a-f]{64}$/i);
 const leadIdSchema = z.string().uuid();
 
 const createSchema = sellerContactSchema.extend({
   address_components: addressComponentsSchema.nullable().optional(),
   sms_opt_in: z.boolean(),
+  base_path: z.enum(["/sell", "/offers"]).default("/sell"),
   page_url: z.string().trim().max(2000),
   attribution: sellerAttributionSchema,
   company: z.string().max(200).refine((value) => value.length === 0, "Submission rejected."),
@@ -153,8 +156,7 @@ export const createSellerLead = createServerFn({ method: "POST" })
       consent_user_agent: userAgent,
       consent_page_url: data.page_url,
       consent_at: now,
-      source: "sell_funnel",
-      landing_page: data.attribution.landing_page ?? null,
+      ...sellerLeadAttribution(data.base_path, data.attribution, data.page_url),
       referrer: data.attribution.referrer ?? null,
       utm_source: data.attribution.utm_source ?? null,
       utm_medium: data.attribution.utm_medium ?? null,

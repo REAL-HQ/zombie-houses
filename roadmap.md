@@ -99,3 +99,10 @@
 # Admin Sidebar Polish v3
 - [x] Center the expanded logo, move the circular collapse control onto the sidebar edge, and use neutral charcoal sidebar tokens.
 - [x] Verify expanded and collapsed states at 1512x800, 149 passing regressions, clean preview build, and separate code/screenshot commits.
+
+# Offers Paid Landing Twin — Current Draft Only
+- [x] Extract shared sell landing and add phone-only offers routes with shared funnel/search.
+- [x] Keep paid attribution separate and add noindex without changing sell or CRM.
+- [x] Run 156 passing regression tests and verify identical landing markup, navigation, headers, noindex, campaign capture, and unchecked SMS defaults without submitting leads.
+- [x] Prepare feature and four verified raw-base64 QA screenshots for separate feature/temporary screenshot commits; never accept or deploy.
+- QA note: the unchanged shared sell landing has existing nowrap text clipping at 390px; preserved intentionally to keep offers an exact twin.
