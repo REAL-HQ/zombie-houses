@@ -36,10 +36,10 @@ export const Route = createFileRoute("/admin/leads/")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Seller Leads | Zombie Houses Back Office" },
+      { title: "Seller Leads | Zombie Houses" },
       { name: "description", content: "Review and manage Zombie Houses seller leads." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Seller Leads | Zombie Houses Back Office" },
+      { property: "og:title", content: "Seller Leads | Zombie Houses" },
       { property: "og:description", content: "Internal seller lead management." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

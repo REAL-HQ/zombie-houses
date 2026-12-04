@@ -18,10 +18,10 @@ import {
 export const Route = createFileRoute("/admin/service-leads")({
   head: () => ({
     meta: [
-      { title: "Lead Back Office | Zombie Houses" },
+      { title: "Service Leads | Zombie Houses" },
       { name: "description", content: "Internal lead management for Zombie Houses." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Lead Back Office | Zombie Houses" },
+      { property: "og:title", content: "Service Leads | Zombie Houses" },
       { property: "og:description", content: "Internal lead management." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -94,7 +94,7 @@ function AdminLeads() {
       <div className="min-h-screen bg-[#0e0e0e] flex items-center justify-center px-4">
         <div className="bg-white rounded-[20px] p-10 w-full max-w-sm shadow-2xl text-center">
           <h1 className="font-display text-2xl mb-1">Zombie Houses</h1>
-          <p className="text-muted-foreground text-sm mb-6">Lead Back Office</p>
+          <p className="text-muted-foreground text-sm mb-6">Lead Management</p>
           <input
             type="password"
             placeholder="Enter PIN"
@@ -117,11 +117,11 @@ function AdminLeads() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f7f4]">
+    <div className="min-h-screen bg-admin">
       <div className="bg-[#0e0e0e] text-white px-6 py-4 flex items-center justify-between">
         <div>
           <h1 className="font-display text-xl">Zombie Houses</h1>
-          <p className="text-white/50 text-xs">Lead Back Office</p>
+          <p className="text-white/50 text-xs">Lead Management</p>
         </div>
         <div className="flex items-center gap-4">
           <span className="text-white/50 text-sm">{leads.length} total leads</span>

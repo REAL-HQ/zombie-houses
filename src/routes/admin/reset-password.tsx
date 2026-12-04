@@ -11,11 +11,11 @@ export const Route = createFileRoute("/admin/reset-password")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Reset Back Office Password | Zombie Houses" },
-      { name: "description", content: "Set a new Zombie Houses back office password." },
+      { title: "Reset Password | Zombie Houses" },
+      { name: "description", content: "Set a new Zombie Houses admin password." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Reset Back Office Password | Zombie Houses" },
-      { property: "og:description", content: "Set a new back office password." },
+      { property: "og:title", content: "Reset Password | Zombie Houses" },
+      { property: "og:description", content: "Set a new admin password." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
     ],
@@ -53,7 +53,7 @@ function ResetPassword() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-off px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-admin px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-black/5 bg-card p-8 shadow-sm">
         <img src={logo} alt="Zombie Houses" className="mx-auto h-20 w-auto object-contain" />
         <h1 className="mt-5 text-center text-2xl font-bold">Set a new password</h1>

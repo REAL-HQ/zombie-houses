@@ -31,6 +31,7 @@
   --color-input: var(--input);
   --color-ring: var(--ring);
   --color-off: var(--off);
+  --color-admin: var(--admin);
   --color-mid: var(--mid);
   --color-red: var(--red);
   --color-green: var(--green);
@@ -70,6 +71,7 @@
 
 
   --off: oklch(0.975 0.005 80); /* #f8f7f4 */
+  --admin: #f5f6f7;
   --mid: oklch(0.9 0.008 70);   /* #e5e1da */
   --red: #d91e3c;               /* logo red */
   --green: oklch(0.46 0.11 150); /* #1a6b3c */

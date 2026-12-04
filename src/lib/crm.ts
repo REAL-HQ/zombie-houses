@@ -249,10 +249,10 @@ export const manualLeadSchema = z
 export function adminHead(title: string, description: string) {
   return {
     meta: [
-      { title: `${title} | Zombie Houses Back Office` },
+      { title: `${title} | Zombie Houses` },
       { name: "description", content: description },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: `${title} | Zombie Houses Back Office` },
+      { property: "og:title", content: `${title} | Zombie Houses` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

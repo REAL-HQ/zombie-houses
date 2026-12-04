@@ -17,10 +17,10 @@ export const Route = createFileRoute("/admin/login")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Back Office Sign In | Zombie Houses" },
-      { name: "description", content: "Sign in to the Zombie Houses back office." },
+      { title: "Sign In | Zombie Houses" },
+      { name: "description", content: "Sign in to Zombie Houses admin." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Back Office Sign In | Zombie Houses" },
+      { property: "og:title", content: "Sign In | Zombie Houses" },
       { property: "og:description", content: "Zombie Houses team access." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -91,11 +91,11 @@ function AdminLogin() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-off px-4 py-10">
+    <main className="flex min-h-screen items-center justify-center bg-admin px-4 py-10">
       <div className="w-full max-w-md rounded-2xl border border-black/5 bg-card p-6 shadow-sm sm:p-8">
         <img src={logo} alt="Zombie Houses" className="mx-auto h-20 w-auto object-contain" />
         <div className="mb-6 mt-4 text-center">
-          <h1 className="text-2xl font-bold">Back Office Sign In</h1>
+          <h1 className="text-2xl font-bold">Admin Sign In</h1>
           <p className="mt-1 text-sm text-muted-foreground">Secure access for the Zombie Houses team</p>
         </div>
         <Tabs defaultValue="sign-in">

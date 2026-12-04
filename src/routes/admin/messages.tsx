@@ -21,10 +21,10 @@ export const Route = createFileRoute("/admin/messages")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Contact Messages | Zombie Houses Back Office" },
+      { title: "Messages | Zombie Houses" },
       { name: "description", content: "Review private Zombie Houses contact-page messages." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Contact Messages | Zombie Houses Back Office" },
+      { property: "og:title", content: "Messages | Zombie Houses" },
       { property: "og:description", content: "Internal contact-message inbox." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

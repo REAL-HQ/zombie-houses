@@ -26,10 +26,10 @@ export const Route = createFileRoute("/admin/settings")({
   ssr: false,
   head: () => ({
     meta: [
-      { title: "Settings | Zombie Houses Back Office" },
+      { title: "Settings | Zombie Houses" },
       { name: "description", content: "Manage seller lead alert recipients and review alert delivery." },
       { name: "robots", content: "noindex, nofollow" },
-      { property: "og:title", content: "Settings | Zombie Houses Back Office" },
+      { property: "og:title", content: "Settings | Zombie Houses" },
       { property: "og:description", content: "Internal lead notification settings." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

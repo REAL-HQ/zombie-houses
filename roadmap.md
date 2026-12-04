@@ -91,3 +91,7 @@
 - [x] Add ten TEST-only example leads, three tasks, notes/history and zero goals; verify signed-in manual lead, deal/task/note readback, real drag, collapse persistence and mobile. Temporary action-check leads removed.
 - [x] Prepare feature work and six requested raw-base64 screenshots for separate commits; no publishing or acceptance.
 - QA note: action workflow had no console errors; capture workflow intermittently emitted a React development mount warning, with no runtime failures.
+
+# Admin Shell Layout v2
+- [x] Use a neutral admin background, simplified three-item sidebar, top-aligned collapse control, and profile/top-bar destination links.
+- [x] Verify the existing QA admin at 1512x800, 149 passing regression tests, working direct destinations, and separate layout/screenshot commits.

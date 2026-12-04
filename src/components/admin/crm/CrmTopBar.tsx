@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation, useNavigate } from "@tanstack/react-router";
-import { Bell, Phone, Search, Plus, UserRound, LogOut } from "lucide-react";
+import { Bell, LogOut, MessageSquare, Phone, Plus, Search, Settings, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
@@ -11,10 +11,12 @@ import {
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import { supabase } from "@/integrations/supabase/client";
 import { useCrm } from "./CrmProvider";
 import { ScoreBadge } from "./CrmWidgets";
 import { computeLeadScore } from "@/lib/crm";
 import { leadFullName, relativeTime } from "@/lib/seller-lead-admin";
+
 export function CrmTopBar({
   email,
   onSignOut,
@@ -29,7 +31,25 @@ export function CrmTopBar({
   const showTest = new URLSearchParams(location.searchStr).get("test") === "1";
   const [q, setQ] = useState("");
   const [number, setNumber] = useState("");
+  const [messageCount, setMessageCount] = useState<number | null>(null);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    let active = true;
+    async function loadMessageCount() {
+      let query = supabase.from("contact_messages").select("id", { count: "exact", head: true });
+      if (!showTest) query = query.eq("is_test", false);
+      const { count, error } = await query;
+      if (active) setMessageCount(error ? null : (count ?? 0));
+    }
+    void loadMessageCount();
+    const interval = window.setInterval(() => void loadMessageCount(), 30_000);
+    return () => {
+      active = false;
+      window.clearInterval(interval);
+    };
+  }, [showTest]);
+
   const matches = q.trim()
     ? leads
         .filter(
@@ -122,6 +142,16 @@ export function CrmTopBar({
           </Button>
         </PopoverContent>
       </Popover>
+      <Button variant="ghost" size="icon" aria-label="Messages" className="relative" asChild>
+        <Link to="/admin/messages" search={{ test: showTest }}>
+          <MessageSquare />
+          {messageCount !== null && messageCount > 0 && (
+            <span className="absolute -right-1 -top-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-red px-1 text-[10px] text-primary-foreground">
+              {messageCount}
+            </span>
+          )}
+        </Link>
+      </Button>
       <Popover>
         <PopoverTrigger asChild>
           <Button
@@ -207,6 +237,12 @@ export function CrmTopBar({
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end">
           <DropdownMenuLabel className="max-w-64 break-all text-xs">{email}</DropdownMenuLabel>
+          <DropdownMenuItem asChild>
+            <Link to="/admin/settings">
+              <Settings />
+              Settings
+            </Link>
+          </DropdownMenuItem>
           <DropdownMenuItem onSelect={onSignOut}>
             <LogOut />
             Sign Out
