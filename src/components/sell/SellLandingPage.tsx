@@ -69,13 +69,13 @@ export function SellLandingPage({ basePath = "/sell" }: { basePath?: SellerBaseP
       <main className="relative z-10 flex shrink-0 items-start justify-center px-4 pt-10 pb-2 md:pt-[clamp(8px,2.4vh,28px)] md:pb-0">
         <div className="w-full max-w-6xl">
             <section className="text-center animate-in fade-in duration-500 mx-auto">
-              <h1 className="text-3xl md:text-[clamp(30px,5.4vh,60px)] font-extrabold leading-tight text-red whitespace-nowrap text-center font-display">
+              <h1 className="text-3xl md:text-[clamp(30px,5.4vh,60px)] font-extrabold leading-tight text-red md:whitespace-nowrap text-center font-display">
                 Cash In 3 Days For Your House.
               </h1>
-              <p className="mt-4 md:mt-[clamp(2px,0.9vh,16px)] text-muted-foreground text-lg md:text-[clamp(14px,2.1vh,20px)] whitespace-nowrap text-center">
+              <p className="mt-4 md:mt-[clamp(2px,0.9vh,16px)] text-muted-foreground text-lg md:text-[clamp(14px,2.1vh,20px)] md:whitespace-nowrap text-center">
                 Get A Free Cash Offer On Your House Regardless Of Location, Condition, Size, Price &amp; Equity
               </p>
-              <p className="mt-2 md:mt-[clamp(1px,0.4vh,8px)] text-muted-foreground text-lg md:text-[clamp(14px,2.1vh,20px)] whitespace-nowrap text-center">
+              <p className="mt-2 md:mt-[clamp(1px,0.4vh,8px)] text-muted-foreground text-lg md:text-[clamp(14px,2.1vh,20px)] md:whitespace-nowrap text-center">
                 <span className="font-bold">NO Commissions! NO Repairs! NO Listing Fees! NO Hassles!</span>{" "}
                 Simply Our Cash For Your House In 3 Days
               </p>
@@ -103,7 +103,7 @@ export function SellLandingPage({ basePath = "/sell" }: { basePath?: SellerBaseP
                 </button>
               </div>
 
-              <p className="mt-8 md:mt-[clamp(10px,2.4vh,28px)] text-base md:text-[clamp(14px,2.6vh,24px)] font-extrabold italic leading-snug whitespace-nowrap text-center">
+              <p className="mt-8 md:mt-[clamp(10px,2.4vh,28px)] text-base md:text-[clamp(14px,2.6vh,24px)] font-extrabold italic leading-snug md:whitespace-nowrap text-center">
                 <span className="text-red">Over 1,000 Homeowners Have Successfully Sold Their Homes</span>{" "}
                 <span className="text-foreground not-italic">As-Is With Our Team Since 2005</span>
               </p>
@@ -136,11 +136,11 @@ export function SellLandingPage({ basePath = "/sell" }: { basePath?: SellerBaseP
             </div>
           </section>
           <section className="w-full shrink-0 bg-[hsl(0_0%_15%)] py-0">
-            <div className="max-w-7xl mx-auto px-4 md:px-8 flex flex-wrap items-center justify-between gap-6">
+            <div className="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-[minmax(0,1fr)] md:flex md:flex-wrap items-center justify-between gap-6">
               <p className="text-white/90 font-bold tracking-widest text-sm md:text-base shrink-0">
                 FOUNDERS SEEN ON
               </p>
-              <div className="flex flex-1 items-center justify-between gap-4 md:gap-6 min-w-0">
+              <div className="grid grid-cols-3 md:flex flex-1 items-center justify-between gap-4 md:gap-6 min-w-0">
                 {[
                   { src: logoAE, alt: "A&E" },
                   { src: logoDIY, alt: "DIY Network" },
@@ -151,7 +151,7 @@ export function SellLandingPage({ basePath = "/sell" }: { basePath?: SellerBaseP
                 ].map((logo) => (
                   <div
                     key={logo.alt}
-                    className="flex items-center justify-center h-16 md:h-[clamp(48px,8vh,96px)] w-[15%] min-w-[72px] max-w-[140px]"
+                    className="flex items-center justify-center h-16 md:h-[clamp(48px,8vh,96px)] w-full md:w-[15%] min-w-0 md:min-w-[72px] max-w-[140px]"
                   >
                     <img
                       src={logo.src}

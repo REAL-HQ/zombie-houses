@@ -105,4 +105,5 @@
 - [x] Keep paid attribution separate and add noindex without changing sell or CRM.
 - [x] Run 156 passing regression tests and verify identical landing markup, navigation, headers, noindex, campaign capture, and unchecked SMS defaults without submitting leads.
 - [x] Prepare feature and four verified raw-base64 QA screenshots for separate feature/temporary screenshot commits; never accept or deploy.
-- QA note: the unchanged shared sell landing has existing nowrap text clipping at 390px; preserved intentionally to keep offers an exact twin.
+- [x] Fix shared mobile hero clipping and logo-row overflow at 360/390 while preserving desktop.
+- [x] Remove all temporary QA screenshots, run regression and browser checks, and commit without accepting or deploying.
