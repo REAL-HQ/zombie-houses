@@ -95,3 +95,7 @@
 # Admin Shell Layout v2
 - [x] Use a neutral admin background, simplified three-item sidebar, top-aligned collapse control, and profile/top-bar destination links.
 - [x] Verify the existing QA admin at 1512x800, 149 passing regression tests, working direct destinations, and separate layout/screenshot commits.
+
+# Admin Sidebar Polish v3
+- [x] Center the expanded logo, move the circular collapse control onto the sidebar edge, and use neutral charcoal sidebar tokens.
+- [x] Verify expanded and collapsed states at 1512x800, 149 passing regressions, clean preview build, and separate code/screenshot commits.

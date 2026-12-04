@@ -24,3 +24,7 @@
 }
 
 [data-crm-score] { border-radius: 50% !important; }
+
+@layer base {
+  [data-sidebar-toggle] { border-radius: 50% !important; }
+}

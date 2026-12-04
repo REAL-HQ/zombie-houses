@@ -173,7 +173,7 @@ function AdminShell({
           <Menu />
         </Button>
       </SheetTrigger>
-      <SheetContent side="left" className="w-64 bg-service-surface p-0 text-service-foreground">
+      <SheetContent side="left" className="w-64 border-admin-sidebar-border bg-admin-sidebar p-0 text-admin-sidebar-foreground">
         <SheetHeader className="sr-only">
           <SheetTitle>Admin Navigation</SheetTitle>
           <SheetDescription>Admin Navigation</SheetDescription>
@@ -186,24 +186,21 @@ function AdminShell({
     <div className="crm-office min-h-screen bg-admin">
       <aside
         className={cn(
-          "fixed inset-y-0 left-0 z-40 hidden flex-col bg-service-surface text-service-foreground lg:flex",
+          "fixed inset-y-0 left-0 z-40 hidden flex-col overflow-visible border-r border-admin-sidebar-border bg-admin-sidebar text-admin-sidebar-foreground lg:flex",
           collapsed ? "w-20" : "w-60",
         )}
       >
-        <AdminNavigation
-          collapsed={collapsed}
-          toggle={
-            <Button
-              variant="ghost"
-              size="icon"
-              className="shrink-0 text-service-foreground/70 hover:bg-service-border hover:text-service-foreground"
-              aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
-              onClick={toggle}
-            >
-              {collapsed ? <PanelLeftOpen /> : <PanelLeftClose />}
-            </Button>
-          }
-        />
+        <AdminNavigation collapsed={collapsed} />
+        <Button
+          variant="ghost"
+          size="icon"
+          className="absolute -right-px top-10 z-50 h-7 w-7 -translate-y-1/2 translate-x-1/2 border border-neutral-300 bg-card p-0 text-neutral-600 shadow-sm hover:bg-admin hover:text-neutral-900"
+          data-sidebar-toggle
+          aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          onClick={toggle}
+        >
+          {collapsed ? <PanelLeftOpen className="h-3.5 w-3.5" /> : <PanelLeftClose className="h-3.5 w-3.5" />}
+        </Button>
       </aside>
       <div className={cn(collapsed ? "lg:ml-20" : "lg:ml-60")}>
         <CrmTopBar email={email} onSignOut={onSignOut} menu={menu} />
@@ -217,26 +214,18 @@ function AdminShell({
 function AdminNavigation({
   onNavigate,
   collapsed,
-  toggle,
 }: {
   onNavigate?: () => void;
   collapsed: boolean;
-  toggle?: ReactNode;
 }) {
   const pathname = useLocation({ select: (l) => l.pathname });
   const navigate = useNavigate();
   return (
     <div className="flex min-h-0 flex-1 flex-col">
-      <div
-        className={cn(
-          "flex h-20 shrink-0 items-center border-b border-service-border",
-          collapsed ? "justify-center px-2" : "gap-2 px-4",
-        )}
-      >
+      <div className="flex h-20 shrink-0 items-center justify-center border-b border-admin-sidebar-border px-4">
         {!collapsed && (
-          <img src={logo} alt="Zombie Houses" className="h-14 min-w-0 flex-1 object-contain" />
+          <img src={logo} alt="Zombie Houses" className="h-14 w-full object-contain" />
         )}
-        {toggle}
       </div>
       <nav className="flex-1 space-y-2 p-3" aria-label="Admin Navigation">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
@@ -254,7 +243,7 @@ function AdminNavigation({
               collapsed && "justify-center px-0",
               (to === "/admin" ? pathname === to : pathname.startsWith(to))
                 ? "bg-red text-primary-foreground hover:bg-red/90 hover:text-primary-foreground"
-                : "text-service-foreground/70 hover:bg-service-border hover:text-service-foreground",
+                : "text-admin-sidebar-muted hover:bg-admin-sidebar-hover hover:text-admin-sidebar-foreground",
             )}
           >
             <Icon className="h-4 w-4 shrink-0" />
