@@ -4,6 +4,7 @@ import { AlertTriangle, CheckCircle2, Eye, Loader2, Mail, Plus, Send, Trash2, XC
 import { z } from "zod";
 import { toast } from "sonner";
 import { supabase } from "@/integrations/supabase/client";
+import { GoalsEditor } from "@/components/admin/crm/CrmWidgets";
 import { PageHeader } from "@/components/admin/PageHeader";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -124,6 +125,7 @@ function SettingsPage() {
 
   return <div className="mx-auto max-w-6xl">
     <PageHeader title="Settings" description="Manage seller lead alerts and delivery preferences" />
+    <section className="mb-6 max-w-2xl rounded-lg border bg-card p-6"><h2 className="mb-4 text-lg">Pipeline Goals</h2><GoalsEditor /></section>
     <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
       <section className="rounded-2xl border border-black/5 bg-card p-5 shadow-sm sm:p-6">
         <div className="flex items-start gap-3"><div className="rounded-xl bg-red/10 p-2.5 text-red"><Mail className="h-5 w-5" /></div><div><h2 className="text-lg font-semibold">Lead notification emails</h2><p className="mt-1 text-sm text-muted-foreground">Every new and completed seller lead alert is sent to all addresses below.</p></div></div>

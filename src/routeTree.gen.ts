@@ -28,6 +28,7 @@ import { Route as AboutRouteImport } from './routes/about'
 import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as RescueIndexRouteImport } from './routes/rescue/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as SellDetailsRouteImport } from './routes/sell_.details'
 import { Route as RescueSlugRouteImport } from './routes/rescue/$slug'
 import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
@@ -37,7 +38,9 @@ import { Route as AdminPipelineRouteImport } from './routes/admin/pipeline'
 import { Route as AdminMessagesRouteImport } from './routes/admin/messages'
 import { Route as AdminLoginRouteImport } from './routes/admin/login'
 import { Route as AdminLeadsRouteImport } from './routes/admin/leads'
+import { Route as AdminLeadsIndexRouteImport } from './routes/admin/leads.index'
 import { Route as ApiPublicRefreshInstagramTokenRouteImport } from './routes/api/public/refresh-instagram-token'
+import { Route as AdminLeadsLeadIdRouteImport } from './routes/admin/leads.$leadId'
 
 const WatchRoute = WatchRouteImport.update({
   id: '/watch',
@@ -134,6 +137,11 @@ const RescueIndexRoute = RescueIndexRouteImport.update({
   path: '/rescue/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
 const SellDetailsRoute = SellDetailsRouteImport.update({
   id: '/sell_/details',
   path: '/sell/details',
@@ -179,12 +187,22 @@ const AdminLeadsRoute = AdminLeadsRouteImport.update({
   path: '/leads',
   getParentRoute: () => AdminRouteRoute,
 } as any)
+const AdminLeadsIndexRoute = AdminLeadsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLeadsRoute,
+} as any)
 const ApiPublicRefreshInstagramTokenRoute =
   ApiPublicRefreshInstagramTokenRouteImport.update({
     id: '/api/public/refresh-instagram-token',
     path: '/api/public/refresh-instagram-token',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AdminLeadsLeadIdRoute = AdminLeadsLeadIdRouteImport.update({
+  id: '/$leadId',
+  path: '/$leadId',
+  getParentRoute: () => AdminLeadsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -205,7 +223,7 @@ export interface FileRoutesByFullPath {
   '/sponsors': typeof SponsorsRoute
   '/terms': typeof TermsRoute
   '/watch': typeof WatchRoute
-  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/leads': typeof AdminLeadsRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/pipeline': typeof AdminPipelineRoute
@@ -214,12 +232,14 @@ export interface FileRoutesByFullPath {
   '/admin/settings': typeof AdminSettingsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell/details': typeof SellDetailsRoute
+  '/admin/': typeof AdminIndexRoute
   '/rescue/': typeof RescueIndexRoute
+  '/admin/leads/$leadId': typeof AdminLeadsLeadIdRoute
   '/api/public/refresh-instagram-token': typeof ApiPublicRefreshInstagramTokenRoute
+  '/admin/leads/': typeof AdminLeadsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/apply': typeof ApplyRoute
   '/cleanouts': typeof CleanoutsRoute
@@ -236,7 +256,6 @@ export interface FileRoutesByTo {
   '/sponsors': typeof SponsorsRoute
   '/terms': typeof TermsRoute
   '/watch': typeof WatchRoute
-  '/admin/leads': typeof AdminLeadsRoute
   '/admin/login': typeof AdminLoginRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/pipeline': typeof AdminPipelineRoute
@@ -245,8 +264,11 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AdminSettingsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell/details': typeof SellDetailsRoute
+  '/admin': typeof AdminIndexRoute
   '/rescue': typeof RescueIndexRoute
+  '/admin/leads/$leadId': typeof AdminLeadsLeadIdRoute
   '/api/public/refresh-instagram-token': typeof ApiPublicRefreshInstagramTokenRoute
+  '/admin/leads': typeof AdminLeadsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -268,7 +290,7 @@ export interface FileRoutesById {
   '/sponsors': typeof SponsorsRoute
   '/terms': typeof TermsRoute
   '/watch': typeof WatchRoute
-  '/admin/leads': typeof AdminLeadsRoute
+  '/admin/leads': typeof AdminLeadsRouteWithChildren
   '/admin/login': typeof AdminLoginRoute
   '/admin/messages': typeof AdminMessagesRoute
   '/admin/pipeline': typeof AdminPipelineRoute
@@ -277,8 +299,11 @@ export interface FileRoutesById {
   '/admin/settings': typeof AdminSettingsRoute
   '/rescue/$slug': typeof RescueSlugRoute
   '/sell_/details': typeof SellDetailsRoute
+  '/admin/': typeof AdminIndexRoute
   '/rescue/': typeof RescueIndexRoute
+  '/admin/leads/$leadId': typeof AdminLeadsLeadIdRoute
   '/api/public/refresh-instagram-token': typeof ApiPublicRefreshInstagramTokenRoute
+  '/admin/leads/': typeof AdminLeadsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -310,12 +335,14 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/rescue/$slug'
     | '/sell/details'
+    | '/admin/'
     | '/rescue/'
+    | '/admin/leads/$leadId'
     | '/api/public/refresh-instagram-token'
+    | '/admin/leads/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
-    | '/admin'
     | '/about'
     | '/apply'
     | '/cleanouts'
@@ -332,7 +359,6 @@ export interface FileRouteTypes {
     | '/sponsors'
     | '/terms'
     | '/watch'
-    | '/admin/leads'
     | '/admin/login'
     | '/admin/messages'
     | '/admin/pipeline'
@@ -341,8 +367,11 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/rescue/$slug'
     | '/sell/details'
+    | '/admin'
     | '/rescue'
+    | '/admin/leads/$leadId'
     | '/api/public/refresh-instagram-token'
+    | '/admin/leads'
   id:
     | '__root__'
     | '/'
@@ -372,8 +401,11 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/rescue/$slug'
     | '/sell_/details'
+    | '/admin/'
     | '/rescue/'
+    | '/admin/leads/$leadId'
     | '/api/public/refresh-instagram-token'
+    | '/admin/leads/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -536,6 +568,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RescueIndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
     '/sell_/details': {
       id: '/sell_/details'
       path: '/sell/details'
@@ -599,6 +638,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminLeadsRouteImport
       parentRoute: typeof AdminRouteRoute
     }
+    '/admin/leads/': {
+      id: '/admin/leads/'
+      path: '/'
+      fullPath: '/admin/leads/'
+      preLoaderRoute: typeof AdminLeadsIndexRouteImport
+      parentRoute: typeof AdminLeadsRoute
+    }
     '/api/public/refresh-instagram-token': {
       id: '/api/public/refresh-instagram-token'
       path: '/api/public/refresh-instagram-token'
@@ -606,27 +652,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicRefreshInstagramTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/leads/$leadId': {
+      id: '/admin/leads/$leadId'
+      path: '/$leadId'
+      fullPath: '/admin/leads/$leadId'
+      preLoaderRoute: typeof AdminLeadsLeadIdRouteImport
+      parentRoute: typeof AdminLeadsRoute
+    }
   }
 }
 
+interface AdminLeadsRouteChildren {
+  AdminLeadsLeadIdRoute: typeof AdminLeadsLeadIdRoute
+  AdminLeadsIndexRoute: typeof AdminLeadsIndexRoute
+}
+
+const AdminLeadsRouteChildren: AdminLeadsRouteChildren = {
+  AdminLeadsLeadIdRoute: AdminLeadsLeadIdRoute,
+  AdminLeadsIndexRoute: AdminLeadsIndexRoute,
+}
+
+const AdminLeadsRouteWithChildren = AdminLeadsRoute._addFileChildren(
+  AdminLeadsRouteChildren,
+)
+
 interface AdminRouteRouteChildren {
-  AdminLeadsRoute: typeof AdminLeadsRoute
+  AdminLeadsRoute: typeof AdminLeadsRouteWithChildren
   AdminLoginRoute: typeof AdminLoginRoute
   AdminMessagesRoute: typeof AdminMessagesRoute
   AdminPipelineRoute: typeof AdminPipelineRoute
   AdminResetPasswordRoute: typeof AdminResetPasswordRoute
   AdminServiceLeadsRoute: typeof AdminServiceLeadsRoute
   AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteRouteChildren: AdminRouteRouteChildren = {
-  AdminLeadsRoute: AdminLeadsRoute,
+  AdminLeadsRoute: AdminLeadsRouteWithChildren,
   AdminLoginRoute: AdminLoginRoute,
   AdminMessagesRoute: AdminMessagesRoute,
   AdminPipelineRoute: AdminPipelineRoute,
   AdminResetPasswordRoute: AdminResetPasswordRoute,
   AdminServiceLeadsRoute: AdminServiceLeadsRoute,
   AdminSettingsRoute: AdminSettingsRoute,
+  AdminIndexRoute: AdminIndexRoute,
 }
 
 const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(

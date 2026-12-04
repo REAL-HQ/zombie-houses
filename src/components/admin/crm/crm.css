@@ -1,0 +1,26 @@
+.crm-office h1,
+.crm-office h2,
+.crm-office h3,
+.crm-office .font-display {
+  letter-spacing: 0;
+}
+.crm-office progress {
+  appearance: none;
+  border: 0;
+  border-radius: 4px;
+  background: var(--muted);
+}
+.crm-office progress::-webkit-progress-bar {
+  background: var(--muted);
+  border-radius: 4px;
+}
+.crm-office progress::-webkit-progress-value {
+  background: var(--red);
+  border-radius: 4px;
+}
+.crm-office progress::-moz-progress-bar {
+  background: var(--red);
+  border-radius: 4px;
+}
+
+[data-crm-score] { border-radius: 50% !important; }

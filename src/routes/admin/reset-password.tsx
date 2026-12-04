@@ -58,9 +58,9 @@ function ResetPassword() {
         <img src={logo} alt="Zombie Houses" className="mx-auto h-20 w-auto object-contain" />
         <h1 className="mt-5 text-center text-2xl font-bold">Set a new password</h1>
         {saved ? (
-          <div className="mt-6 text-center"><p className="text-sm text-emerald-700">Your password has been updated.</p><Button asChild className="mt-5 bg-red"><Link to="/admin/login" search={{ redirect: "/admin/leads" }}>Return to sign in</Link></Button></div>
+          <div className="mt-6 text-center"><p className="text-sm text-emerald-700">Your password has been updated.</p><Button asChild className="mt-5 bg-red"><Link to="/admin/login" search={{ redirect: "/admin" }}>Return to sign in</Link></Button></div>
         ) : !ready ? (
-          <div className="mt-6 text-center"><p className="text-sm leading-6 text-muted-foreground">Open this page from the password recovery link in your email.</p><Button asChild variant="outline" className="mt-5"><Link to="/admin/login" search={{ redirect: "/admin/leads" }}>Back to sign in</Link></Button></div>
+          <div className="mt-6 text-center"><p className="text-sm leading-6 text-muted-foreground">Open this page from the password recovery link in your email.</p><Button asChild variant="outline" className="mt-5"><Link to="/admin/login" search={{ redirect: "/admin" }}>Back to sign in</Link></Button></div>
         ) : (
           <form onSubmit={(event) => void submit(event)} className="mt-6 space-y-4">
             <div className="space-y-2"><Label htmlFor="new-password">New password</Label><Input id="new-password" type="password" autoComplete="new-password" required minLength={8} value={password} onChange={(event) => setPassword(event.target.value)} /></div>

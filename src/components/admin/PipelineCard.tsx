@@ -7,6 +7,8 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSepara
 import { PIPELINE_STAGES, TIMELINE_LABELS, daysInStage, formatMoney, getPipelineStage, type PipelineStageId } from "@/lib/pipeline-config";
 import type { SellerLead } from "@/lib/seller-lead-admin";
 import { displayPhone, phoneHref } from "@/lib/phone";
+import { ScoreBadge } from "@/components/admin/crm/CrmWidgets";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
 
 export function PipelineCard({ lead, onSelect, onMove, onDelete, overlay = false }: {
@@ -30,7 +32,7 @@ export function PipelineCard({ lead, onSelect, onMove, onDelete, overlay = false
       {...attributes}
       data-testid={`pipeline-card-${lead.id}`}
       className={cn(
-        "relative cursor-pointer overflow-hidden rounded-2xl border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
+        "relative cursor-pointer overflow-hidden rounded-lg border bg-card shadow-sm transition hover:-translate-y-0.5 hover:shadow-md",
         isDragging && "opacity-30",
         overlay && "rotate-3 scale-105 opacity-90",
       )}
@@ -45,7 +47,7 @@ export function PipelineCard({ lead, onSelect, onMove, onDelete, overlay = false
             {lead.is_test && <Badge variant="outline" className="text-[9px] text-muted-foreground">TEST</Badge>}
           </div>
           <div className="flex shrink-0 items-center gap-1">
-            <span className={cn("rounded-full bg-muted px-2 py-1 text-[9px] font-semibold tabular-nums", days >= 3 && "animate-pulse bg-red/10 text-red", days === 2 && "bg-amber-100 text-amber-700")}>{days === 0 ? "Today" : `${days}D`}</span>
+            <span className={cn("rounded-full bg-muted px-2 py-1 text-[9px] font-semibold tabular-nums", stage.targetDays > 0 && days > stage.targetDays && "animate-pulse bg-red/10 text-red", days === 2 && "bg-amber-100 text-amber-700")}>{days === 0 ? "Today" : `${days}D`}</span>
             <DropdownMenu>
               <DropdownMenuTrigger asChild><Button variant="ghost" size="icon" className="h-7 w-7" aria-label="Lead actions" onClick={(event) => event.stopPropagation()}><MoreHorizontal /></Button></DropdownMenuTrigger>
               <DropdownMenuContent align="end" onClick={(event) => event.stopPropagation()}>
@@ -56,7 +58,9 @@ export function PipelineCard({ lead, onSelect, onMove, onDelete, overlay = false
             </DropdownMenu>
           </div>
         </div>
+        <div className="mt-3"><ScoreBadge lead={lead}/></div>
         <h3 className="mt-3 font-semibold leading-5">{lead.address_line1 || lead.address}</h3>
+        <div className="mt-3" onClick={e=>e.stopPropagation()} onPointerDown={e=>e.stopPropagation()}><Select value={lead.stage} onValueChange={v=>{const next=PIPELINE_STAGES.find(s=>s.id===v);if(next)onMove(lead,next.id);}}><SelectTrigger aria-label="Change Lead Stage" className="h-8 text-xs"><SelectValue/></SelectTrigger><SelectContent>{PIPELINE_STAGES.map(s=><SelectItem key={s.id} value={s.id}>{s.label}</SelectItem>)}</SelectContent></Select></div>
         <p className="mt-1 text-xs text-muted-foreground">{[lead.city, lead.state, lead.postcode].filter(Boolean).join(", ") || "Address not confirmed"}</p>
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
           <span className="inline-flex items-center gap-1"><BedDouble className="h-3.5 w-3.5" />{lead.bedrooms ?? "—"}</span>

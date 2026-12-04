@@ -15,3 +15,6 @@
 - Seller timeline normalization and display helpers live in seller-funnel.ts, so legacy inputs persist as canonical values and CRM/email labels agree.
 - Seller question headings share QuestionTitle in a top-aligned centered column; a measured spacer aligns the reserved Back row with the first illustration card, so Back and progress stay fixed across steps.
 - Public contact messages use server-only admin inserts and admin-only browser reads; their alerts reuse the seller-alert delivery configuration without sharing public write access.
+- Admin CRM reads use a shared authenticated provider and explicit safe lead columns; manual inserts verify the admin role before loading the privileged client, so public funnel writes and tokens remain isolated.
+- Lead scoring, focus filters, and financial aggregates are pure browser-safe helpers; database triggers own stage and task history, so every editing path records consistent activity.
+- CRM QA examples stay TEST-only in db/seed.sql; screenshots are raw base64 files outside the app graph, so ordinary views never depend on demonstration data.

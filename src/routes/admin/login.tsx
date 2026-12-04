@@ -10,7 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import logo from "@/assets/zombie-houses-logo.png";
 
-const searchSchema = z.object({ redirect: fallback(z.string(), "/admin/leads").default("/admin/leads") });
+const searchSchema = z.object({ redirect: fallback(z.string(), "/admin").default("/admin") });
 
 export const Route = createFileRoute("/admin/login")({
   validateSearch: zodValidator(searchSchema),
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/admin/login")({
 });
 
 function safeRedirect(value: string): string {
-  return value.startsWith("/admin/") && !value.startsWith("//") ? value : "/admin/leads";
+  return (value === "/admin" || value.startsWith("/admin/")) && !value.startsWith("//") ? value : "/admin";
 }
 
 function AdminLogin() {

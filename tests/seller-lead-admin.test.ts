@@ -14,6 +14,7 @@ const baseLead = {
   consent_at: new Date().toISOString(), source: "sell_funnel", landing_page: "https://example.com/sell", referrer: null,
   utm_source: "google", utm_medium: "cpc", utm_campaign: "seller", utm_term: null, utm_content: null, gclid: null, fbclid: null,
   owner_notes: null, assigned_to: null, is_test: true,
+  arv: null, offer_amount: null, square_feet: null, next_follow_up_at: null, last_contacted_at: null,
   alert_new_sent_at: null, alert_complete_sent_at: null, alert_last_error: null,
 } satisfies SellerLead;
 

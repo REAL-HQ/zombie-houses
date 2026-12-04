@@ -38,9 +38,9 @@ export type PipelineStage = {
 };
 
 export const PIPELINE_STAGES: PipelineStage[] = [
-  { id: "new", label: "New Leads", icon: Users, targetDays: 2, category: "discovery", color: "text-red", tint: "bg-red/10", iconColor: "text-red", accent: "bg-red" },
+  { id: "new", label: "New Lead", icon: Users, targetDays: 2, category: "discovery", color: "text-red", tint: "bg-red/10", iconColor: "text-red", accent: "bg-red" },
   { id: "contacted", label: "Contacted", icon: Phone, targetDays: 5, category: "discovery", color: "text-red", tint: "bg-red/10", iconColor: "text-red", accent: "bg-red" },
-  { id: "appointment", label: "Appointments", icon: CalendarClock, targetDays: 3, category: "discovery", color: "text-red", tint: "bg-red/10", iconColor: "text-red", accent: "bg-red" },
+  { id: "appointment", label: "Appointment", icon: CalendarClock, targetDays: 3, category: "discovery", color: "text-red", tint: "bg-red/10", iconColor: "text-red", accent: "bg-red" },
   { id: "offer_made", label: "Offer Made", icon: FileText, targetDays: 7, category: "intent", color: "text-amber-700", tint: "bg-amber-100", iconColor: "text-amber-600", accent: "bg-amber-500" },
   { id: "follow_up", label: "Follow Up", icon: Clock, targetDays: 7, category: "intent", color: "text-amber-700", tint: "bg-amber-100", iconColor: "text-amber-600", accent: "bg-amber-500" },
   { id: "negotiating", label: "Negotiating", icon: MessageCircle, targetDays: 14, category: "intent", color: "text-amber-700", tint: "bg-amber-100", iconColor: "text-amber-600", accent: "bg-amber-500" },
@@ -56,7 +56,7 @@ export function isPipelineStage(value: string): value is PipelineStageId {
 }
 
 export function getPipelineStage(value: string): PipelineStage {
-  return PIPELINE_STAGES.find((stage) => stage.id === value) ?? PIPELINE_STAGES[0]!;
+  return PIPELINE_STAGES.find((stage) => stage.id === value) ?? { id: "new", label: "New Lead", icon: Users, targetDays: 2, category: "discovery", color: "text-red", tint: "bg-red/10", iconColor: "text-red", accent: "bg-red" };
 }
 
 export const TIMELINE_LABELS = SELLER_TIMELINE_LABELS;

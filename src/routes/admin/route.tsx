@@ -1,12 +1,41 @@
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type ReactNode } from "react";
-import { createFileRoute, Outlet, redirect, useLocation, useNavigate } from "@tanstack/react-router";
-import { Kanban, LogOut, Menu, MessageSquare, Settings, Users, Wrench } from "lucide-react";
+import {
+  createFileRoute,
+  Outlet,
+  redirect,
+  useLocation,
+  useNavigate,
+} from "@tanstack/react-router";
+import {
+  Kanban,
+  LogOut,
+  Menu,
+  MessageSquare,
+  Settings,
+  Users,
+  Wrench,
+  LayoutDashboard,
+  PanelLeftClose,
+  PanelLeftOpen,
+} from "lucide-react";
 import type { User } from "@supabase/supabase-js";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import { Toaster } from "@/components/ui/sonner";
 import logo from "@/assets/zombie-houses-logo.png";
+import { CrmProvider } from "@/components/admin/crm/CrmProvider";
+import { CrmTopBar } from "@/components/admin/crm/CrmTopBar";
+import { AddLeadDialog } from "@/components/admin/crm/AddLeadDialog";
+import "@/components/admin/crm/crm.css";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/admin")({
@@ -26,21 +55,28 @@ export const Route = createFileRoute("/admin")({
     if (location.pathname === "/admin/login" || location.pathname === "/admin/reset-password") {
       return { adminUser: null, adminAccess: false };
     }
-    const { data: { user }, error } = await supabase.auth.getUser();
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
     if (error || !user) {
       throw redirect({ to: "/admin/login", search: { redirect: location.href }, replace: true });
     }
-    const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", { _user_id: user.id, _role: "admin" });
+    const { data: isAdmin, error: roleError } = await supabase.rpc("has_role", {
+      _user_id: user.id,
+      _role: "admin",
+    });
     return { adminUser: user, adminAccess: !roleError && Boolean(isAdmin) };
   },
   component: AdminRoute,
 });
 
 const NAV_ITEMS = [
+  { to: "/admin", label: "Dashboard", icon: LayoutDashboard },
   { to: "/admin/leads", label: "Leads", icon: Users },
   { to: "/admin/pipeline", label: "Pipeline", icon: Kanban },
-  { to: "/admin/service-leads", label: "Service Leads", icon: Wrench },
   { to: "/admin/messages", label: "Messages", icon: MessageSquare },
+  { to: "/admin/service-leads", label: "Service Leads", icon: Wrench },
   { to: "/admin/settings", label: "Settings", icon: Settings },
 ] as const;
 
@@ -57,13 +93,16 @@ function AdminRoute() {
 
 function AdminGuard() {
   const navigate = useNavigate();
+  const queryClient = useQueryClient();
   const location = useLocation();
   const { adminUser, adminAccess } = Route.useRouteContext();
   const user = adminUser as User | null;
   const state = user && adminAccess ? "admin" : "pending";
 
   useEffect(() => {
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event) => {
+    const {
+      data: { subscription },
+    } = supabase.auth.onAuthStateChange((event) => {
       if (event === "SIGNED_OUT") {
         void navigate({ to: "/admin/login", search: { redirect: location.href }, replace: true });
       }
@@ -72,12 +111,18 @@ function AdminGuard() {
   }, [navigate, location.href]);
 
   async function signOut() {
+    await queryClient.cancelQueries();
+    queryClient.clear();
     await supabase.auth.signOut();
-    await navigate({ to: "/admin/login", search: { redirect: "/admin/leads" }, replace: true });
+    await navigate({ to: "/admin/login", search: { redirect: "/admin" }, replace: true });
   }
 
   if (!user) {
-    return <div className="flex min-h-screen items-center justify-center bg-off text-sm text-muted-foreground">Checking admin access…</div>;
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-off text-sm text-muted-foreground">
+        Checking admin access…
+      </div>
+    );
   }
 
   if (state === "pending") {
@@ -86,66 +131,164 @@ function AdminGuard() {
         <div className="w-full max-w-md rounded-2xl border-black/5 bg-card p-8 text-center shadow-sm">
           <img src={logo} alt="Zombie Houses" className="mx-auto mb-6 h-16 w-auto object-contain" />
           <h1 className="text-2xl font-bold">Access pending</h1>
-          <p className="mt-3 text-sm leading-6 text-muted-foreground">Access pending — ask the owner to grant admin access.</p>
+          <p className="mt-3 text-sm leading-6 text-muted-foreground">
+            Access pending — ask the owner to grant admin access.
+          </p>
           <p className="mt-2 break-all text-xs text-muted-foreground">{user.email}</p>
-          <Button variant="outline" className="mt-6" onClick={() => void signOut()}><LogOut /> Sign out</Button>
+          <Button variant="outline" className="mt-6" onClick={() => void signOut()}>
+            <LogOut /> Sign out
+          </Button>
         </div>
       </main>
     );
   }
 
-  return <AdminShell email={user.email ?? ""} onSignOut={() => void signOut()}><Outlet /></AdminShell>;
-}
-
-function AdminShell({ email, onSignOut, children }: { email: string; onSignOut: () => void; children: ReactNode }) {
-  const [menuOpen, setMenuOpen] = useState(false);
   return (
-    <div className="min-h-screen bg-off">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-60 flex-col border-r border-black/5 bg-card lg:flex">
-        <AdminNavigation email={email} onSignOut={onSignOut} />
-      </aside>
-      <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-black/5 bg-card px-4 lg:hidden">
-        <img src={logo} alt="Zombie Houses" className="h-10 w-auto object-contain" />
-        <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
-          <SheetTrigger asChild><Button variant="ghost" size="icon" aria-label="Open admin menu"><Menu /></Button></SheetTrigger>
-          <SheetContent side="left" className="w-72 p-0">
-            <SheetHeader className="sr-only"><SheetTitle>Admin navigation</SheetTitle><SheetDescription>Back office navigation</SheetDescription></SheetHeader>
-            <AdminNavigation email={email} onSignOut={onSignOut} onNavigate={() => setMenuOpen(false)} />
-          </SheetContent>
-        </Sheet>
-      </header>
-      <main className="px-4 pb-10 pt-6 lg:ml-60 lg:px-6">{children}</main>
-    </div>
+    <CrmProvider userId={user.id}>
+      <AdminShell email={user.email ?? ""} onSignOut={() => void signOut()}>
+        <Outlet />
+      </AdminShell>
+    </CrmProvider>
   );
 }
 
-function AdminNavigation({ email, onSignOut, onNavigate }: { email: string; onSignOut: () => void; onNavigate?: () => void }) {
-  const pathname = useLocation({ select: (location) => location.pathname });
+function AdminShell({
+  email,
+  onSignOut,
+  children,
+}: {
+  email: string;
+  onSignOut: () => void;
+  children: ReactNode;
+}) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => {
+    setCollapsed(localStorage.getItem("zh-crm-sidebar") === "collapsed");
+  }, []);
+  function toggle() {
+    setCollapsed((value) => {
+      localStorage.setItem("zh-crm-sidebar", value ? "expanded" : "collapsed");
+      return !value;
+    });
+  }
+  const menu = (
+    <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+      <SheetTrigger asChild>
+        <Button variant="ghost" size="icon" aria-label="Open Admin Menu" className="lg:hidden">
+          <Menu />
+        </Button>
+      </SheetTrigger>
+      <SheetContent side="left" className="w-64 bg-service-surface p-0 text-service-foreground">
+        <SheetHeader className="sr-only">
+          <SheetTitle>Admin Navigation</SheetTitle>
+          <SheetDescription>Back Office Navigation</SheetDescription>
+        </SheetHeader>
+        <AdminNavigation
+          email={email}
+          onSignOut={onSignOut}
+          onNavigate={() => setMenuOpen(false)}
+          collapsed={false}
+        />
+      </SheetContent>
+    </Sheet>
+  );
+  return (
+    <div className="crm-office min-h-screen bg-off">
+      <aside
+        className={cn(
+          "fixed inset-y-0 left-0 z-40 hidden flex-col bg-service-surface text-service-foreground lg:flex",
+          collapsed ? "w-20" : "w-60",
+        )}
+      >
+        <AdminNavigation email={email} onSignOut={onSignOut} collapsed={collapsed} />
+        <Button
+          variant="ghost"
+          className="mx-3 mb-5 text-service-foreground/70 hover:bg-service-border hover:text-service-foreground"
+          aria-label={collapsed ? "Expand Sidebar" : "Collapse Sidebar"}
+          onClick={toggle}
+        >
+          {collapsed ? (
+            <PanelLeftOpen />
+          ) : (
+            <>
+              <PanelLeftClose />
+              Collapse
+            </>
+          )}
+        </Button>
+      </aside>
+      <div className={cn(collapsed ? "lg:ml-20" : "lg:ml-60")}>
+        <CrmTopBar email={email} onSignOut={onSignOut} menu={menu} />
+        <main className="min-w-0 px-4 pb-10 pt-7 lg:px-7">{children}</main>
+      </div>
+      <AddLeadDialog />
+    </div>
+  );
+}
+function AdminNavigation({
+  email,
+  onSignOut,
+  onNavigate,
+  collapsed,
+}: {
+  email: string;
+  onSignOut: () => void;
+  onNavigate?: () => void;
+  collapsed: boolean;
+}) {
+  const pathname = useLocation({ select: (l) => l.pathname });
   const navigate = useNavigate();
   return (
-    <div className="flex h-full flex-col">
-      <div className="border-b border-black/5 px-5 py-5">
-        <img src={logo} alt="Zombie Houses" className="h-14 w-auto object-contain" />
-        <p className="mt-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">Back Office</p>
+    <div className="flex min-h-0 flex-1 flex-col">
+      <div className={cn("border-b border-service-border py-6", collapsed ? "px-2" : "px-5")}>
+        <img src={logo} alt="Zombie Houses" className="h-16 w-full object-contain" />
+        {!collapsed && (
+          <p className="mt-2 text-center text-[10px] uppercase text-service-foreground/60">
+            Back Office
+          </p>
+        )}
       </div>
-      <nav className="flex-1 space-y-1 p-3" aria-label="Admin navigation">
+      <nav className="flex-1 space-y-2 p-3" aria-label="Admin Navigation">
         {NAV_ITEMS.map(({ to, label, icon: Icon }) => (
-          <button
+          <Button
             key={to}
-            onClick={() => { onNavigate?.(); void navigate({ to }); }}
+            variant="ghost"
+            title={collapsed ? label : undefined}
+            aria-label={label}
+            onClick={() => {
+              onNavigate?.();
+              void navigate({ to });
+            }}
             className={cn(
-              "flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors",
-              pathname === to ? "bg-red/10 text-red" : "text-muted-foreground hover:bg-muted hover:text-foreground",
+              "h-11 w-full justify-start gap-3",
+              collapsed && "justify-center px-0",
+              (to === "/admin" ? pathname === to : pathname.startsWith(to))
+                ? "bg-red text-primary-foreground hover:bg-red/90 hover:text-primary-foreground"
+                : "text-service-foreground/70 hover:bg-service-border hover:text-service-foreground",
             )}
           >
-            <Icon className="h-4 w-4" />{label}
-          </button>
+            <Icon className="h-4 w-4 shrink-0" />
+            {!collapsed && label}
+          </Button>
         ))}
       </nav>
-      <div className="border-t border-black/5 p-4">
-        <p className="truncate text-xs text-muted-foreground" title={email}>{email}</p>
-        <Button variant="ghost" size="sm" className="mt-2 w-full justify-start px-0" onClick={onSignOut}><LogOut /> Sign out</Button>
-      </div>
+      {!collapsed && (
+        <div className="border-t border-service-border p-4">
+          <p className="truncate text-xs text-service-foreground/60" title={email}>
+            {email}
+          </p>
+          <Button
+            variant="ghost"
+            size="sm"
+            className="mt-2 text-service-foreground/70 hover:bg-service-border hover:text-service-foreground"
+            onClick={onSignOut}
+          >
+            <LogOut />
+            Sign Out
+          </Button>
+        </div>
+      )}
     </div>
   );
 }

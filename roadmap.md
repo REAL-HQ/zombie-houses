@@ -83,3 +83,11 @@
 # Step-1 v6 Restoration + Panel Spacing
 - [x] Restore only step 1 to the dcfc3cf form and spacer layout, without its reserved Back row.
 - [x] Lower the left-panel headline/cards and verify Back alignment, fold fit, bubble clearance, and regression tests; commit this draft only.
+
+# Real-Data CRM Rebuild — Draft Only
+- [x] Add admin-only deal fields, activities, tasks, goals, read state, and manual lead creation (0008; 0009 explicitly revokes inherited public grants).
+- [x] Rebuild admin shell, dashboard, shared table/pipeline, detail page, notifications, and goals; preserve public pages.
+- [x] Add score/focus/aggregate/security tests; 149 tests pass, including real anon/non-admin denial and stage-trigger integration.
+- [x] Add ten TEST-only example leads, three tasks, notes/history and zero goals; verify signed-in manual lead, deal/task/note readback, real drag, collapse persistence and mobile. Temporary action-check leads removed.
+- [x] Prepare feature work and six requested raw-base64 screenshots for separate commits; no publishing or acceptance.
+- QA note: action workflow had no console errors; capture workflow intermittently emitted a React development mount warning, with no runtime failures.

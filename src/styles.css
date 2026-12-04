@@ -34,6 +34,9 @@
   --color-mid: var(--mid);
   --color-red: var(--red);
   --color-green: var(--green);
+  --color-crm-attention: var(--crm-attention);
+  --color-crm-contract: var(--crm-contract);
+  --color-crm-positive: var(--crm-positive);
   --color-service-background: var(--service-background);
   --color-service-surface: var(--service-surface);
   --color-service-foreground: var(--service-foreground);
@@ -70,6 +73,9 @@
   --mid: oklch(0.9 0.008 70);   /* #e5e1da */
   --red: #d91e3c;               /* logo red */
   --green: oklch(0.46 0.11 150); /* #1a6b3c */
+  --crm-attention: #b77913;
+  --crm-contract: #2563a6;
+  --crm-positive: #16804c;
   --service-background: #0e0e0e;
   --service-surface: hsl(0 0% 15%);
   --service-foreground: #ffffff;

@@ -9,6 +9,32 @@ export type Json =
 export type Database = {
   public: {
     Tables: {
+      admin_notification_reads: {
+        Row: {
+          lead_id: string
+          read_at: string
+          user_id: string
+        }
+        Insert: {
+          lead_id: string
+          read_at?: string
+          user_id: string
+        }
+        Update: {
+          lead_id?: string
+          read_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "admin_notification_reads_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "seller_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       contact_messages: {
         Row: {
           alert_last_error: string | null
@@ -78,6 +104,36 @@ export type Database = {
           sms_consent_user_agent?: string | null
           sms_opt_in?: boolean
           source?: string
+        }
+        Relationships: []
+      }
+      crm_goals: {
+        Row: {
+          contracts_monthly: number
+          id: string
+          leads_monthly: number
+          offers_monthly: number
+          purchased_monthly: number
+          updated_at: string
+          updated_by: string | null
+        }
+        Insert: {
+          contracts_monthly?: number
+          id?: string
+          leads_monthly?: number
+          offers_monthly?: number
+          purchased_monthly?: number
+          updated_at?: string
+          updated_by?: string | null
+        }
+        Update: {
+          contracts_monthly?: number
+          id?: string
+          leads_monthly?: number
+          offers_monthly?: number
+          purchased_monthly?: number
+          updated_at?: string
+          updated_by?: string | null
         }
         Relationships: []
       }
@@ -333,6 +389,88 @@ export type Database = {
         }
         Relationships: []
       }
+      seller_lead_activities: {
+        Row: {
+          body: string | null
+          created_at: string
+          created_by: string | null
+          from_stage: string | null
+          id: string
+          lead_id: string
+          meta: Json
+          to_stage: string | null
+          type: string
+        }
+        Insert: {
+          body?: string | null
+          created_at?: string
+          created_by?: string | null
+          from_stage?: string | null
+          id?: string
+          lead_id: string
+          meta?: Json
+          to_stage?: string | null
+          type: string
+        }
+        Update: {
+          body?: string | null
+          created_at?: string
+          created_by?: string | null
+          from_stage?: string | null
+          id?: string
+          lead_id?: string
+          meta?: Json
+          to_stage?: string | null
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seller_lead_activities_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "seller_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      seller_lead_tasks: {
+        Row: {
+          completed_at: string | null
+          created_at: string
+          created_by: string | null
+          due_at: string | null
+          id: string
+          lead_id: string
+          title: string
+        }
+        Insert: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          due_at?: string | null
+          id?: string
+          lead_id: string
+          title: string
+        }
+        Update: {
+          completed_at?: string | null
+          created_at?: string
+          created_by?: string | null
+          due_at?: string | null
+          id?: string
+          lead_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "seller_lead_tasks_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "seller_leads"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       seller_leads: {
         Row: {
           address: string
@@ -344,6 +482,7 @@ export type Database = {
           alert_last_error: string | null
           alert_new_sent_at: string | null
           answers: Json
+          arv: number | null
           asking_price: number | null
           assigned_to: string | null
           bathrooms: number | null
@@ -370,12 +509,15 @@ export type Database = {
           is_owner: boolean | null
           is_test: boolean
           landing_page: string | null
+          last_contacted_at: string | null
           last_name: string
           last_step: number | null
           lat: number | null
           lead_token_hash: string
           lng: number | null
+          next_follow_up_at: string | null
           occupancy: string | null
+          offer_amount: number | null
           owner_notes: string | null
           phone: string
           pool: string | null
@@ -391,6 +533,7 @@ export type Database = {
           sms_consent_user_agent: string | null
           sms_opt_in: boolean
           source: string | null
+          square_feet: number | null
           stage: string
           stage_changed_at: string
           state: string | null
@@ -414,6 +557,7 @@ export type Database = {
           alert_last_error?: string | null
           alert_new_sent_at?: string | null
           answers?: Json
+          arv?: number | null
           asking_price?: number | null
           assigned_to?: string | null
           bathrooms?: number | null
@@ -440,12 +584,15 @@ export type Database = {
           is_owner?: boolean | null
           is_test?: boolean
           landing_page?: string | null
+          last_contacted_at?: string | null
           last_name: string
           last_step?: number | null
           lat?: number | null
           lead_token_hash: string
           lng?: number | null
+          next_follow_up_at?: string | null
           occupancy?: string | null
+          offer_amount?: number | null
           owner_notes?: string | null
           phone: string
           pool?: string | null
@@ -461,6 +608,7 @@ export type Database = {
           sms_consent_user_agent?: string | null
           sms_opt_in?: boolean
           source?: string | null
+          square_feet?: number | null
           stage?: string
           stage_changed_at?: string
           state?: string | null
@@ -484,6 +632,7 @@ export type Database = {
           alert_last_error?: string | null
           alert_new_sent_at?: string | null
           answers?: Json
+          arv?: number | null
           asking_price?: number | null
           assigned_to?: string | null
           bathrooms?: number | null
@@ -510,12 +659,15 @@ export type Database = {
           is_owner?: boolean | null
           is_test?: boolean
           landing_page?: string | null
+          last_contacted_at?: string | null
           last_name?: string
           last_step?: number | null
           lat?: number | null
           lead_token_hash?: string
           lng?: number | null
+          next_follow_up_at?: string | null
           occupancy?: string | null
+          offer_amount?: number | null
           owner_notes?: string | null
           phone?: string
           pool?: string | null
@@ -531,6 +683,7 @@ export type Database = {
           sms_consent_user_agent?: string | null
           sms_opt_in?: boolean
           source?: string | null
+          square_feet?: number | null
           stage?: string
           stage_changed_at?: string
           state?: string | null

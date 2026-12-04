@@ -1,0 +1,36 @@
+ALTER TABLE public.seller_leads ADD COLUMN arv numeric CHECK(arv >= 0), ADD COLUMN offer_amount numeric CHECK(offer_amount >= 0), ADD COLUMN next_follow_up_at timestamptz, ADD COLUMN last_contacted_at timestamptz, ADD COLUMN square_feet integer CHECK(square_feet >= 0);
+GRANT SELECT(arv,offer_amount,next_follow_up_at,last_contacted_at,square_feet) ON public.seller_leads TO authenticated;
+GRANT UPDATE(arv,offer_amount,next_follow_up_at,last_contacted_at,square_feet) ON public.seller_leads TO authenticated;
+ALTER TABLE public.seller_leads ADD CONSTRAINT seller_contact_required CHECK(length(trim(email)) > 0 OR length(trim(phone)) > 0) NOT VALID;
+CREATE TABLE public.seller_lead_activities(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), lead_id uuid NOT NULL REFERENCES public.seller_leads(id) ON DELETE CASCADE, created_at timestamptz NOT NULL DEFAULT now(), created_by uuid REFERENCES auth.users(id), type text NOT NULL CHECK(type IN ('created','stage_change','note','call','text','email','task_created','task_done','field_update')), from_stage text, to_stage text, body text, meta jsonb NOT NULL DEFAULT '{}');
+GRANT SELECT,INSERT ON public.seller_lead_activities TO authenticated; GRANT ALL ON public.seller_lead_activities TO service_role;
+ALTER TABLE public.seller_lead_activities ENABLE ROW LEVEL SECURITY;
+CREATE POLICY activities_admin_read ON public.seller_lead_activities FOR SELECT TO authenticated USING(public.has_role(auth.uid(),'admin'));
+CREATE POLICY activities_admin_insert ON public.seller_lead_activities FOR INSERT TO authenticated WITH CHECK(public.has_role(auth.uid(),'admin') AND (created_by IS NULL OR created_by=auth.uid()));
+CREATE TABLE public.seller_lead_tasks(id uuid PRIMARY KEY DEFAULT gen_random_uuid(), lead_id uuid NOT NULL REFERENCES public.seller_leads(id) ON DELETE CASCADE, title text NOT NULL CHECK(length(trim(title)) BETWEEN 1 AND 300), due_at timestamptz, completed_at timestamptz, created_by uuid REFERENCES auth.users(id), created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT,INSERT,UPDATE,DELETE ON public.seller_lead_tasks TO authenticated; GRANT ALL ON public.seller_lead_tasks TO service_role;
+ALTER TABLE public.seller_lead_tasks ENABLE ROW LEVEL SECURITY;
+CREATE POLICY tasks_admin ON public.seller_lead_tasks TO authenticated USING(public.has_role(auth.uid(),'admin')) WITH CHECK(public.has_role(auth.uid(),'admin'));
+CREATE TABLE public.crm_goals(id text PRIMARY KEY DEFAULT 'default' CHECK(id='default'), leads_monthly integer NOT NULL DEFAULT 0 CHECK(leads_monthly>=0), offers_monthly integer NOT NULL DEFAULT 0 CHECK(offers_monthly>=0), contracts_monthly integer NOT NULL DEFAULT 0 CHECK(contracts_monthly>=0), purchased_monthly integer NOT NULL DEFAULT 0 CHECK(purchased_monthly>=0), updated_at timestamptz NOT NULL DEFAULT now(), updated_by uuid REFERENCES auth.users(id));
+GRANT SELECT,INSERT,UPDATE ON public.crm_goals TO authenticated; GRANT ALL ON public.crm_goals TO service_role;
+ALTER TABLE public.crm_goals ENABLE ROW LEVEL SECURITY;
+CREATE POLICY goals_admin ON public.crm_goals TO authenticated USING(public.has_role(auth.uid(),'admin')) WITH CHECK(public.has_role(auth.uid(),'admin'));
+CREATE TABLE public.admin_notification_reads(user_id uuid NOT NULL REFERENCES auth.users(id) ON DELETE CASCADE, lead_id uuid NOT NULL REFERENCES public.seller_leads(id) ON DELETE CASCADE, read_at timestamptz NOT NULL DEFAULT now(), PRIMARY KEY(user_id,lead_id));
+GRANT SELECT,INSERT,UPDATE ON public.admin_notification_reads TO authenticated; GRANT ALL ON public.admin_notification_reads TO service_role;
+ALTER TABLE public.admin_notification_reads ENABLE ROW LEVEL SECURITY;
+CREATE POLICY reads_admin_own ON public.admin_notification_reads TO authenticated USING(user_id=auth.uid() AND public.has_role(auth.uid(),'admin')) WITH CHECK(user_id=auth.uid() AND public.has_role(auth.uid(),'admin'));
+CREATE FUNCTION public.log_seller_crm_changes() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+IF TG_OP='INSERT' THEN INSERT INTO public.seller_lead_activities(lead_id,type,created_by,body) VALUES(NEW.id,'created',auth.uid(),'Lead Created');
+ELSIF OLD.stage IS DISTINCT FROM NEW.stage THEN INSERT INTO public.seller_lead_activities(lead_id,type,created_by,from_stage,to_stage) VALUES(NEW.id,'stage_change',auth.uid(),OLD.stage,NEW.stage);
+END IF;
+IF TG_OP='UPDATE' AND (OLD.arv,OLD.offer_amount,OLD.square_feet,OLD.next_follow_up_at,OLD.owner_notes) IS DISTINCT FROM (NEW.arv,NEW.offer_amount,NEW.square_feet,NEW.next_follow_up_at,NEW.owner_notes) THEN INSERT INTO public.seller_lead_activities(lead_id,type,created_by,body,meta) VALUES(NEW.id,'field_update',auth.uid(),'Deal Updated',jsonb_build_object('arv',NEW.arv,'offer_amount',NEW.offer_amount,'square_feet',NEW.square_feet,'next_follow_up_at',NEW.next_follow_up_at)); END IF;
+RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.log_seller_crm_changes() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER log_seller_crm_changes AFTER INSERT OR UPDATE ON public.seller_leads FOR EACH ROW EXECUTE FUNCTION public.log_seller_crm_changes();
+CREATE FUNCTION public.log_seller_task_changes() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ BEGIN
+IF TG_OP='INSERT' THEN INSERT INTO public.seller_lead_activities(lead_id,type,created_by,body,meta) VALUES(NEW.lead_id,'task_created',auth.uid(),NEW.title,jsonb_build_object('task_id',NEW.id));
+ELSIF OLD.completed_at IS NULL AND NEW.completed_at IS NOT NULL THEN INSERT INTO public.seller_lead_activities(lead_id,type,created_by,body,meta) VALUES(NEW.lead_id,'task_done',auth.uid(),NEW.title,jsonb_build_object('task_id',NEW.id)); END IF; RETURN NEW; END $$;
+REVOKE ALL ON FUNCTION public.log_seller_task_changes() FROM PUBLIC,anon,authenticated;
+CREATE TRIGGER log_seller_task_changes AFTER INSERT OR UPDATE ON public.seller_lead_tasks FOR EACH ROW EXECUTE FUNCTION public.log_seller_task_changes();
+CREATE INDEX seller_tasks_due_idx ON public.seller_lead_tasks(due_at) WHERE completed_at IS NULL;
+CREATE INDEX seller_activities_lead_idx ON public.seller_lead_activities(lead_id,created_at DESC);
